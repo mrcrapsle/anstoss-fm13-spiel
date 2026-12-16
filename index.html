@@ -2919,6 +2919,7 @@ Admin-Menüs (js/admin.js). Hier wird keine PIN gespeichert. -->
                             <button onclick="setSecondTeamTrainingFocus('kondition')" id="st-focus-kondition" class="btn-secondary">🏃 Kondition</button>
                             <button onclick="setSecondTeamTrainingFocus('technik')" id="st-focus-technik" class="btn-secondary">⚽ Technik</button>
                         </div>
+                        <div style="font-size:var(--fs-caption); color:var(--text-muted); margin-top:4px;">So gilt Training für beide Teams: Die Erste trainiert voll nach Wochenplan, Schwerpunkt und Intensität. Die Zweite hat ihren eigenen Fokus oben – Wochenplan, Schwerpunkt und Intensität der Ersten wirken bei ihr zusätzlich reduziert (Technik/Kondition/Erholung helfen, Hart kostet Kraft), und der individuelle Spieler-Fokus gilt auch in der Zweiten.</div>
                     </div>
                     <div class="panel">
                         <div class="panel-header">🌟 Perspektivspieler</div>
@@ -3796,14 +3797,15 @@ Admin-Menüs (js/admin.js). Hier wird keine PIN gespeichert. -->
                 <div id="training-tab-plan">
                 <div class="panel">
                     <div class="panel-header">🏋️ Team-Training & Wochenplan</div>
-                    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:4px;">
+                    <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:4px;"><!-- 2 Spalten statt 3: „Ausgeglichen" (3.183) ist sonst bei 280 px breiter als sein Knopf -->
+                        <button onclick="setTeamTraining('ausgeglichen')" id="tr-ausgeglichen" class="btn-secondary">⚖️ Ausgeglichen</button>
                         <button onclick="setTeamTraining('kondition')" id="tr-kondition" class="btn-secondary">🏃 Kondition</button>
                         <button onclick="setTeamTraining('taktik')" id="tr-taktik" class="btn-secondary">📋 Taktik</button>
                         <button onclick="setTeamTraining('technik')" id="tr-technik" class="btn-secondary">⚽ Technik</button>
                         <button onclick="setTeamTraining('matchprep')" id="tr-matchprep" class="btn-secondary">🎯 Match-Prep</button>
                         <button onclick="setTeamTraining('erholung')" id="tr-erholung" class="btn-secondary">🧘 Erholung</button>
                     </div>
-                    <div style="margin-top:6px; font-size:var(--fs-caption); color:var(--text-muted);">Schwerpunkt: <strong id="cur-team-training" style="color:var(--accent);">Ausgeglichen</strong></div>
+                    <div style="margin-top:6px; font-size:var(--fs-caption); color:var(--text-muted);">Schwerpunkt: <strong id="cur-team-training" style="color:var(--accent);">Ausgeglichen</strong> · Ausgeglichen = kleiner Bonus auf alle Bereiche. Kondition = Fitnessverlust der Startelf −1 und Bank-Erholung 31 statt 26. Der Wochenplan unten verfeinert den Schwerpunkt, statt ihn zu ersetzen – und wirkt reduziert auch auf die Zweite Mannschaft.</div>
                     <div id="matchprep-target-box" style="margin-top:6px;"></div>
                 </div>
                 <div class="panel">
@@ -3893,7 +3895,7 @@ Admin-Menüs (js/admin.js). Hier wird keine PIN gespeichert. -->
                 </div>
                 <div class="panel">
                     <div class="panel-header">🏃‍♂️ Athletik-Test</div>
-                    <div style="font-size:var(--fs-caption); color:var(--text-muted); margin-bottom:6px;">Ermittelt die athletischen Werte eines Spielers präziser, kleine Chance auf Tempo-Kick.</div>
+                    <div style="font-size:var(--fs-caption); color:var(--text-muted); margin-bottom:6px;">Zeigt danach die genauen Athletik-Werte (Tempo, Fitness, Physik) im Spielerprofil und in der Auswahl, kleine Chance auf Tempo-Kick (+1 Tempo, 25 %).</div>
                     <select id="athletic-test-select" class="input-inline" style="width:100%; margin-bottom:6px;"></select>
                     <button onclick="runAthleticTest(document.getElementById('athletic-test-select').value)" class="btn-secondary">🏃‍♂️ Test durchführen</button>
                 </div>
@@ -3903,10 +3905,11 @@ Admin-Menüs (js/admin.js). Hier wird keine PIN gespeichert. -->
                 <div class="panel">
                     <div class="panel-header">🎥 Spezial-Einheiten</div>
                     <button onclick="runVideoAnalysisSession()" id="btn-video-analysis" class="btn-secondary" style="margin-bottom:4px;">🎥 Video-Analyse-Einheit [2.500 €]</button>
-                    <button onclick="runMentalTrainingSession()" class="btn-secondary" style="margin-bottom:4px;">🧠 Mentaltraining-Einheit [3.500 €]</button>
+                    <button onclick="runMentalTrainingSession()" id="btn-mental-training" class="btn-secondary" style="margin-bottom:4px;">🧠 Mentaltraining-Einheit [3.500 €]</button>
                     <div id="mental-training-status" class="box" style="font-size:var(--fs-caption); margin-bottom:4px;"></div>
-                    <button onclick="toggleInjuryPreventionProgram()" id="btn-injury-prevention" class="btn-secondary" style="margin-bottom:4px;">🩹 Verletzungspräventions-Programm [5.000 €]</button>
+                    <button onclick="toggleInjuryPreventionProgram()" id="btn-injury-prevention" class="btn-secondary" style="margin-bottom:4px;">🩹 Verletzungspräventions-Programm [einmalig 5.000 €, keine laufenden Kosten]</button>
                     <button onclick="runDoubleTrainingDay()" id="btn-double-training" class="btn-secondary" style="margin-bottom:4px;">💪 Doppeltraining-Tag durchführen</button>
+                    <div style="font-size:var(--fs-caption); color:var(--text-muted); margin-bottom:4px;">Doppeltraining: Trainingschance ×1,6 für den nächsten Spieltag, dafür −8 Fitness für alle und +30 % Verletzungsrisiko im nächsten Spiel.</div>
                     <button onclick="runTechniqueContest()" class="btn-secondary" style="margin-bottom:4px;">🏆 Internes Techniktraining-Turnier</button>
                     <button onclick="buyTrainingEquipment()" id="btn-buy-equipment" class="btn-secondary" style="margin-bottom:4px;">🎒 Trainingsausrüstung ausbauen</button>
                     <button onclick="runTeamBondingEvent()" class="btn-secondary" style="margin-bottom:4px;">🍖 Team-Bonding-Event [6.000 €]</button>
@@ -5207,6 +5210,15 @@ function compareTableRows(a, b) {
 
     function simulateGoals(myStr, oppStr, myTeam = null, oppTeam = null) {
         let xg = getExpectedGoals(myStr, oppStr, myTeam, oppTeam);
+        // Reparatur 3.184 (T8): Einstudierte Standards zählen auch in der
+        // Durchsimulation, nicht nur live. Nur für die eigene Mannschaft
+        // (erkennbar am Vereinsnamen), gedeckelt wie im Livespiel.
+        if (typeof getDrillMastery === 'function' && typeof game !== 'undefined' && game.clubName) {
+            const standardsBonus = 0.08 * (getDrillMastery('direkt') + getDrillMastery('flanke') + getDrillMastery('kurz') + getDrillMastery('ecke')) / 4
+                + 0.02 * getDrillMastery('elfmeter');
+            if (myTeam && myTeam.name === game.clubName) xg.myXg += standardsBonus;
+            if (oppTeam && oppTeam.name === game.clubName) xg.oppXg += standardsBonus;
+        }
         return { myGoals: poissonRandom(xg.myXg), oppGoals: poissonRandom(xg.oppXg) };
     }
 
@@ -6006,7 +6018,7 @@ function renderPatches1811Kacheln() {
 // ==========================================
     // Versionskennung mit Datum (auf Wunsch): wird bei jeder Code-Änderung
     // aktualisiert, damit immer klar erkennbar ist, welcher Stand gerade läuft.
-    const GAME_VERSION = { number: '3.182', date: '15.12.2026', features: 'Finanz-Nachbesserungen, kein neuer Patch (Patches 1.0–1.11 unverändert): Derby-/Pokalbonus des Medienpartners bleibt innerhalb der Vertragsspanne (Liga 6: höchstens 11.250 € je Heimspiel), Personalgehälter sind auf die eigene Liga skaliert (Co-Trainer Liga 6: 320 €), Spielergehälter folgen der monotonen Ankerkurve (Stärke 59: ca. 3.450 €), Altkredit-Rate per Test bestätigt (3.295 € bei 112.000 € Restschuld)' };
+    const GAME_VERSION = { number: '3.186', date: '15.12.2026', features: 'Nachbesserung T18 Minispiel-Abrechnung, kein neuer Patch (Patches 1.0–1.11 unverändert): Beim Öffnen eines Trainings-Minispiels (Elfmeter, Flanken, Torwart) wird weder Geld abgebucht noch eine Einheit verbraucht; die Gebühr (Liga 6: 1.500 €) wird genau einmal beim Abschluss in der jeweiligen finish-Funktion abgebucht – auch ein mehrfacher Abschluss-Aufruf bucht nicht doppelt. Abbrechen/Schließen ohne Spielen kostet nichts und verbraucht keine Einheit. Darunter weiter: Schönheitsfehler-Reparaturen (alle 13 Schönheitsfehler aus dem Training-Audit), kein neuer Patch (Patches 1.0–1.11 unverändert): Tote Trainingsintensitäts-Werte entfernt (nur Locker/Normal/Hart), totes Trainingsfortschritt-Feld entfernt und Potenzial ehrlich als Jugend-Thema gekennzeichnet (Profis haben keinen Potenzial-Deckel), die Zweite Mannschaft rechnet die Tagesform jetzt mit derselben Formel wie die Erste, der Athletik-Test zeigt danach wirklich die genauen Werte (Tempo, Fitness, Physik) in Auswahl, Verlauf und Spielerprofil, das Technikturnier ermittelt den Sieger fair mit einem Zufallsanteil je Spieler statt positionsabhängig verzerrt, Minispiel-Geld wird erst beim Abschluss abgebucht (Abbrechen kostet nichts und verbraucht keine Einheit), toter Synergie-Kommentar entfernt, der Fitnessverlust rechnet intern mit Dezimalzahlen und rundet erst am Ende (kleine Effekte wie Physio ×0,9 werden sichtbar), der Insider-Aktientipp des Chef-Analysten (ca. 4 % je Spieltag) steht jetzt in seiner Beschreibung, der Bewerbungspool erklärt, was Elite bedeutet (Start Stufe 2, höhere Start-Moral, höherer Preis), die Gehalts-Neuberechnung beim Laden gilt jetzt auch für die Zweite Mannschaft, der Co-Trainer-Text sagt ehrlich +2 Team-Stärke je Ausbaustufe plus Synergie mit dem Analysten, und die Lohnkurve rundet unten feiner, sodass das Gehalt schon ab Stärke 21 mit jedem Punkt sichtbar steigt. Darunter weiter: Widerspruchs-Reparaturen (alle 23 Widersprüche aus dem Training-Audit), kein neuer Patch (Patches 1.0–1.11 unverändert): Kondition senkt jetzt auch den Fitnessverlust der Startelf, die Medizin-Anzeige zeigt die echte Verletzungschance je Spieler (inkl. Wochenplan und Wetter) und der Wochenplan nennt seinen Wert ehrlich Belastungsindex, einstudierte Standards zählen auch beim Durchsimulieren, Video-Analyse und Doppeltraining verfallen nicht mehr an Spieltagen ohne eigenes Spiel, die Verletzungsprävention ist ehrlich einmalig 5.000 € ohne laufende Kosten, der Torwart-Fokus trainiert Paraden und Reflexe statt Zweikampf, das Trainingslager überschreibt keine eigenen Wochenplan-Änderungen mehr und warnt vor der höheren Belastung, Torwarttrainer-, Greenkeeper-, Marketing- und Sicherheitschef-Beschreibungen sagen jetzt ehrlich, was sie bringen (Personal-Stärke insgesamt höchstens +8), die Ticket-Automatik des Fanbeauftragten rechnet mit Marktpreisen deiner Liga und lässt manuelle Preise in Ruhe, Mitarbeiter-Moral wirkt bei allen Posten, der Medizincheck wird durch den Physio-Modus nicht mehr paradox billiger, der Standards-Spezialist skaliert überall mit der Stufe, der Pressesprecher dämpft auch Niederlagen-Folgen, der Reserve-Stab wird nach der Liga der Zweiten bezahlt, Personal-Einmalzahlungen stehen im Buchungsjournal, Personalgehälter stimmen nach Auf- und Abstieg sofort, das Spielergehalt folgt der Stärke und wird bei Beförderungen neu angesetzt, das Trainings-Label ab 30 sagt die Wahrheit, und Wochenplan plus Intensität wirken reduziert auch auf die Zweite Mannschaft. Darunter weiter: Trainings-Reparaturen (alle 12 Blocker aus dem Training-Audit), kein neuer Patch (Patches 1.0–1.11 unverändert): Einzelwerte zählen jetzt positionsgewichtet in der Teamstärke, nur fitte Startelf-Spieler bekommen den vollen Trainings-Boost (Bank deutlich weniger, Verletzte keinen), Doppeltraining erhöht das Verletzungsrisiko um 30 %, Team-Schwerpunkt und Wochenplan ergänzen sich und „Ausgeglichen“ gibt einen kleinen Bonus auf alle Bereiche, Mentaltraining ist ab Stufe 3 nicht mehr kaufbar, Weiterbildung wirkt bei allen 15 Personal-Posten, kranke Mitarbeiter wirken nicht und ein gebuchter Interim wirkt mit halber Kraft, der Reserve-Co-Trainer stellt auch mit Patch 1.11 die beste Elf auf, die Sportdirektor-Auto-Verlängerung bucht mit dem Handgeld-Rabatt im Journal, und Zweite Mannschaft, bezahltes Skill-Training und Jugend-Boni respektieren den gemeinsamen Saison-Cap bzw. die Potenzial-Obergrenze. Der Medienpartner-Deckel aus 3.182 ist enthalten (Liga 6 höchstens 11.250 € je Heimspiel inkl. Derby). Darunter weiter: Finanz-Reparaturen, kein neuer Patch (Patches 1.0–1.11 unverändert): Der Dauerkarten-Anteil an der Zuschauerzahl ist jetzt anteilig statt absolut, sodass Tageskarten wieder Geld bringen. Der Medienpartner wird in Spieltagsabrechnung, Buchungsjournal und Financial Fairplay gebucht, sein Handgeld im Kontoauszug, und der Derby-/Pokalbonus bleibt innerhalb der Vertragsspanne (Liga 6: höchstens 11.250 € je Heimspiel). Ungenutzter Stadion-Zubau kostet keinen Unterhalt mehr, bis die Nachfrage ihn erreicht, und ein VIP-Logen-Ausbau erhöht den verkaufbaren VIP-Anteil. Prognose und Einnahmen-Chart rechnen jetzt wie die echte Abrechnung (Dividenden monatlich, Merch an jedem Spieltag, Gebäude-Einnahmen, Mitgliedsbeiträge und Medienpartner als eigene Zeilen). Investor-Kapital und Rücklagen sind FFP-neutral. Die Stadion-Anzeige nutzt dieselbe Ticketformel wie die Abrechnung, und das Europa-Halbfinal-Rückspiel bucht eine echte Kulisse statt eines vollen Stadions. Darunter weiter: Patch 1.11 (Paket O): Zweite Mannschaft spielbar. Deine Zweite bekommt eine eigene Liga mit eigener Tabelle, eigenen Spieltagen, Spielplan und Ergebnissen, parallel zur ersten Mannschaft – auf dem kleinen Platz mit Stehplätzen, Trainingsgelände und Kabine der Zweiten. Der Kader besteht aus Spielern außerhalb der Ersten plus Nachwuchs aus der Jugendakademie; du stellst sie selbst auf (eigene Formation, Startelf und Bank), wählst eine einfache Taktik und schiebst Spieler zwischen Erster und Zweiter hin und her. Junge Spieler, die regelmäßig spielen, gewinnen Form, Moral und langsam Stärke und klopfen an die Tür der Ersten; wer lange nicht spielt, verliert Form. Verletzungen und Sperren gelten getrennt pro Mannschaft, niemand spielt an einem Spieltag in beiden Mannschaften. Die Zweite kostet echtes Geld und das steht jetzt vollständig in den Finanzen: Gehälter ihrer Spieler (jeder nur einmal, auch beim Wechsel zwischen Erster und Zweiter), Betriebskosten pro Spieltag für Platz und Heimspiel, Fahrtkosten, Betreuer und Trikots/Pflege – an die Liga angepasst, in der 6. Liga klein – plus Ticketeinnahmen bei Heimspielen und sonstige kleine Einnahmen, alles als echte Buchungen auf dem Kontostand. Die Zweite steht als eigene Zeile mit Einnahmen, Ausgaben und Saldo in der Finanz-Übersicht, im Kontoauszug und in der Budget-Prognose, und auf dem Bildschirm „👥 Zweite Mannschaft“ steht ihre Finanz-Box mit Kosten, Einnahmen und Saldo dieser Saison. Erreichbar über „👥 Zweite Mannschaft“ im Menü und als Kachel auf der Übersicht. Mit „Alles an“ sofort aktiv, ohne Patch 1.11 gesperrt. Hallenturnier (1.8), Deadline-Day (1.9) und Pressekonferenz (1.10) bleiben wie gebaut. Spielstand und übrige Spiellogik unverändert.' };
     // ==========================================
     // SPIELZUSTAND & ERWEITERTE DATENMODELLE
     // ==========================================
@@ -6483,21 +6495,21 @@ function renderPatches1811Kacheln() {
     };
 
     let staffMembers = {
-        coTrainer: { name: "Co-Trainer", hired: false, wage: 8000, cost: 60000, desc: "+2 Team-Stärke im Spiel, Hinweise im Livespiel (je Ausbaustufe mehr) & kann individuelles Spielertraining automatisch verteilen", task: "aus" },
-        twTrainer: { name: "Torwarttrainer", hired: false, wage: 5500, cost: 45000, desc: "+10% bessere Torwart-Paraden" },
+        coTrainer: { name: "Co-Trainer", hired: false, wage: 8000, cost: 60000, desc: "+2 Team-Stärke je Ausbaustufe im Spiel (mit Chef-Analyst Synergie +1 extra), Hinweise im Livespiel (je Ausbaustufe mehr) & kann individuelles Spielertraining automatisch verteilen", task: "aus" },
+        twTrainer: { name: "Torwarttrainer", hired: false, wage: 5500, cost: 45000, desc: "Bessere Elfmeter-Abwehr und +Abwehr im Livespiel (steigt mit der Ausbaustufe)" },
         fitCoach: { name: "Athletik- & Konditionstrainer", hired: false, wage: 6000, cost: 50000, desc: "-30% Fitnessverlust nach Spielen & kann Team-Trainingsschwerpunkt automatisch wählen", task: "aus" },
-        physio: { name: "Chef-Physiotherapeut", hired: false, wage: 7000, cost: 55000, desc: "Halbiert die Ausfallzeit von Verletzten" },
+        physio: { name: "Chef-Physiotherapeut", hired: false, wage: 7000, cost: 55000, desc: "Halbiert die Ausfallzeit von Verletzten und die Medizincheck-Gebühr" },
         scout: { name: "Chef-Scout", hired: false, wage: 7500, cost: 65000, desc: "15% Rabatt auf alle Transfers" },
         sportDir: { name: "Sportdirektor", hired: false, wage: 11000, cost: 90000, desc: "-20% Handgeld bei Vertragsverlängerungen" },
         fanLiaison: { name: "Fanbeauftragter", hired: false, wage: 4500, cost: 35000, desc: "+Fan-Zufriedenheit, weniger Ausschreitungsrisiko & kann Ticketpreise automatisch verwalten", task: "aus" },
-        marketingDir: { name: "Marketing-Direktor", hired: false, wage: 9000, cost: 75000, desc: "+60% Online-Merch-Absatz & +20% Sponsoring" },
-        greenkeeper: { name: "Head-Greenkeeper", hired: false, wage: 4000, cost: 30000, desc: "Perfekter Rasen (+2 Heimstärke)" },
-        secChief: { name: "Sicherheitschef", hired: false, wage: 5000, cost: 40000, desc: "Verhindert teure DFB-Verbandsstrafen" },
+        marketingDir: { name: "Marketing-Direktor", hired: false, wage: 9000, cost: 75000, desc: "+60% Online-Merch-Absatz & +20% Bandenwerbung (steigt mit der Ausbaustufe)" },
+        greenkeeper: { name: "Head-Greenkeeper", hired: false, wage: 4000, cost: 30000, desc: "Perfekter Rasen: +2 Heimstärke je Ausbaustufe (Schnellrasen +3 je Stufe), Personal-Stärke gesamt max. +8" },
+        secChief: { name: "Sicherheitschef", hired: false, wage: 5000, cost: 40000, desc: "Halbiert Verbandsstrafen bei Ausschreitungen (Stufe 2/3 senkt noch mehr)" },
         fanshopManager: { name: "Fanshop-Manager", hired: false, wage: 6500, cost: 50000, desc: "Übernimmt automatisch eine wählbare Aufgabe im Fanshop", task: "restock" },
-        analyst: { name: "Chef-Analyst", hired: false, wage: 7000, cost: 60000, desc: "Enthüllt vor jedem Spiel die gegnerische Spielweise, Form & den gefährlichsten Gegenspieler" },
+        analyst: { name: "Chef-Analyst", hired: false, wage: 7000, cost: 60000, desc: "Enthüllt vor jedem Spiel die gegnerische Spielweise, Form & den gefährlichsten Gegenspieler. Dazu gelegentlich ein Insider-Aktientipp (ca. 4 % Chance je Spieltag, ohne Garantie)" },
         nutritionist: { name: "Ernährungsberater", hired: false, wage: 5500, cost: 45000, desc: "Zusätzlicher Fitness-Erholungsbonus nach Spielen (stapelt mit Konditionstrainer)" },
         pressOfficer: { name: "Pressesprecher", hired: false, wage: 6000, cost: 50000, desc: "Dämpft negative Medienwirkung bei schlechten Ergebnissen & Skandalen" },
-        setPieceCoach: { name: "Standards-Spezialist", hired: false, wage: 6500, cost: 55000, desc: "Verbessert Elfmeter-, Freistoß- und Eckballqualität der Mannschaft" }
+        setPieceCoach: { name: "Standards-Spezialist", hired: false, wage: 6500, cost: 55000, desc: "Verbessert Elfmeter-, Freistoß- und Eckballqualität der Mannschaft (steigt mit der Ausbaustufe)" }
     };
     // Eigener, deutlich kleinerer Trainerstab NUR für die zweite Mannschaft. Bisher lief die
     // Reserve komplett ohne Betreuung: kein Trainer, keine Physio, keine Nachwuchsarbeit -
@@ -6517,9 +6529,15 @@ function renderPatches1811Kacheln() {
     // Spielstand sie überschreibt; Gehaltserhöhungen bleiben als Faktor in staffMeta erhalten.
     const STAFF_BASIS = {};
     for (let key in staffMembers) STAFF_BASIS[key] = { wage: staffMembers[key].wage, cost: staffMembers[key].cost };
+    // Reparatur 3.184: Name/Beschreibung sind Code-Texte, kein Spielstand -
+    // beim Laden wiederherstellen, damit ehrliche Beschreibungen auch in
+    // alten Spielständen ankommen (Object.assign würde sie sonst übermalen).
+    const STAFF_TEXTE = {};
+    for (let key in staffMembers) STAFF_TEXTE[key] = { name: staffMembers[key].name, desc: staffMembers[key].desc };
     const PERSONAL_LIGA_FAKTOR = [1, 0.55, 0.28, 0.13, 0.055, 0.04];
-    function personalLigaFaktor() {
-        return PERSONAL_LIGA_FAKTOR[Math.max(0, Math.min(5, game.leagueLevel ?? 5))];
+    function personalLigaFaktor(leagueLevel) {
+        const lvl = leagueLevel === undefined || leagueLevel === null ? (game.leagueLevel ?? 5) : leagueLevel;
+        return PERSONAL_LIGA_FAKTOR[Math.max(0, Math.min(5, lvl))];
     }
     function passePersonalGehaelterAn() {
         const faktor = personalLigaFaktor();
@@ -6530,15 +6548,20 @@ function renderPatches1811Kacheln() {
             staffMembers[key].wage = Math.max(50, Math.round(basis.wage * faktor * raiseFaktor / 10) * 10);
             staffMembers[key].cost = Math.max(500, Math.round(basis.cost * faktor / 100) * 100);
         }
+        // Reparatur 3.184 (P14): Reserve-Stab wird nach der Liga der ZWEITEN
+        // bezahlt, nicht nach der Liga der Ersten.
+        const reserveFaktor = personalLigaFaktor(game.secondTeam ? game.secondTeam.leagueLevel : null);
         for (let key in secondTeamStaff) {
             const basis = SECOND_STAFF_BASIS[key];
             if (!basis) continue;
-            secondTeamStaff[key].wage = Math.max(30, Math.round(basis.wage * faktor / 10) * 10);
-            secondTeamStaff[key].cost = Math.max(300, Math.round(basis.cost * faktor / 100) * 100);
+            secondTeamStaff[key].wage = Math.max(30, Math.round(basis.wage * reserveFaktor / 10) * 10);
+            secondTeamStaff[key].cost = Math.max(300, Math.round(basis.cost * reserveFaktor / 100) * 100);
         }
     }
     const SECOND_STAFF_BASIS = {};
     for (let key in secondTeamStaff) SECOND_STAFF_BASIS[key] = { wage: secondTeamStaff[key].wage, cost: secondTeamStaff[key].cost };
+    const SECOND_STAFF_TEXTE = {};
+    for (let key in secondTeamStaff) SECOND_STAFF_TEXTE[key] = { name: secondTeamStaff[key].name, desc: secondTeamStaff[key].desc };
 
     // Für die neuen Personal-Funktionen: Ausbaustufen, Verträge, Zufriedenheit je Mitarbeiter.
     let staffMeta = {};
@@ -7185,7 +7208,11 @@ function renderPatches1811Kacheln() {
         const erwarteterWert = Math.max(10000, 15000 + Math.pow(Math.max(0, staerke - 44), 2.8) * MARKET_VALUE_LOW_COEFF);
         if (marketValue > 0) perMatchday *= Math.max(0.92, Math.min(1.08, 0.92 + 0.16 * (marketValue / (erwarteterWert * 2))));
         if (managerRPG.perks.negotiator) perMatchday *= 0.8;
-        return Math.max(100, Math.round(perMatchday / 50) * 50);
+        // Reparatur 3.185 (V10): unten fein runden, damit das Gehalt schon ab
+        // Staerke 21 mit jedem Punkt sichtbar steigt (vorher 21-27 konstant 150 EUR
+        // durch die 50-EUR-Rundung). Ab 1.000 EUR bleibt die 50er-Rundung.
+        const rundung = perMatchday < 500 ? 1 : (perMatchday < 1000 ? 5 : 50);
+        return Math.max(100, Math.round(perMatchday / rundung) * rundung);
     }
 
     function createPlayer(pos, minStr, maxStr, forceTrait = null, ageRange = null) {
@@ -7260,7 +7287,6 @@ function renderPatches1811Kacheln() {
             penaltyTrainingBonus: 0,
             goals: 0,
             individualFocus: 'allgemein',
-            trainProgress: 0,
             marketValue: mv
         };
     }
@@ -8046,9 +8072,10 @@ function getOwnDerbyRivals() {
             <span class="label">Alter:</span><span class="val">${p.age || '-'}</span>
             <span class="label">Geburtsdatum:</span><span class="val">${p.birthDate || '-'}</span>
             <span class="label">Rating:</span><span class="val">${p.strength}</span>
-            ${typeof p.potential === 'number' && typeof getYouthPotentialText === 'function' ? `<span class="label">Potenzial:</span><span class="val">${getYouthPotentialText(p)}</span>` : ''}
+            ${typeof p.potential === 'number' && typeof getYouthPotentialText === 'function' ? `<span class="label">Potenzial (Jugend):</span><span class="val">${getYouthPotentialText(p)}</span>` : ((pool === 'squad' || pool === 'secondTeam') ? `<span class="label">Potenzial:</span><span class="val">nur bei Jugendspielern - Profis haben keinen Potenzial-Deckel, es gilt das Trainingsplus-Limit</span>` : '')}
             ${p.potentialRevealed && typeof p.potential === 'number' && typeof getKaderMedian === 'function' && getKaderMedian() !== null ? `<span class="label">Kader-Median:</span><span class="val">${getKaderMedian()} (Potenzial ${p.potential < getKaderMedian() ? 'darunter' : 'erreicht oder darüber'})</span>` : ''}
             ${(pool === 'squad' || pool === 'secondTeam') && typeof getTrainingGainsLabel === 'function' ? `<span class="label">Trainingsplus:</span><span class="val">${getTrainingGainsLabel(p)}</span>` : ''}
+            ${p.athleticTested ? `<span class="label">Athletik-Test:</span><span class="val">Tempo ${p.pace ?? '-'} · Fitness ${p.fitness ?? '-'} · Physik ${p.physique ?? '-'}</span>` : ''}
             <span class="label">${typeof fw === 'function' ? fw('Moral') : 'Moral'}:</span><span class="val">${p.morale ?? '-'}</span>
             <span class="label">${typeof fw === 'function' ? fw('Fitness') : 'Fitness'}:</span><span class="val">${p.fitness ?? '-'}</span>
             <span class="label">Größe:</span><span class="val">${p.height ? p.height + ' cm' : '-'}</span>
@@ -10465,7 +10492,8 @@ function renderPrematchCheck() {
 // eine Panel mit Verletzten und Risiko. Löst drei ältere Parallel-Systeme ab, die eigene
 // Verletztenlisten führten und teils Spielerstärke dauerhaft abzogen.
 
-const TRAINING_INTENSITY_INJURY_FACTOR = { hart: 1.25, intensiv: 1.15, normal: 1.0, leicht: 0.88, locker: 0.8, erholung: 0.75 };
+// Reparatur 3.185 (T13): nur die drei UI-Stufen Locker/Normal/Hart - tote Werte (intensiv/leicht/erholung) entfernt.
+const TRAINING_INTENSITY_INJURY_FACTOR = { hart: 1.25, normal: 1.0, locker: 0.8 };
 
 function getTrainingIntensityInjuryFactor() {
     return TRAINING_INTENSITY_INJURY_FACTOR[game.trainingIntensity] ?? 1.0;
@@ -10479,16 +10507,52 @@ function getAgeInjuryFactor(p) {
     return 1.0;
 }
 
-// Relativer Risikoindex je Spieler für die Anzeige (1.0 = Durchschnitt) - dieselben
-// individuellen Faktoren wie im echten Verletzungswurf.
+// Reparatur 3.184 (T7): Die ECHTE Verletzungschance je Spieler und Spieltag -
+// exakt dieselbe Rechnung wie der Wurf in processPostMatchRoutine(), inklusive
+// Wochenplan-Belastung, Wetter, Zweikampfhärte, Trainingslager, Stadion und
+// Rasen. Anzeige (Medizin-Panel) und Wurf lesen dieselben zwei Funktionen,
+// damit sie nie wieder auseinanderlaufen.
+function getVerletzungsBasisChance(doppeltrainingAktiv = false) {
+    let chance = game.teamTraining === 'erholung' ? 0.024 : ((!game.teamTraining || game.teamTraining === 'ausgeglichen') ? 0.03 * 0.95 : 0.03);
+    if (doppeltrainingAktiv) chance *= 1.3; // Doppeltraining (T3): +30 %
+    if (game.injuryShieldMatchdaysLeft > 0) chance = 0;
+    else if (game.luckyCharmNextMatch) chance *= 0.4;
+    if (game.injuryPreventionProgram) chance *= 0.82;
+    if (typeof getStadiumInjuryReduction === 'function') chance *= (1 - getStadiumInjuryReduction());
+    if (typeof stadium !== 'undefined' && stadium.pitchCondition !== undefined) {
+        chance *= Math.max(0.9, Math.min(1.2, 1 + (85 - stadium.pitchCondition) / 85 * 0.25));
+    }
+    if (typeof currentWeather !== 'undefined' && currentWeather) chance *= currentWeather.injuryMult;
+    if (game.tackleHardness === 'hart') chance *= 1.3;
+    if (game.tackleHardness === 'vorsichtig') chance *= 0.75;
+    if (game.trainingCampBuff && game.trainingCampBuff.matchesLeft > 0) chance *= (1 - game.trainingCampBuff.injuryReduction);
+    if (typeof computeWeeklyTrainingStats === 'function') {
+        chance *= (1 + (computeWeeklyTrainingStats().risk - 10) * 0.012);
+    }
+    chance *= getTrainingIntensityInjuryFactor();
+    if (typeof getActiveStaffSynergies === 'function') {
+        const rehaSynergie = getActiveStaffSynergies().find(syn => syn.bonusKey === 'injuryReduction');
+        if (rehaSynergie) chance *= (1 - rehaSynergie.bonusVal);
+    }
+    return chance;
+}
+function getPlayerInjuryChance(p, basisChance = null, doppeltrainingAktiv = false) {
+    let chance = (basisChance === null ? getVerletzungsBasisChance(doppeltrainingAktiv) : basisChance)
+        * (1 + Math.min(2.5, (p.timesInjured || 0) * 0.18));
+    // Wetterfest: macht den Wetter-Aufschlag für diesen Spieler wieder wett.
+    if (p.trait === 'Wetterfest' && typeof currentWeather !== 'undefined' && currentWeather && currentWeather.injuryMult > 1) {
+        chance /= currentWeather.injuryMult;
+    }
+    // Individuelle Schonung ab 2 früheren Verletzungen (Physio-Stab).
+    if ((p.timesInjured || 0) >= 2) chance *= 0.72;
+    chance *= getAgeInjuryFactor(p);
+    if (typeof getChronicInjuryFactor === 'function') chance *= getChronicInjuryFactor(p);
+    if (typeof getTagMatchEffects === 'function') chance *= getTagMatchEffects(p, true).verletzung;
+    return chance;
+}
+// Relativer Risikoindex (1.0 = 3 % Grundchance) - nur noch aus der echten Chance abgeleitet.
 function getPlayerInjuryRiskIndex(p) {
-    let r = getTrainingIntensityInjuryFactor() * getAgeInjuryFactor(p);
-    r *= 1 + Math.min(2.5, (p.timesInjured || 0) * 0.18);
-    if ((p.timesInjured || 0) >= 2) r *= 0.72;
-    if (game.injuryPreventionProgram) r *= 0.82;
-    if (typeof getChronicInjuryFactor === 'function') r *= getChronicInjuryFactor(p);
-    if (p.fitness !== undefined && p.fitness < 60) r *= 1.15;
-    return r;
+    return getPlayerInjuryChance(p) / 0.03;
 }
 
 // Verletzung durch ein Ereignis (z.B. Krise) - gleiche Regeln wie im Spiel: Ausfallzeit,
@@ -10562,9 +10626,9 @@ function renderMedicalDepartmentPanel() {
     if (!box) return;
     cleanupLegacyInjuryState();
     const verletzt = squad.filter(p => (p.injured || 0) > 0).sort((a, b) => b.injured - a.injured);
-    const risiko = squad.filter(p => !(p.injured > 0)).map(p => ({ p, r: getPlayerInjuryRiskIndex(p) }))
+    const risiko = squad.filter(p => !(p.injured > 0)).map(p => ({ p, r: getPlayerInjuryChance(p) }))
         .sort((a, b) => b.r - a.r).slice(0, 5);
-    const farbe = r => r >= 1.5 ? 'var(--danger)' : r >= 1.15 ? 'var(--accent)' : 'var(--primary)';
+    const farbe = r => r >= 0.045 ? 'var(--danger)' : r >= 0.0345 ? 'var(--accent)' : 'var(--primary)';
 
     let html = `<div style="font-size:var(--fs-caption); display:grid; grid-template-columns:1fr 1fr; gap:3px; margin-bottom:6px;">
         <div>Physiotherapeut: <strong>${staffMembers.physio.hired ? 'eingestellt' : 'fehlt'}</strong></div>
@@ -10578,11 +10642,11 @@ function renderMedicalDepartmentPanel() {
         ? verletzt.map(p => `<div style="font-size:var(--fs-caption); display:flex; justify-content:space-between;"><span>${p.pos} ${p.name}</span><span style="color:var(--danger);">noch ${p.injured} Spiel(e) · ${p.timesInjured || 1}. Verletzung</span></div>`).join('')
         : '<div style="font-size:var(--fs-caption); color:var(--text-muted);">Keine Verletzten.</div>';
 
-    html += '<div style="font-size:var(--fs-caption); font-weight:bold; margin:6px 0 3px;">⚠️ Höchstes Verletzungsrisiko</div>';
+    html += '<div style="font-size:var(--fs-caption); font-weight:bold; margin:6px 0 3px;">⚠️ Echte Verletzungschance je Spieltag</div>';
     html += risiko.map(({ p, r }) => `<div style="font-size:var(--fs-caption); display:flex; justify-content:space-between;"><span>${p.pos} ${p.name} (${p.age || '?'})</span>
-        <span style="color:${farbe(r)};">${r >= 1.5 ? 'hoch' : r >= 1.15 ? 'erhöht' : 'normal'} (×${r.toFixed(2)})</span></div>`).join('');
+        <span style="color:${farbe(r)};">${r >= 0.045 ? 'hoch' : r >= 0.0345 ? 'erhöht' : 'normal'} (${(r * 100).toFixed(2).replace('.', ',')} %)</span></div>`).join('');
     html += renderInjuryRanking();
-    html += '<div style="font-size:var(--fs-micro); color:var(--text-muted); margin-top:4px;">Risiko steigt mit Trainingshärte, Alter, früheren Verletzungen und niedriger Fitness. Physio und Reha verkürzen die Ausfallzeit.</div>';
+    html += '<div style="font-size:var(--fs-micro); color:var(--text-muted); margin-top:4px;">Echte Chance je eingesetztem Spieler und Spieltag - inklusive Wochenplan-Belastung, Wetter, Zweikampfhärte, Trainingslager und Stadion. Physio und Reha verkürzen die Ausfallzeit.</div>';
     box.innerHTML = html;
 }
 
@@ -10629,6 +10693,7 @@ function agePlayer(p) {
     const alt = p.strength;
     p.strength = Math.max(20, Math.min(99, p.strength + delta));
     if (p.strength !== alt && typeof calculatePlayerMarketValue === 'function') p.marketValue = calculatePlayerMarketValue(p.strength);
+    if (p.strength > alt && typeof zieheGehaltNachStaerke === 'function') zieheGehaltNachStaerke(p, alt); // V3
     return p.strength - alt;
 }
 
@@ -10640,18 +10705,69 @@ function getTrainingStrengthCap(p) {
     const alter = p.age || 25;
     return alter <= 21 ? 3 : alter <= 25 ? 2 : alter <= 29 ? 1 : 0;
 }
+// Reparatur 3.184 (V3): Gehalt folgt der Stärke. Bei jedem Stärkegewinn
+// wird p.wage anteilig auf das neue Marktgehalt (GEHALT_ANKER) nachgezogen,
+// statt erst sprunghaft bei der nächsten Vertragsverlängerung. Wer auf
+// Marktgehalt verdient, bekommt den vollen Zuwachs (z. B. Stärke 55 -> 56
+// = rund +450 €/SpT), wer darunter liegt, den anteiligen.
+function zieheGehaltNachStaerke(p, alteStaerke) {
+    if (!p || !(p.strength > alteStaerke)) return;
+    if (typeof calculatePlayerWage !== 'function' || typeof calculatePlayerMarketValue !== 'function') return;
+    const marktAlt = calculatePlayerWage(calculatePlayerMarketValue(alteStaerke), alteStaerke);
+    const marktNeu = calculatePlayerWage(calculatePlayerMarketValue(p.strength), p.strength); // neutral wie marktAlt, Zuwachs = reine Ankerkurve
+    const delta = marktNeu - marktAlt;
+    if (delta <= 0) return;
+    const altWage = p.wage || 0;
+    if (altWage <= 0) { p.wage = marktNeu; return; }
+    const anteil = Math.min(1, altWage / Math.max(1, marktAlt));
+    p.wage = Math.max(altWage, Math.round((altWage + delta * anteil) / 10) * 10);
+}
 function grantTrainingStrength(p) {
     if (!p.trainingGains || p.trainingGains.season !== game.season) p.trainingGains = { season: game.season, n: 0 };
     if (p.trainingGains.n >= getTrainingStrengthCap(p) || p.strength >= 99) return false;
+    // Potenzial ist eine harte Obergrenze (Reparatur 3.183, V5).
+    if (typeof p.potential === 'number' && p.strength >= p.potential) return false;
+    const alteStaerke = p.strength;
     p.trainingGains.n++;
     p.strength++;
+    if (typeof calculatePlayerMarketValue === 'function') p.marketValue = calculatePlayerMarketValue(p.strength);
+    zieheGehaltNachStaerke(p, alteStaerke); // V3: Training -> Gehalt
     return true;
+}
+
+// Reparatur 3.183 (T1): Einzelwerte zählen in der Simulation. Die effektive
+// Stärke speist sich positionsgewichtet aus Tempo/Schuss/Pass/Abwehr/Physis:
+// +1 trainierter Stat hebt die effektive Stärke messbar (statt nur die Zahl
+// im Popup), gedeckelt auf ±3 Punkte gegenüber der Gesamtstärke.
+function getEffectivePlayerStrength(p) {
+    const gewichte = {
+        TW: { defense: 0.5, physique: 0.3, pace: 0.1, passing: 0.1 },
+        ABW: { defense: 0.4, physique: 0.25, pace: 0.2, passing: 0.15 },
+        MIT: { passing: 0.4, pace: 0.2, shooting: 0.2, defense: 0.2 },
+        ST: { shooting: 0.45, pace: 0.25, passing: 0.15, physique: 0.15 }
+    }[p.pos] || { passing: 0.4, pace: 0.2, shooting: 0.2, defense: 0.2 };
+    let statSchnitt = 0;
+    for (let stat in gewichte) statSchnitt += (typeof p[stat] === 'number' ? p[stat] : p.strength) * gewichte[stat];
+    const bonus = Math.max(-3, Math.min(3, 0.35 * (statSchnitt - p.strength)));
+    return p.strength + bonus;
+}
+
+// Reparatur 3.183 (V5): Jugend-Boni respektieren das Potenzial als harte
+// Obergrenze - kein Hospitant und kein Jugend-Bonus über das Potenzial.
+function jugendStaerkePlus(p, delta = 1) {
+    if (!p) return 0;
+    if (typeof ensureYouthPotential === 'function') ensureYouthPotential(p);
+    const deckel = typeof p.potential === 'number' ? p.potential : 99;
+    const vorher = p.strength;
+    p.strength = Math.max(vorher, Math.min(deckel, 99, vorher + delta));
+    if (p.strength > vorher && typeof zieheGehaltNachStaerke === 'function') zieheGehaltNachStaerke(p, vorher); // V3
+    return p.strength - vorher;
 }
 
 // Spieler-Popup (25.21): wie viel Training diese Saison noch bringen kann.
 function getTrainingGainsLabel(p) {
     const cap = getTrainingStrengthCap(p);
-    if (!cap) return 'ausgereizt (ab 30 nur noch Spielpraxis)';
+    if (!cap) return 'ausgereizt (ab 30 kein Trainingsplus mehr)'; // Reparatur 3.184 (V4): ehrliches Label
     const n = p.trainingGains && p.trainingGains.season === game.season ? p.trainingGains.n : 0;
     return `${n}/${cap} Punkte diese Saison${n >= cap ? ' - mehr bringt Training erst nächste Saison' : ''}`;
 }
@@ -11538,7 +11654,7 @@ function cleanupLegacyDevelopmentState() {
         let elf = secondTeamSquad.filter(p => secondTeamLineup.includes(p.id) && zweiteVerfuegbar(p));
         let basis = elf.length >= 7 ? elf : secondTeamSquad;
         let sum = basis.reduce((acc, p) => acc + p.strength * ((p.fitness || 100) / 100)
-            * (0.92 + (p.dailyForm != null ? p.dailyForm : 50) / 625)
+            * (0.9 + (p.dailyForm != null ? p.dailyForm : 50) / 500) // Reparatur 3.185 (T15): gleiche Tagesform-Formel wie die Erste (0,9 + Form/500)
             * (0.96 + (p.morale || 70) / 2500), 0);
         let avg = sum / basis.length;
         if (elf.length >= 7 && elf.length < 11) avg -= (11 - elf.length) * 1.5;
@@ -11889,8 +12005,12 @@ function cleanupLegacyDevelopmentState() {
             }
             if (loan.duration <= 0) {
                 let p = loan.player;
-                let devBonus = 1 + Math.floor(Math.random() * 3); // +1 bis +3 durch die Leihe
-                p.strength = Math.min(99, p.strength + devBonus);
+                let devBonus = 0; // +1 bis +3 durch die Leihe, aber im Saison-Cap (V1)
+                const devWurf = 1 + Math.floor(Math.random() * 3);
+                for (let i = 0; i < devWurf; i++) {
+                    if (typeof grantTrainingStrength === 'function' && grantTrainingStrength(p)) devBonus++;
+                    else break;
+                }
                 secondTeamSquad.push(p);
                 loanedPlayers.splice(i, 1);
                 autoLineupSecondTeam();
@@ -11917,6 +12037,12 @@ function cleanupLegacyDevelopmentState() {
         if (zweiteAktiv() && p.zweiteEinsatzKey === zweiteSpieltagKey()) {
             showToast(`🚫 ${p.name} hat an diesem Spieltag schon für die Zweite gespielt – hochziehen geht ab dem nächsten Spieltag.`, 'error', 5000);
             return;
+        }
+        // Reparatur 3.184 (V6): Gehalt beim Hochziehen neu ansetzen
+        // (Marktgehalt zur aktuellen Stärke, nie gekürzt).
+        if (typeof calculatePlayerWage === 'function') {
+            const marktGehalt = calculatePlayerWage(p.marketValue || calculatePlayerMarketValue(p.strength), p.strength);
+            p.wage = Math.max(p.wage || 0, marktGehalt);
         }
         secondTeamSquad.splice(idx, 1);
         secondTeamLineup = secondTeamLineup.filter(pid => pid !== id);
@@ -12300,6 +12426,11 @@ function cleanupLegacyDevelopmentState() {
     function tickSecondTeamRoutine() {
         if (typeof istFreigeschaltet === 'function' && !istFreigeschaltet('zweite')) return;   // gesperrt: Betrieb ruht
         if (!game.secondTeam.isActive || secondTeamSquad.length === 0) return;
+        // Reparatur 3.184 (V9): Wochenplan, Team-Schwerpunkt und Intensität
+        // der Ersten wirken reduziert auch auf die Zweite (zusätzlich zu
+        // ihrem eigenen Fokus und Stab) - vorher bekam sie davon nichts.
+        const wochenDominantZweite = (typeof computeWeeklyTrainingStats === 'function') ? computeWeeklyTrainingStats().dominant : null;
+        const intensitaetZweite = game.trainingIntensity || 'normal';
         zweiteNameAnpassen();
         // Patch 1.11: einmal je Spieltag die echte Entwicklung der
         // Zweiten abrechnen (Einsätze, Form, Moral, Stärke, eigene
@@ -12348,10 +12479,15 @@ function cleanupLegacyDevelopmentState() {
                             if (alter <= 25) {
                                 let chance = alter <= 21 ? 0.13 : alter <= 23 ? 0.10 : 0.06;
                                 if (game.secondTeam.trainingFocus === 'technik') chance += 0.03;
+                                // V9: Wochenplan/Schwerpunkt/Intensität der Ersten, reduziert.
+                                if (wochenDominantZweite === 'technik' || game.teamTraining === 'technik') chance += 0.02;
+                                if (intensitaetZweite === 'hart') chance += 0.02;
+                                else if (intensitaetZweite === 'locker') chance -= 0.01;
                                 if (secondTeamStaff.nachwuchsKoordinator.hired) chance += 0.06;
                                 if (pl.dailyForm >= 65) chance += 0.03;
-                                if (Math.random() < chance && pl.strength < 99) {
-                                    pl.strength++;
+                                if (Math.random() < chance && typeof grantTrainingStrength === 'function' && grantTrainingStrength(pl)) {
+                                    // Gemeinsamer Saison-Cap Erste+Zweite (V1): derselbe
+                                    // trainingGains-Zähler, Wechsel setzt ihn nicht zurück.
                                     pl.marketValue = calculatePlayerMarketValue(pl.strength);
                                     pushSecondTeamDevelopmentNote(`🌱 ${pl.name} (${alter} J.) hat sich in der Zweiten auf Stärke ${pl.strength} verbessert.`);
                                     if (zweiteHinweis(pl).startsWith('🚪')) {
@@ -12399,24 +12535,47 @@ function cleanupLegacyDevelopmentState() {
         // aber nicht unbrauchbar wird.
         let erholung = secondTeamStaff.physio.hired ? 8 : 4;
         if (game.secondTeam.trainingFocus === 'kondition') erholung += 3;
+        // V9: Kondition/Erholung aus Wochenplan und Schwerpunkt hilft auch
+        // der Zweiten (reduziert), harte Intensität kostet sie Kraft.
+        if (wochenDominantZweite === 'kondition' || game.teamTraining === 'kondition') erholung += 2;
+        if (wochenDominantZweite === 'erholung' || game.teamTraining === 'erholung') erholung += 2;
+        if (intensitaetZweite === 'locker') erholung += 2;
+        else if (intensitaetZweite === 'hart') erholung -= 2;
         secondTeamSquad.forEach(p => {
             const spielt = secondTeamLineup.includes(p.id);
             p.fitness = Math.max(55, Math.min(100, (p.fitness || 100) - (spielt ? 7 : 2) + erholung));
+        });
+        // V9: Individueller Fokus gilt auch in der Zweiten (reduzierte Chance,
+        // Startelf mehr als Bank, Verletzte gar nicht) - ein herabgestufter
+        // Spieler trainiert seinen Fokus weiter statt brachzuliegen.
+        secondTeamSquad.forEach(p => {
+            if ((p.injured || 0) > 0 || (p.zweiteVerletzt || 0) > 0) return;
+            if (!p.individualFocus || p.individualFocus === 'allgemein') return;
+            const chance = secondTeamLineup.includes(p.id) ? 0.06 : 0.02;
+            if (Math.random() >= chance) return;
+            if (p.individualFocus === 'elfmeter') {
+                p.penaltyTrainingBonus = Math.min(0.15, (p.penaltyTrainingBonus || 0) + 0.01);
+                return;
+            }
+            const statMapZweite = { torschuss: 'shooting', passspiel: 'passing', zweikampf: 'defense', tempo: 'pace', torwart: 'physique' };
+            const statZweite = statMapZweite[p.individualFocus];
+            if (statZweite) p[statZweite] = Math.min(99, (p[statZweite] || 60) + 1);
+            if (p.individualFocus === 'torwart' && p.pos === 'TW') p.keeperTrainingBonus = Math.min(0.05, (p.keeperTrainingBonus || 0) + 0.005);
         });
         // Nachwuchs-Koordinator ohne Paket O: bisheriges Verhalten.
         if (!zweiteAktiv() && secondTeamStaff.nachwuchsKoordinator.hired) {
             secondTeamSquad.filter(p => (p.age || 30) <= 23).forEach(p => {
                 let chance = 0.10 + (game.secondTeam.trainingFocus === 'technik' ? 0.05 : 0);
-                if (Math.random() < chance) {
-                    p.strength = Math.min(99, p.strength + 1);
+                if (Math.random() < chance && typeof grantTrainingStrength === 'function' && grantTrainingStrength(p)) {
                     p.marketValue = calculatePlayerMarketValue(p.strength);
                     pushSecondTeamDevelopmentNote(`🌱 ${p.name} (${p.age} J.) hat sich auf Stärke ${p.strength} verbessert.`);
                 }
             });
         }
-        // Co-Trainer: stellt die Reserve selbstständig auf – aber nur
-        // ohne Paket O, sonst bleibt deine eigene Aufstellung stehen.
-        if (!zweiteAktiv() && secondTeamStaff.coTrainer.hired) autoLineupSecondTeam();
+        // Reserve-Co-Trainer (Reparatur 3.183, P3): stellt die Reserve vor
+        // jedem Spieltag automatisch bestmöglich auf - auch mit Patch 1.11
+        // (Paket O) aktiv, nicht nur im Legacy-Zweig ohne Paket O.
+        if (secondTeamStaff.coTrainer.hired) autoLineupSecondTeam();
     }
 
     function pushSecondTeamDevelopmentNote(text) {
@@ -12498,8 +12657,7 @@ function cleanupLegacyDevelopmentState() {
             if (alter > 25) return;
             let chance = chanceProSpieler * (alter <= 21 ? 1.5 : 1);
             if (secondTeamStaff.nachwuchsKoordinator.hired) chance *= 1.6;
-            if (Math.random() < chance) {
-                p.strength = Math.min(99, p.strength + 1);
+            if (Math.random() < chance && typeof grantTrainingStrength === 'function' && grantTrainingStrength(p)) {
                 p.marketValue = calculatePlayerMarketValue(p.strength);
                 entwickelt.push(p.name);
             }
@@ -15443,7 +15601,9 @@ function renderTransferPokerBox() {
         marketPlayers = [];
         freeAgentPlayers = [];
         loanablePlayers = [];
-        let discount = 1.0 - (staffMembers.scout.hired ? 0.15 : 0);
+        // Reparatur 3.183 (P1): Scout-Rabatt stufenabhängig (15 % / 18 % / 21 %),
+        // krank ohne Interim = kein Rabatt, Interim = halber Rabatt.
+        let discount = 1.0 - getScoutRabatt();
         // Personal-Synergie "Verhandlungsprofis": Chef-Scout + Sportdirektor zusammen geben
         // weitere 5% Rabatt bei Transfers.
         if (typeof getActiveStaffSynergies === 'function' && getActiveStaffSynergies().some(s => s.bonusKey === 'transferDiscount')) discount -= 0.05;
@@ -15544,7 +15704,8 @@ function renderTransferPokerBox() {
     function tickTransferMarketRotation() {
         if (!Array.isArray(marketPlayers) || marketPlayers.length === 0) return;
         if (Math.random() > 0.20) return;
-        let discount = 1.0 - (staffMembers.scout.hired ? 0.15 : 0);
+        // Reparatur 3.183 (P1): Scout-Rabatt stufenabhängig (siehe refreshTransferMarket).
+        let discount = 1.0 - getScoutRabatt();
         if (typeof getActiveStaffSynergies === 'function' && getActiveStaffSynergies().some(sy => sy.bonusKey === 'transferDiscount')) discount -= 0.05;
         let minStr = 50 + (3 - game.leagueLevel) * 9;
         let idx = Math.floor(Math.random() * marketPlayers.length);
@@ -17622,7 +17783,7 @@ const SCREEN_HINTS = {
     'screen-squad': 'Die Startelf zählt: ' + fwHint('Stärke') + ' × ' + fwHint('Fitness') + ' × ' + fwHint('Tagesform') + '. „Trainer stellt Top-Elf auf“ wählt automatisch die fitteste starke Elf. Formation und Spielstil ändern Angriff, Abwehr und Kraftverbrauch.',
     'screen-transfer': 'Angebote für deine Spieler findest du unter „Angebote“. Neue Spieler gibt es im Transfermarkt (10 pro Fenster) - die Ablöse lässt sich mit 🃏 Verhandeln drücken, Sofortkauf zahlt die Forderung -, ablösefrei bei den Vereinslosen oder auf Leihbasis. Achte auf das ' + fwHint('Gehaltsbudget') + '.',
     'screen-finances': 'Jede Einnahme und Ausgabe steht im Buchungsjournal. Im Minus gilt eine Transfersperre; anhaltende Verluste bestraft das ' + fwHint('Financial Fairplay') + ' bis hin zum Punktabzug. Sponsoren-Angebote kannst du nachverhandeln.',
-    'screen-training': 'Der Wochenschwerpunkt wirkt nach jedem Spieltag: Kondition hilft der Fitness, Taktik sicher der Teamstärke, Match-Prep noch mehr - wenn du den Stil des nächsten Gegners richtig tippst, Erholung senkt das Verletzungsrisiko.',
+    'screen-training': 'Der Wochenschwerpunkt wirkt nach jedem Spieltag: Kondition senkt den Fitnessverlust der Startelf um 1 und lässt die Bank schneller erholen (31 statt 26), Taktik hilft der Teamstärke, Match-Prep noch mehr - wenn du den Stil des nächsten Gegners richtig tippst, Erholung senkt das Verletzungsrisiko.',
     'screen-stadium': 'Stadionausbau wird voll bezahlt, wenn er beginnt, und ist nach einigen Spieltagen fertig. Für den Aufstieg brauchst du ' + fwHint('Lizenzauflagen') + ' (z. B. Flutlicht für die 3. Liga) - die Übersicht steht hier.',
     'screen-inbox': 'Im Postfach landen alle Ereignisse. Der Link in jeder Nachricht führt direkt zum passenden Bildschirm.',
     'screen-league': 'Platz 1-2 steigt direkt auf, Platz 3 spielt Relegation. Die letzten zwei steigen ab, Platz 16 muss in die Relegation.'
@@ -19088,7 +19249,8 @@ function renderBoardRoomPanel() {
 
     // Ablöse eines Scouting-Fundes: Marktwert mit Scout- und Synergie-Rabatt
     function getScoutDiscount() {
-        let discount = 1.0 - (staffMembers.scout.hired ? 0.15 : 0);
+        // Reparatur 3.183 (P1): Scout-Rabatt stufenabhängig (15 % / 18 % / 21 %).
+        let discount = 1.0 - getScoutRabatt();
         if (typeof getActiveStaffSynergies === 'function' && getActiveStaffSynergies().some(s => s.bonusKey === 'transferDiscount')) discount -= 0.05;
         return discount;
     }
@@ -19401,7 +19563,8 @@ function renderBoardRoomPanel() {
         }
         if (game.merchDoubleNextMatch) mods.push({ label: '⚡ Premium-Booster: doppelter Absatz', mult: 2, channel: 'stadium' });
         if (campusBuildings.megastore.lvl > 0) mods.push({ label: `Fanshop Megastore (Stufe ${campusBuildings.megastore.lvl})`, mult: 1 + campusBuildings.megastore.lvl * 0.45, channel: 'city' });
-        if (staffMembers.marketingDir.hired) mods.push({ label: 'Marketing-Direktor', mult: 1.6, channel: 'online' });
+        // Reparatur 3.183 (P1): Online-Merch stufenabhängig (x1,6 / x1,75 / x1,9).
+        if (staffWirkt('marketingDir')) mods.push({ label: 'Marketing-Direktor', mult: getMarketingEffekt().online, channel: 'online' });
         if (managerRPG.perks.tycoon) mods.push({ label: 'Perk "Tycoon"', mult: 1.25, channel: 'alle' });
         if (merchExtras.seasonalCollection.active) mods.push({ label: `Saisonale Kollektion (+${merchExtras.seasonalCollection.boostPercent}%)`, mult: 1 + merchExtras.seasonalCollection.boostPercent / 100, channel: 'alle' });
         if (won !== undefined && won !== null) mods.push({ label: won ? 'Sieg-Euphorie' : 'Ergebnis gedämpft', mult: won ? 1.35 : 0.85, channel: 'stadium' });
@@ -19446,7 +19609,9 @@ function renderBoardRoomPanel() {
         // festen Pauschalen - ein Sechstligist verkauft dort entsprechend wenig.
         let cityBudget = avgAtt * 0.8 * (1 + campusBuildings.megastore.lvl * 0.45)
             * (0.4 + (game.fans / 100) * 0.9) * jitter();
-        let marketingBonus = staffMembers.marketingDir.hired ? 1.6 : 1.0;
+        // Reparatur 3.183 (P1): Online-Merch stufenabhängig (x1,6 / x1,75 / x1,9),
+        // ohne Marketing-Direktor (oder krank ohne Interim) kein Bonus.
+        let marketingBonus = getMarketingEffekt().online;
         let starFactor = 1 + Math.max(0, topStrength - 55) * 0.012;
         let onlineBudget = avgAtt * 0.6 * marketingBonus * starFactor
             * (0.4 + (game.boardSat / 100) * 0.6) * jitter();
@@ -19723,7 +19888,7 @@ function renderBoardRoomPanel() {
         let totalCost = m.cost * amount;
         if (game.money < totalCost) { showToast(`Vereinskonto reicht nicht: ${formatVal(totalCost)} nötig, ${formatVal(game.money)} vorhanden.`, 'error', 4500); return; }
         playSound('click');
-        game.money -= totalCost;
+        if (typeof bucheMitLabel === 'function') bucheMitLabel(`📦 Fanshop-Nachbestellung ${m.name}`, -totalCost); else game.money -= totalCost;
         m.stock += amount;
         renderMerchView();
         updateUI();
@@ -19746,32 +19911,38 @@ function renderBoardRoomPanel() {
     }
 
     function runFanshopManagerTasks() {
-        if (!staffMembers.fanshopManager.hired) return;
+        if (!staffWirkt('fanshopManager')) return;
         let task = staffMembers.fanshopManager.task || 'restock';
 
+        // Reparatur 3.183 (P1): Weiterbildung - Stufe 1/2/3 bestellt früher und mehr nach
+        // (Schwelle 120/180/240, Zielbestand 300/400/500), Interim mit halber Stufe.
+        const effStufe = staffStufe('fanshopManager') * staffEffektFaktor('fanshopManager');
+        const schwelle = Math.round(60 + 60 * effStufe);
+        const zielbestand = Math.round(200 + 100 * effStufe);
         if (task === 'restock') {
             for (let key in merchandise) {
                 let m = merchandise[key];
-                if (m.stock < 120) {
-                    let orderAmount = 300 - m.stock;
+                if (m.stock < schwelle) {
+                    let orderAmount = zielbestand - m.stock;
                     let cost = Math.round(m.cost * orderAmount);
                     if (game.money >= cost) {
-                        game.money -= cost;
+                        if (typeof bucheMitLabel === 'function') bucheMitLabel(`📦 Fanshop-Nachbestellung ${m.name}`, -cost); else game.money -= cost;
                         m.stock += orderAmount;
                     }
                 }
             }
         } else if (task === 'pricing') {
+            const schritt = Math.max(1, Math.round(effStufe));
             for (let key in merchandise) {
                 let m = merchandise[key];
-                if (m.price < m.optimalPrice) m.price = Math.min(m.optimalPrice, m.price + 1);
-                else if (m.price > m.optimalPrice) m.price = Math.max(m.optimalPrice, m.price - 1);
+                if (m.price < m.optimalPrice) m.price = Math.min(m.optimalPrice, m.price + schritt);
+                else if (m.price > m.optimalPrice) m.price = Math.max(m.optimalPrice, m.price - schritt);
             }
         } else if (task === 'promo') {
             for (let key in merchandise) {
                 let m = merchandise[key];
-                if (m.stock > 400) {
-                    m.price = Math.max(Math.ceil(m.cost * 1.1), Math.round(m.price * 0.85));
+                if (m.stock > Math.round(450 - 50 * effStufe)) {
+                    m.price = Math.max(Math.ceil(m.cost * 1.1), Math.round(m.price * (0.88 - 0.03 * effStufe)));
                 }
             }
         }
@@ -20440,7 +20611,8 @@ function renderBoardRoomPanel() {
                         if (!youthTalents.length) return { ok: false, text: 'In der Jugendakademie ist derzeit niemand - erst scouten.' };
                         game.money -= summe;
                         let talent = youthTalents[Math.floor(Math.random() * youthTalents.length)];
-                        talent.strength = Math.min(99, talent.strength + 3);
+                        if (typeof jugendStaerkePlus === 'function') jugendStaerkePlus(talent, 3);
+                        else talent.strength = Math.min(talent.potential || 99, talent.strength + 3);
                         return { ok: true, text: `${talent.name} bekommt ein Extraprogramm und wächst auf Stärke ${talent.strength}.` };
                     }
                 },
@@ -22860,7 +23032,12 @@ function initZugaenglichkeit() {
         if (typeof applyWeeklyTrainingPreset === 'function') {
             game.preCampWeeklyPlan = { ...game.weeklyTrainingPlan };
             game.weeklyTrainingPlan = { mo: 'kondition', di: 'technik', mi: 'kondition', do: 'taktik', fr: 'technik', sa: 'kondition', so: 'erholung' };
-            game.teamTraining = computeWeeklyTrainingStats().mappedTeamTraining;
+            // Reparatur 3.184 (T12): Lager-Plan merken, damit nach Ablauf nur
+            // zurückgeschrieben wird, wenn der Nutzer nichts geändert hat.
+            game.campWeeklyPlan = { ...game.weeklyTrainingPlan };
+            // Reparatur 3.183 (T4): Das Lager setzt nur den Wochenplan - der
+            // Team-Schwerpunkt wird nicht mehr überschrieben, der Wochenplan
+            // verfeinert ihn stattdessen.
         }
 
         let sponsorText = '';
@@ -22871,7 +23048,7 @@ function initZugaenglichkeit() {
 
         updateUI();
         addInboxMessage('vertrag', `✈️ ${cfg.label} beendet!`, `Team ist topfit & gestärkt. Für die nächsten ${cfg.matches} Spieltage: -${Math.round(cfg.injuryReduction*100)}% Verletzungsrisiko${cfg.strengthBonus>0 ? `, +${cfg.strengthBonus} Teamstärke` : ''}.${sponsorText}`, 'screen-calendar');
-        showNotice(`✈️ ${cfg.label} beendet`, `Alle Spieler sind topfit und gestärkt zurück.\n\nBonus für die nächsten ${cfg.matches} Spieltage: ${Math.round(cfg.injuryReduction*100)}% weniger Verletzungsrisiko${cfg.strengthBonus>0 ? `, dazu +${cfg.strengthBonus} Teamstärke` : ''}.${sponsorText}`);
+        showNotice(`✈️ ${cfg.label} beendet`, `Alle Spieler sind topfit und gestärkt zurück.\n\nBonus für die nächsten ${cfg.matches} Spieltage: ${Math.round(cfg.injuryReduction*100)}% weniger Verletzungsrisiko${cfg.strengthBonus>0 ? `, dazu +${cfg.strengthBonus} Teamstärke` : ''}.${sponsorText}\n\n⚠️ Achtung Belastung: Im Lager läuft ein intensiver Sonder-Wochenplan (Belastungsindex 26 % statt üblich 2–10 %). Du kannst ihn im Training jederzeit ändern - deine Änderungen bleiben nach dem Lager erhalten, nur ein unveränderter Lager-Plan wird auf deinen alten Plan zurückgesetzt.`);
     }
 
 
@@ -22926,9 +23103,9 @@ function initZugaenglichkeit() {
     }
 
     function setWeeklyTrainingDay(day, type) {
+        // Reparatur 3.183 (T4): Der Wochenplan verfeinert den Team-Schwerpunkt,
+        // er überschreibt ihn nicht mehr (und umgekehrt).
         game.weeklyTrainingPlan[day] = type;
-        let stats = computeWeeklyTrainingStats();
-        game.teamTraining = stats.mappedTeamTraining;
         renderTrainingView();
         updateUI();
     }
@@ -22942,8 +23119,6 @@ function initZugaenglichkeit() {
             regeneration: { mo: 'erholung', di: 'erholung', mi: 'ausgeglichen', do: 'erholung', fr: 'ausgeglichen', sa: 'frei', so: 'frei' }
         };
         game.weeklyTrainingPlan = { ...(PRESETS[preset] || PRESETS.ausgeglichen) };
-        let stats = computeWeeklyTrainingStats();
-        game.teamTraining = stats.mappedTeamTraining;
         renderTrainingView();
         updateUI();
         showToast(`📅 Standardplan "${preset}" übernommen!`, 'success');
@@ -22966,8 +23141,8 @@ function initZugaenglichkeit() {
             let riskColor = stats.risk > 18 ? 'var(--danger)' : (stats.risk > 10 ? 'var(--accent)' : 'var(--primary)');
             statsBox.innerHTML = `
                 <span>📊 Einheiten: <strong>${stats.sessionCount}</strong></span>
-                <span>🩹 Verletzungsrisiko: <strong style="color:${riskColor};">${stats.risk}%</strong></span>
-                <span>🎯 Schwerpunkt: <strong>${WEEKLY_TRAINING_UNITS[stats.dominant]?.label || 'Ausgeglichen'}</strong></span>
+                <span>🩹 Belastungsindex: <strong style="color:${riskColor};">${stats.risk}%</strong> <span style="color:var(--text-muted);">(Wochenplan-Last, echte Chance im Medizin-Panel)</span></span>
+                <span>🎯 Wochenplan-Schwerpunkt: <strong>${WEEKLY_TRAINING_UNITS[stats.dominant]?.label || 'Ausgeglichen'}</strong> (verfeinert den Team-Schwerpunkt)</span>
             `;
         }
         renderCustomWeeklyPlanTemplates();
@@ -22994,7 +23169,6 @@ function initZugaenglichkeit() {
         let tmpl = game.customWeeklyPlanTemplates?.[idx];
         if (!tmpl) return;
         game.weeklyTrainingPlan = { ...tmpl.plan };
-        game.teamTraining = computeWeeklyTrainingStats().mappedTeamTraining;
         renderTrainingView();
         updateUI();
         showToast(`📅 Vorlage "${tmpl.name}" übernommen!`, 'success');
@@ -23049,7 +23223,7 @@ function initZugaenglichkeit() {
         if (!playerSel || !statSel || !coachSel) return;
         playerSel.innerHTML = squad.map(p => `<option value="${p.id}">${p.name} (${p.pos})</option>`).join('');
         statSel.innerHTML = Object.keys(SKILL_TRAINING_STATS).map(k => `<option value="${k}">${SKILL_TRAINING_STATS[k]}</option>`).join('');
-        let availableCoaches = Object.keys(SKILL_TRAINING_COACHES).filter(k => staffMembers[k] && staffMembers[k].hired);
+        let availableCoaches = Object.keys(SKILL_TRAINING_COACHES).filter(k => staffMembers[k] && staffWirkt(k));
         coachSel.innerHTML = availableCoaches.length > 0
             ? availableCoaches.map(k => `<option value="${k}">${SKILL_TRAINING_COACHES[k].name}</option>`).join('')
             : '<option value="">Kein geeigneter Trainer eingestellt!</option>';
@@ -23066,7 +23240,7 @@ function initZugaenglichkeit() {
         let p = squad.find(x => x.id === playerId);
         let coach = SKILL_TRAINING_COACHES[coachKey];
         if (!p || !coach) { showToast('Bitte Spieler und Trainer auswählen!', 'error'); return; }
-        if (!staffMembers[coachKey] || !staffMembers[coachKey].hired) { showToast('Dieser Trainer ist nicht eingestellt!', 'error'); return; }
+        if (!staffMembers[coachKey] || !staffWirkt(coachKey)) { showToast('Dieser Trainer ist nicht eingestellt oder fällt krank aus (Interim im Personal-Screen buchbar)!', 'error'); return; }
         if (coach.restrictToGK && p.pos !== 'TW') { showToast('Dieser Trainer bildet nur Torhüter fort!', 'error'); return; }
         if (coach.restrictToStats && !coach.restrictToStats.includes(stat)) { showToast(`Dieser Trainer kann nur ${coach.restrictToStats.map(s => SKILL_TRAINING_STATS[s]).join('/')} trainieren!`, 'error'); return; }
         if ((game.skillTrainingQueue || []).some(s => s.playerId === playerId)) { showToast(`${p.name} wird bereits fortgebildet!`, 'error'); return; }
@@ -23076,7 +23250,7 @@ function initZugaenglichkeit() {
         game.money -= cost;
         if (!game.skillTrainingQueue) game.skillTrainingQueue = [];
         game.skillTrainingQueue.push({ playerId, playerName: p.name, stat, statLabel: SKILL_TRAINING_STATS[stat], coachKey, coachName: coach.name, boost: coach.boost, matchdaysLeft: coach.days, totalDays: coach.days });
-        addInboxMessage('vertrag', `💪 Fähigkeitstraining gestartet: ${p.name}`, `${coach.name} bildet ${p.name} in "${SKILL_TRAINING_STATS[stat]}" fort - in ${coach.days} Spieltagen +${coach.boost} garantiert.`, 'screen-training');
+        addInboxMessage('vertrag', `💪 Fähigkeitstraining gestartet: ${p.name}`, `${coach.name} bildet ${p.name} in "${SKILL_TRAINING_STATS[stat]}" fort - in ${coach.days} Spieltagen +${coach.boost} garantiert. Die Gesamtstärke steigt nur, wenn der Saison-Trainings-Cap noch Luft hat.`, 'screen-training');
         showToast(`💪 Fähigkeitstraining für ${p.name} gestartet!`, 'success');
         renderTrainingView();
         updateUI();
@@ -23091,14 +23265,14 @@ function initZugaenglichkeit() {
             let p = squad.find(x => x.id === s.playerId);
             if (p) {
                 p[s.stat] = Math.min(99, (p[s.stat] || 0) + s.boost);
-                // Blocker-Reparatur (Audit 3.167, Punkt 8): Bezahltes Fähigkeitstraining
-                // gibt jetzt +1 Stärke dazu - vorher stiegen nur Einzelwerte (Tempo,
-                // Abwehr ...), die die Simulation kaum liest, das Geld war also fast
-                // wirkungslos. Gilt im Rahmen des Trainings-Deckels (grantTrainingStrength,
-                // js/player-development.js: nach Alter max. +3/+2/+1/0 je Saison).
-                let staerkePlus = (typeof grantTrainingStrength === 'function') ? grantTrainingStrength(p) : false;
-                addInboxMessage('vertrag', `💪 Fähigkeitstraining abgeschlossen: ${p.name}`, `${s.statLabel} von ${p.name} um ${s.boost} Punkte gesteigert (${s.coachName})${staerkePlus ? ' - dazu +1 Gesamtstärke!' : ' (Gesamtstärke-Deckel dieser Saison bereits erreicht)'}.`, 'screen-squad');
-                showToast(`💪 ${p.name}: ${s.statLabel} +${s.boost}${staerkePlus ? ' · Stärke +1' : ''}!`, 'success');
+                // Reparatur 3.183 (V2): Bezahltes Skill-Training zählt in
+                // denselben Saison-Cap wie das kostenlose Einzeltraining.
+                // Ist der Cap voll (oder ab 30 Cap 0), gibt es nur den
+                // Einzelwert-Boost, der über T1 trotzdem in der Teamstärke zählt.
+                const staerkePlus = (typeof grantTrainingStrength === 'function') ? grantTrainingStrength(p) : false;
+                if (typeof calculatePlayerMarketValue === 'function') p.marketValue = calculatePlayerMarketValue(p.strength);
+                addInboxMessage('vertrag', `💪 Fähigkeitstraining abgeschlossen: ${p.name}`, `${s.statLabel} von ${p.name} um ${s.boost} Punkte gesteigert (${s.coachName})${staerkePlus ? ` - Gesamtstärke jetzt ${p.strength}` : ' - Gesamtstärke unverändert, weil der Saison-Trainings-Cap erreicht ist (der Einzelwert zählt trotzdem in der Teamstärke)'}!`, 'screen-squad');
+                showToast(`💪 ${p.name}: ${s.statLabel} +${s.boost}${staerkePlus ? `, Stärke ${p.strength}` : ' (Saison-Cap erreicht)'}!`, 'success');
             }
         });
         game.skillTrainingQueue = game.skillTrainingQueue.filter(s => s.matchdaysLeft > 0);
@@ -23161,7 +23335,7 @@ function initZugaenglichkeit() {
             let row = document.createElement('div');
             row.className = 'panel player-card';
             row.style.cssText = 'margin-bottom:8px; padding:10px;';
-            const fokusOptionen = [['allgemein', 'Allgemein'], ['torschuss', 'Torschuss'], ['passspiel', 'Passspiel'], ['zweikampf', 'Zweikampf'], ['tempo', 'Tempo/Athletik'], ['torwart', '🧤 Torwart-Spezialist'], ['elfmeter', '🥅 Elfmeter-Spezialist']]
+            const fokusOptionen = [['allgemein', 'Allgemein'], ['torschuss', 'Torschuss'], ['passspiel', 'Passspiel'], ['zweikampf', 'Zweikampf'], ['tempo', 'Tempo/Athletik'], ['torwart', '🧤 Torwart (Paraden/Reflexe)'], ['elfmeter', '🥅 Elfmeter-Spezialist']]
                 .map(([id, name]) => `<option value="${id}" ${p.individualFocus === id ? 'selected' : ''}>${name}</option>`).join('');
             // Kartenmuster: Bild mit Position, Name, Stärke groß, Fokus als Auswahlfeld darunter
             row.innerHTML = renderUiCard({
@@ -23182,7 +23356,7 @@ function initZugaenglichkeit() {
     function setTeamTraining(focus) {
         playSound('click');
         game.teamTraining = focus;
-        ['kondition', 'taktik', 'technik', 'matchprep', 'erholung'].forEach(f => {
+        ['ausgeglichen', 'kondition', 'taktik', 'technik', 'matchprep', 'erholung'].forEach(f => {
             let btn = document.getElementById('tr-' + f);
             if (btn) btn.className = (f === focus) ? 'btn-action' : 'btn-secondary';
         });
@@ -23226,6 +23400,9 @@ function initZugaenglichkeit() {
 
     // Ordnet einem Spieler den Fokus zu, der zu seinem staerksten/schwaechsten Trainings-Wert passt.
     function pickFocusForPlayer(p, mode) {
+        // Reparatur 3.184 (T11): Die Co-Trainer-Automatik vergibt den
+        // Torwart-Fokus jetzt auch - an Torhüter.
+        if (p.pos === 'TW') return 'torwart';
         let statMap = { torschuss: 'shooting', passspiel: 'passing', zweikampf: 'defense', tempo: 'pace' };
         let entries = Object.entries(statMap).map(([focus, stat]) => ({ focus, value: p[stat] || 0 }));
         entries.sort((a, b) => mode === 'staerken' ? b.value - a.value : a.value - b.value);
@@ -23233,7 +23410,7 @@ function initZugaenglichkeit() {
     }
 
     function runCoTrainerAutoAssignment() {
-        if (!staffMembers.coTrainer.hired) return;
+        if (!staffWirkt('coTrainer')) return;
         let task = staffMembers.coTrainer.task || 'aus';
         if (task === 'aus') return;
 
@@ -23242,13 +23419,13 @@ function initZugaenglichkeit() {
             if (task === 'schwaechen' || task === 'staerken') {
                 p.individualFocus = pickFocusForPlayer(p, task);
             } else if (task === 'rotation') {
-                p.individualFocus = focusCycle[(game.matchday + idx) % focusCycle.length];
+                p.individualFocus = p.pos === 'TW' ? 'torwart' : focusCycle[(game.matchday + idx) % focusCycle.length];
             }
         });
     }
 
     function runFitCoachAutoAssignment() {
-        if (!staffMembers.fitCoach.hired) return;
+        if (!staffWirkt('fitCoach')) return;
         let task = staffMembers.fitCoach.task || 'aus';
         if (task === 'aus') return;
 
@@ -23329,6 +23506,9 @@ function initZugaenglichkeit() {
     // 5. Mentaltraining: eigene Einheit, reduziert dauerhaft den Drucksituations-Malus bei
     // Elfmetern für die gesamte Mannschaft (siehe pressurePenalty-Hook in europe.js).
     function runMentalTrainingSession() {
+        // Reparatur 3.183 (T5): Stufe 3 ist das Maximum - darüber wird
+        // nichts mehr abgebucht (vorher 3.500 € für nichts).
+        if ((game.mentalTrainingLevel || 0) >= 3) { showToast('🧠 Mentaltraining bereits auf Maximalstufe 3/3 - keine weitere Einheit nötig, nichts abgebucht.', 'error'); return; }
         let cost = 3500;
         if (game.money < cost) { showToast(`Nicht genug Geld! Benötigt: ${formatVal(cost)}`, 'error'); return; }
         playSound('click');
@@ -23340,8 +23520,9 @@ function initZugaenglichkeit() {
         updateUI();
     }
 
-    // 6. Verletzungspräventions-Programm: laufende Kosten, senkt dauerhaft (nicht nur über
-    // den Wochenplan) das Grund-Verletzungsrisiko.
+    // 6. Verletzungspräventions-Programm (Reparatur 3.184, T10): einmalig
+    // 5.000 € Einrichtung, KEINE laufenden Kosten, Ausschalten ist gratis.
+    // Senkt dauerhaft (nicht nur über den Wochenplan) das Grund-Verletzungsrisiko.
     function toggleInjuryPreventionProgram() {
         if (!game.injuryPreventionProgram && game.money < 5000) { showToast('5.000 € Einrichtungskosten benötigt!', 'error'); return; }
         if (!game.injuryPreventionProgram) game.money -= 5000;
@@ -23360,8 +23541,8 @@ function initZugaenglichkeit() {
         game.lastDoubleTrainingMatchday = game.matchday;
         game.doubleTrainingBoostActive = true;
         squad.forEach(p => { p.fitness = Math.max(30, p.fitness - 8); });
-        pushTrainingHistoryEntry('💪 Doppeltraining-Tag durchgeführt - höhere Belastung, aber auch höhere Trainingschancen fürs nächste Spiel.');
-        showToast('💪 Doppeltraining durchgeführt - Fitness gesunken, Trainingschance steigt!', 'success');
+        pushTrainingHistoryEntry('💪 Doppeltraining-Tag durchgeführt - Trainingschance ×1,6, -8 Fitness, +30 % Verletzungsrisiko im nächsten Spiel.');
+        showToast('💪 Doppeltraining durchgeführt - Trainingschance ×1,6, Fitness -8, Verletzungsrisiko +30 %!', 'success');
         renderTrainingExtras();
         updateUI();
     }
@@ -23373,9 +23554,13 @@ function initZugaenglichkeit() {
         if (!p) return;
         playSound('click');
         p.athleticTested = true;
-        if (Math.random() < 0.25) { p.pace = Math.min(99, (p.pace || 60) + 1); }
-        pushTrainingHistoryEntry(`🏃‍♂️ Athletik-Test mit ${p.name} durchgeführt.`);
-        showToast(`🏃‍♂️ Athletik-Test mit ${p.name} abgeschlossen!`, 'success');
+        // Reparatur 3.185 (T16): Der Test zeigt wirklich praezise Werte -
+        // Tempo/Fitness/Physik stehen danach in Auswahl, Verlauf und Spielerprofil.
+        let tempoKick = false;
+        if (Math.random() < 0.25) { p.pace = Math.min(99, (p.pace || 60) + 1); tempoKick = true; }
+        const werte = `Tempo ${p.pace ?? '-'}, Fitness ${p.fitness ?? '-'}, Physik ${p.physique ?? '-'}`;
+        pushTrainingHistoryEntry(`🏃‍♂️ Athletik-Test mit ${p.name}: ${werte}${tempoKick ? ' (Tempo-Kick +1!)' : ''}.`);
+        showToast(`🏃‍♂️ Athletik-Test ${p.name}: ${werte}${tempoKick ? ' - Tempo +1!' : ''}`, 'success');
         renderTrainingView();
     }
 
@@ -23386,7 +23571,8 @@ function initZugaenglichkeit() {
         if (squad.length === 0) return;
         playSound('goal');
         game.lastTechContestMatchday = game.matchday;
-        let winner = squad.reduce((best, p) => (p.shooting || 0) + Math.random() * 20 > (best.shooting || 0) + Math.random() * 20 ? p : best, squad[0]);
+        // Reparatur 3.185 (T17): fair - jeder Spieler bekommt EINEN Zufallsanteil (Schuss + 0-20), statt bei jedem Vergleich neu zu wuerfeln (positionsabhaengig verzerrt).
+        let winner = squad.map(p => ({ p, wert: (p.shooting || 0) + Math.random() * 20 })).reduce((best, e) => e.wert > best.wert ? e : best).p;
         winner.shooting = Math.min(99, (winner.shooting || 60) + 1);
         winner.morale = Math.min(100, winner.morale + 8);
         pushTrainingHistoryEntry(`🏆 Techniktraining-Turnier gewonnen von ${winner.name} - Schuss & Moral gesteigert!`);
@@ -23567,11 +23753,17 @@ function initZugaenglichkeit() {
         let videoBtn = document.getElementById('btn-video-analysis');
         if (videoBtn) videoBtn.innerText = game.lastVideoAnalysisMatchday === game.matchday ? '🎥 Video-Analyse bereits durchgeführt ✓' : '🎥 Video-Analyse-Einheit [2.500 €]';
         let mentalBox = document.getElementById('mental-training-status');
-        if (mentalBox) mentalBox.innerText = `🧠 Mentaltraining: Stufe ${game.mentalTrainingLevel || 0}/3`;
+        if (mentalBox) mentalBox.innerText = `🧠 Mentaltraining: Stufe ${game.mentalTrainingLevel || 0}/3${(game.mentalTrainingLevel || 0) >= 3 ? ' (Maximum erreicht)' : ''}`;
+        let mentalBtn = document.getElementById('btn-mental-training');
+        if (mentalBtn) {
+            const mentalMax = (game.mentalTrainingLevel || 0) >= 3;
+            mentalBtn.disabled = mentalMax;
+            mentalBtn.innerText = mentalMax ? '🧠 Mentaltraining: Maximalstufe 3/3 ✓' : '🧠 Mentaltraining-Einheit [3.500 €]';
+        }
         let injuryBtn = document.getElementById('btn-injury-prevention');
-        if (injuryBtn) injuryBtn.innerText = game.injuryPreventionProgram ? '🩹 Verletzungsprävention AKTIV (einstellen)' : '🩹 Verletzungspräventions-Programm [5.000 €]';
+        if (injuryBtn) injuryBtn.innerText = game.injuryPreventionProgram ? '🩹 Verletzungsprävention AKTIV (ausschalten ist gratis)' : '🩹 Verletzungspräventions-Programm [einmalig 5.000 €, keine laufenden Kosten]';
         let doubleBtn = document.getElementById('btn-double-training');
-        if (doubleBtn) doubleBtn.innerText = game.lastDoubleTrainingMatchday === game.matchday ? '💪 Doppeltraining bereits heute durchgeführt ✓' : '💪 Doppeltraining-Tag durchführen';
+        if (doubleBtn) doubleBtn.innerText = game.lastDoubleTrainingMatchday === game.matchday ? '💪 Doppeltraining bereits heute durchgeführt ✓ (+30 % Verletzungsrisiko im nächsten Spiel)' : '💪 Doppeltraining-Tag durchführen (Chance ×1,6, Risiko +30 %)';
         let equipBtn = document.getElementById('btn-buy-equipment');
         if (equipBtn) equipBtn.innerText = game.equipmentLevel >= 3 ? '🎒 Trainingsausrüstung: Maximalstufe' : `🎒 Trainingsausrüstung ausbauen (Stufe ${game.equipmentLevel}/3) [${formatVal(8000 * (game.equipmentLevel + 1))}]`;
         renderTrainingCalendarPreview();
@@ -23608,7 +23800,7 @@ function initZugaenglichkeit() {
         }
         let athleticSelect = document.getElementById('athletic-test-select');
         if (athleticSelect) {
-            athleticSelect.innerHTML = squad.map(p => `<option value="${p.id}">${p.name} (${p.pos})${p.athleticTested ? ' ✓' : ''}</option>`).join('');
+            athleticSelect.innerHTML = squad.map(p => `<option value="${p.id}">${p.name} (${p.pos})${p.athleticTested ? ` ✓ Tempo ${p.pace ?? '-'} · Fitness ${p.fitness ?? '-'} · Physik ${p.physique ?? '-'}` : ''}</option>`).join(''); // Reparatur 3.185 (T16): praezise Werte sichtbar
         }
     }
 
@@ -23630,7 +23822,7 @@ function initZugaenglichkeit() {
     // Wert eines noch untrainierten Spielers, bevorzugt bei jungen Spielern mit Luft nach
     // oben, und dazu der Trainer, der diese Kombination überhaupt abdecken darf.
     function findBestSkillTrainingCombo() {
-        let verfuegbar = Object.keys(SKILL_TRAINING_COACHES).filter(k => staffMembers[k] && staffMembers[k].hired);
+        let verfuegbar = Object.keys(SKILL_TRAINING_COACHES).filter(k => staffMembers[k] && staffWirkt(k));
         if (verfuegbar.length === 0) return null;
         let imTraining = (game.skillTrainingQueue || []).map(s => s.playerId);
         let kandidaten = squad.filter(p => !imTraining.includes(p.id));
@@ -23683,7 +23875,7 @@ function initZugaenglichkeit() {
             showToast(`💎 Die Automatik kostet ${TRAINING_AUTOPILOT_COST} Premium-Punkte (du hast ${game.premiumPoints || 0}).`, 'error', 4500);
             return;
         }
-        if (Object.keys(SKILL_TRAINING_COACHES).every(k => !staffMembers[k] || !staffMembers[k].hired)) {
+        if (Object.keys(SKILL_TRAINING_COACHES).every(k => !staffMembers[k] || !staffWirkt(k))) {
             showToast('Ohne passenden Trainer im Stab hat die Automatik niemanden, der fördern könnte.', 'error', 5000);
             return;
         }
@@ -23802,9 +23994,11 @@ function openPenaltyGame(playerId) {
     // spürbare, aber nicht überteuerte liga-skalierte Trainingsgebühr pro Einheit.
     let cost = getMinigameCost();
     if (game.money < cost) { showToast(`Nicht genug Geld für die Trainingseinheit! Benötigt: ${formatVal(cost)}`, 'error'); return; }
-    game.money -= cost;
+    // Reparatur 3.185/3.186 (T18): Beim Oeffnen wird NICHTS abgebucht und KEINE
+    // Einheit verbraucht - Geld (Liga 6: 1.500 EUR) und Einheit fallen genau
+    // einmal beim Abschluss in finishPenaltyGame() an. Abbrechen kostet nichts.
     playSound('click');
-    penaltyGameState = { playerId, shotsTaken: 0, goals: 0, totalShots: 5 };
+    penaltyGameState = { playerId, shotsTaken: 0, goals: 0, totalShots: 5, cost };
     document.getElementById('minigame-title').innerText = '⚽ Elfmeterschießen: ' + player.name;
     document.getElementById('minigame-penalty').style.display = 'block';
     document.getElementById('minigame-crossing').style.display = 'none';
@@ -23849,8 +24043,12 @@ function takePenaltyShot(zone) {
 
 function finishPenaltyGame() {
     let s = penaltyGameState;
-    if (!s) return;
+    // Reparatur 3.186 (T18): genau einmal abrechnen - ein erneuter Aufruf
+    // (z. B. doppeltes Timeout) darf weder Geld noch Einheit erneut abbuchen.
+    if (!s || s.abgerechnet) return;
+    s.abgerechnet = true;
     let player = squad.find(p => p.id === s.playerId);
+    game.money -= (s.cost || 0); // T18: Abbuchung erst hier, beim Abschluss
     consumeTrainingSession();
     let boostChance = s.goals >= 4 ? 0.6 : (s.goals === 3 ? 0.35 : 0.15);
     let boosted = false;
@@ -23889,9 +24087,9 @@ function openCrossingGame(playerId) {
     if (!player) return;
     let cost = getMinigameCost();
     if (game.money < cost) { showToast(`Nicht genug Geld für die Trainingseinheit! Benötigt: ${formatVal(cost)}`, 'error'); return; }
-    game.money -= cost;
+    // Reparatur 3.185/3.186 (T18): Oeffnen bucht nichts ab und verbraucht keine Einheit - Abbuchung genau einmal in finishCrossingGame().
     playSound('click');
-    crossingGameState = { playerId, attempts: 0, totalAttempts: 5, score: 0, position: 0, direction: 1 };
+    crossingGameState = { playerId, attempts: 0, totalAttempts: 5, score: 0, position: 0, direction: 1, cost };
     document.getElementById('minigame-title').innerText = '🎯 Flankentraining: ' + player.name;
     document.getElementById('minigame-penalty').style.display = 'none';
     document.getElementById('minigame-crossing').style.display = 'block';
@@ -23945,8 +24143,11 @@ function takeCrossingAttempt() {
 
 function finishCrossingGame() {
     let s = crossingGameState;
-    if (!s) return;
+    // Reparatur 3.186 (T18): genau einmal abrechnen (siehe finishPenaltyGame).
+    if (!s || s.abgerechnet) return;
+    s.abgerechnet = true;
     let player = squad.find(p => p.id === s.playerId);
+    game.money -= (s.cost || 0); // T18
     consumeTrainingSession();
     let maxScore = s.totalAttempts * 3;
     let boostChance = s.score >= maxScore * 0.8 ? 0.6 : (s.score >= maxScore * 0.5 ? 0.35 : 0.15);
@@ -23991,9 +24192,9 @@ function openGoalkeeperGame(playerId) {
     if (player.pos !== 'TW') { showToast('Dieses Training ist nur für Torhüter gedacht!', 'error'); return; }
     let cost = getMinigameCost();
     if (game.money < cost) { showToast(`Nicht genug Geld für die Trainingseinheit! Benötigt: ${formatVal(cost)}`, 'error'); return; }
-    game.money -= cost;
+    // Reparatur 3.185/3.186 (T18): Oeffnen bucht nichts ab und verbraucht keine Einheit - Abbuchung genau einmal in finishGoalkeeperGame().
     playSound('click');
-    goalkeeperGameState = { playerId, shotsFaced: 0, saves: 0, totalShots: 5 };
+    goalkeeperGameState = { playerId, shotsFaced: 0, saves: 0, totalShots: 5, cost };
     document.getElementById('minigame-title').innerText = '🧤 Elfmeter halten: ' + player.name;
     document.getElementById('minigame-penalty').style.display = 'none';
     document.getElementById('minigame-crossing').style.display = 'none';
@@ -24036,8 +24237,11 @@ function takeGoalkeeperDive(zone) {
 }
 function finishGoalkeeperGame() {
     let s = goalkeeperGameState;
-    if (!s) return;
+    // Reparatur 3.186 (T18): genau einmal abrechnen (siehe finishPenaltyGame).
+    if (!s || s.abgerechnet) return;
+    s.abgerechnet = true;
     let player = squad.find(p => p.id === s.playerId);
+    game.money -= (s.cost || 0); // T18
     consumeTrainingSession();
     let boostChance = s.saves >= 4 ? 0.6 : (s.saves === 3 ? 0.35 : 0.15);
     let boosted = false;
@@ -24499,6 +24703,9 @@ function finishGoalkeeperGame() {
         // Fußballgeschäft - erst beim nächsten Saisonverkauf (renewSeasonTickets()) auf die
         // tatsächliche Zahl der Inhaber aus.
         if (preview.dauerkarte !== undefined) game.ticketPrices.dauerkarte = preview.dauerkarte;
+        // Reparatur 3.184 (P8): manuell gesetzt - Fanbeauftragten-Automatik
+        // lässt diese Preise in Ruhe, bis ihre Aufgabe neu gewählt wird.
+        game.ticketPreiseManuell = true;
         ticketPricePreview = null;
         showToast('🎟️ Neue Ticketpreise übernommen!', 'success');
         renderTicketPriceSliders();
@@ -26272,7 +26479,9 @@ function finishGoalkeeperGame() {
 
     function getBandenIncome() {
         let base = bandenSponsors.filter(b => b.active).reduce((sum, b) => sum + b.income, 0);
-        base = staffMembers.marketingDir.hired ? Math.round(base * 1.2) : base;
+        // Reparatur 3.183 (P1): Banden stufenabhängig (x1,2 / x1,3 / x1,4),
+        // ohne Marketing-Direktor (oder krank ohne Interim) kein Bonus.
+        base = Math.round(base * getMarketingEffekt().banden);
         // Digitale Anzeigen (Videowalls) erhöhen die Sichtbarkeit der Werbepartner zusätzlich -
         // Bandenwerbung UND Videowalls zusammen sind für Sponsoren besonders attraktiv.
         return stadium.videowalls ? Math.round(base * 1.15) : base;
@@ -29590,7 +29799,8 @@ function renderFreischaltUebersicht() {
     // Heimvorteil und Ermüdung auf Heimspielen (25.46). Ohne Wahl gilt der Standard.
     function getGreenkeeperEffekt() {
         const tempo = staffMembers.greenkeeper.task === 'tempo';
-        return { heim: tempo ? 3 : 2, ermuedung: tempo ? 1.1 : 1 };
+        // Reparatur 3.183 (P2): kranker Greenkeeper ohne Interim ermüdet niemanden extra.
+        return { heim: tempo ? 3 : 2, ermuedung: tempo ? 1 + staffEffektFaktor('greenkeeper') * 0.1 : 1 };
     }
 
     // Chef-Analyst (25.47): Vorbericht über den Gegner oder Tiefenanalyse mit Stärkebonus.
@@ -29601,7 +29811,8 @@ function renderFreischaltUebersicht() {
     function setAnalystTask(id) { setzeStaffAufgabe('analyst', ANALYST_TASKS, id); }
     function getAnalystEffekt() {
         const tiefe = staffMembers.analyst.task === 'tiefe';
-        return { bericht: !tiefe, staerke: tiefe ? 1 : 0 };
+        // Reparatur 3.183 (P2): kein Vorbericht, wenn der Analyst krank ohne Interim ausfällt.
+        return { bericht: !tiefe && staffWirkt('analyst'), staerke: tiefe ? 1 : 0 };
     }
 
     // Ernährungsberater (25.47): Fitness-Ernährung oder Leistungsküche mit Stärkebonus.
@@ -29611,9 +29822,13 @@ function renderFreischaltUebersicht() {
     ];
     function setNutritionistTask(id) { setzeStaffAufgabe('nutritionist', NUTRITIONIST_TASKS, id); }
     function getNutritionistEffekt() {
-        const lvl = getStaffLevelMultiplier('nutritionist');
+        const lvl = staffStufe('nutritionist');
+        const f = staffEffektFaktor('nutritionist');
         const leistung = staffMembers.nutritionist.task === 'leistung';
-        return { ermuedung: leistung ? 0.98 - 0.02 * lvl : 0.92 - 0.04 * lvl, staerke: leistung ? 1 : 0 };
+        // Reparatur 3.183 (P1/P2): echte Stufen-Terme, krank ohne Interim = keine Wirkung,
+        // Interim = halbe Wirkung (vorher zählte nur die Stufe, Krankheit wurde ignoriert).
+        const basis = leistung ? 0.98 - 0.02 * lvl : 0.92 - 0.04 * lvl;
+        return { ermuedung: 1 - f * (1 - basis), staerke: leistung ? 1 : 0 };
     }
 
     function setzeStaffAufgabe(key, tasks, id) {
@@ -29626,19 +29841,85 @@ function renderFreischaltUebersicht() {
     function setPressOfficerTask(id) { setzeStaffAufgabe('pressOfficer', PRESS_OFFICER_TASKS, id); }
 
     // Effektwerte je Aufgabe (nur gelesen, wenn die Rolle eingestellt ist).
+    // Torwarttrainer (Reparatur 3.184, P5): keine "+10 % Paraden" - echt sind
+    // bessere Elfmeter-Abwehr (steigt mit der Stufe) und +Abwehr im Livespiel
+    // (0,4 je Stufe Standard, 0,1 je Stufe im Elfmeter-Modus, siehe Livespiel).
     function getTwTrainerEffekt() {
         const elf = staffMembers.twTrainer.task === 'elfmeter';
-        return { elfmeter: elf ? 0.07 : 0.04, abwehr: elf ? 0.1 : 0.4 };
+        const lvl = staffStufe('twTrainer');
+        const f = staffEffektFaktor('twTrainer');
+        return {
+            elfmeter: f * ((elf ? 0.07 : 0.04) + 0.01 * (lvl - 1)),
+            shootout: f * ((elf ? 0.09 : 0.07) + 0.01 * (lvl - 1)),
+            freistoss: f * (0.01 + 0.01 * lvl),
+            abwehr: elf ? 0.1 : 0.4
+        };
     }
     function getPhysioEffekt() {
         const belastung = staffMembers.physio.task === 'belastung';
-        return { ausfall: belastung ? 0.3 : 0.5, fitFaktor: belastung ? 0.9 : 1 };
+        const lvl = staffStufe('physio');
+        const f = staffEffektFaktor('physio');
+        // Stufe 1/2/3: Reha Ausfall x0,50 / x0,45 / x0,40, Belastung x0,30 / x0,27 / x0,24.
+        const ausfallBasis = belastung ? 0.3 - 0.03 * (lvl - 1) : 0.5 - 0.05 * (lvl - 1);
+        const fitBasis = belastung ? 0.9 - 0.02 * (lvl - 1) : 1;
+        // Auf 2 Dezimalen runden: 1 - (1 - 0,3) ergibt sonst 0,30000000000000004 (Fließkomma).
+        const rund = x => Math.round(x * 100) / 100;
+        return { ausfall: rund(1 - f * (1 - ausfallBasis)), fitFaktor: rund(1 - f * (1 - fitBasis)) };
     }
     function getPressOfficerEffekt() {
-        const lvl = getStaffLevelMultiplier('pressOfficer');
-        if (staffMembers.pressOfficer.task === 'offensiv') return { vorstand: 1, fans: 0.5 };
-        return { vorstand: 0.85 - 0.1 * lvl, fans: 0.85 - 0.1 * lvl };
+        const lvl = staffStufe('pressOfficer');
+        const f = staffEffektFaktor('pressOfficer');
+        if (staffMembers.pressOfficer.task === 'offensiv') return { vorstand: 1, fans: 1 - f * (0.45 + 0.05 * lvl) };
+        const basis = 0.85 - 0.1 * lvl;
+        return { vorstand: 1 - f * (1 - basis), fans: 1 - f * (1 - basis) };
     }
+
+    // Reparatur 3.183 (P1/P2): zentrale Wirkung jedes Personal-Postens.
+    // Nicht eingestellt oder krank ohne Interim = 0, Interim-Ersatz = halbe
+    // Kraft (0,5), gesund eingestellt = volle Kraft (1). Alle Effekt-Stellen
+    // und alle Weiterbildungs-Stufen rechnen über diese Faktoren, damit ein
+    // kranker Mitarbeiter nicht mehr voll weiterwirkt, der bezahlte Interim
+    // wirklich wirkt und Stufe 2/3 bei allen 15 Posten etwas bringt.
+    function staffEffektFaktor(key) {
+        const s = staffMembers[key];
+        if (!s || !s.hired) return 0;
+        const meta = staffMeta[key];
+        if (meta && meta.onLeave > 0) return meta.interimActive ? 0.5 : 0;
+        // Reparatur 3.184 (P10): Moral wirkt bei ALLEN Posten, nicht nur beim
+        // Co-Trainer - dieselben Schwellen wie getStaffEffectivenessMultiplier()
+        // (Moral >= 70 voll, >= 40 x0,85, sonst x0,65). Alle get*Effekt()-
+        // Stellen rechnen über diesen Faktor, also greift sie überall.
+        const morale = meta && typeof meta.morale === 'number' ? meta.morale : 80;
+        return morale >= 70 ? 1 : (morale >= 40 ? 0.85 : 0.65);
+    }
+    function staffWirkt(key) { return staffEffektFaktor(key) > 0; }
+    function staffStufe(key) {
+        const meta = staffMeta[key];
+        return meta && meta.level ? meta.level : 1;
+    }
+    // Chef-Scout: 15 % / 18 % / 21 % Transfer-Rabatt (Stufe 1/2/3).
+    function getScoutRabatt() { return staffEffektFaktor('scout') * (0.12 + 0.03 * staffStufe('scout')); }
+    // Sportdirektor: Handgeld-Faktor 0,80 / 0,77 / 0,74 (-20 % / -23 % / -26 %).
+    function getSportDirHandgeldFaktor() { return 1 - staffEffektFaktor('sportDir') * (0.17 + 0.03 * staffStufe('sportDir')); }
+    // Marketing-Direktor: Online-Merch x1,6 / x1,75 / x1,9, Banden x1,2 / x1,3 / x1,4.
+    function getMarketingEffekt() {
+        const f = staffEffektFaktor('marketingDir'), lvl = staffStufe('marketingDir');
+        return { online: 1 + f * (0.45 + 0.15 * lvl), banden: 1 + f * (0.1 + 0.1 * lvl) };
+    }
+    // Konditionstrainer: Fitnessverlust x0,70 / x0,65 / x0,60.
+    function getFitCoachFaktor() { return 1 - staffEffektFaktor('fitCoach') * (0.25 + 0.05 * staffStufe('fitCoach')); }
+    // Fanbeauftragter: +1 / +1,5 / +2 Fans je Spieltag, Ausschreitungen x0,7 / x0,6 / x0,5.
+    function getFanLiaisonEffekt() {
+        const f = staffEffektFaktor('fanLiaison'), lvl = staffStufe('fanLiaison');
+        return { fans: f * (0.5 + 0.5 * lvl), ausschreitung: 1 - f * (0.2 + 0.1 * lvl) };
+    }
+    // Sicherheitschef: Verbandsstrafe x0,5 / x0,4 / x0,3.
+    function getSecChiefStrafeFaktor() { return 1 - staffEffektFaktor('secChief') * (0.4 + 0.1 * staffStufe('secChief')); }
+    // Standards-Spezialist (Reparatur 3.184, P12): einheitlich x Stufe -
+    // +0,02 je Stufe Trefferchance (live, Freistoß, Ecke, Elfmeterschießen),
+    // Drill-Zuwachs x1,5 / x1,6 / x1,7, xG-Bonus live 0,1 x Stufe.
+    function getSetPieceCoachBonus() { return staffEffektFaktor('setPieceCoach') * 0.02 * staffStufe('setPieceCoach'); }
+    function getSetPieceDrillFaktor() { return 1 + staffEffektFaktor('setPieceCoach') * (0.4 + 0.1 * staffStufe('setPieceCoach')); }
 
     // ==========================================
     // ERWEITERTE PERSONAL-AUTOMATISIERUNG: 4 weitere Rollen mit wählbaren
@@ -29657,7 +29938,7 @@ function renderFreischaltUebersicht() {
         renderStaffView();
     }
     function runScoutAutomation() {
-        if (!staffMembers.scout.hired || staffMembers.scout.task !== 'auto_dispatch') return;
+        if (!staffWirkt('scout') || staffMembers.scout.task !== 'auto_dispatch') return;
         scoutingNetwork.scouts.forEach(s => {
             if (!s.hired) return;
             let busy = scoutingNetwork.activeMissions.some(m => m.scoutId === s.id);
@@ -29678,18 +29959,24 @@ function renderFreischaltUebersicht() {
         renderStaffView();
     }
     function runSportDirAutomation() {
-        if (!staffMembers.sportDir.hired || staffMembers.sportDir.task !== 'auto_renew') return;
+        if (!staffWirkt('sportDir') || staffMembers.sportDir.task !== 'auto_renew') return;
         squad.forEach(p => {
             if (p.contracts > 1 || p.strength < 60) return;
             // Gleiche Gehaltsforderung wie im manuellen Gespräch (js/contracts.js)
             let d = getContractDemand(p);
             if (contractWageTotalWith(p, d.gehalt) > game.wageBudget * 0.95) return; // Budget-Sicherheitspuffer
             let agentFee = getAgentFee(p, d.handgeldProJahr);
-            if (game.money < d.handgeldProJahr + agentFee) return;
-            game.money -= (d.handgeldProJahr + agentFee);
+            // Reparatur 3.183 (P4): d.handgeldProJahr enthält bereits den
+            // Sportdirektor-Rabatt aus getContractDemand() (-20 % Stufe 1,
+            // mehr mit Weiterbildung). Gebucht wird jetzt sichtbar im
+            // Journal statt unsichtbar vom Konto abgezogen.
+            let gesamt = d.handgeldProJahr + agentFee;
+            if (game.money < gesamt) return;
+            if (typeof bucheMitLabel === 'function') bucheMitLabel('📋 Automatische Vertragsverlängerung', -gesamt);
+            else game.money -= gesamt;
             p.wage = d.gehalt;
             p.contracts++;
-            addInboxMessage('vertrag', `📋 Automatische Vertragsverlängerung: ${p.name}`, `Der Sportdirektor hat den auslaufenden Vertrag von ${p.name} um ein Jahr verlängert - neues Gehalt ${formatVal(d.gehalt)} pro Spieltag.`, 'screen-squad');
+            addInboxMessage('vertrag', `📋 Automatische Vertragsverlängerung: ${p.name}`, `Der Sportdirektor hat den auslaufenden Vertrag von ${p.name} um ein Jahr verlängert - neues Gehalt ${formatVal(d.gehalt)} pro Spieltag, Handgeld (inkl. Sportdirektor-Rabatt) und Provision ${formatVal(gesamt)} im Kontoauszug gebucht.`, 'screen-squad');
         });
     }
 
@@ -29704,7 +29991,7 @@ function renderFreischaltUebersicht() {
         renderStaffView();
     }
     function runMarketingDirAutomation() {
-        if (!staffMembers.marketingDir.hired || staffMembers.marketingDir.task !== 'auto_accept') return;
+        if (!staffWirkt('marketingDir') || staffMembers.marketingDir.task !== 'auto_accept') return;
         if (typeof sponsorOffers === 'undefined' || sponsorOffers.length === 0) return;
         let best = [...sponsorOffers].sort((a, b) => b.base - a.base)[0];
         if (best && best.base >= (game.sponsor.base || 0) * 1.1) {
@@ -29725,7 +30012,7 @@ function renderFreischaltUebersicht() {
         renderStaffView();
     }
     function runSetPieceCoachAutomation() {
-        if (!staffMembers.setPieceCoach.hired || staffMembers.setPieceCoach.task !== 'auto_assign' || squad.length === 0) return;
+        if (!staffWirkt('setPieceCoach') || staffMembers.setPieceCoach.task !== 'auto_assign' || squad.length === 0) return;
         let bestShooter = [...squad].sort((a, b) => (b.shooting || 0) - (a.shooting || 0))[0];
         let bestPasser = [...squad].sort((a, b) => (b.passing || 0) - (a.passing || 0))[0];
         if (bestShooter) game.penaltyTakerId = bestShooter.id;
@@ -29733,6 +30020,9 @@ function renderFreischaltUebersicht() {
     }
 
     function renderStaffView() {
+        // Reparatur 3.184 (P16): Gehälter/Einstellkosten immer auf die
+        // aktuelle Liga bringen, bevor sie angezeigt werden.
+        passePersonalGehaelterAn();
         let container = document.getElementById('staff-list-container');
         container.innerHTML = '';
 
@@ -29795,7 +30085,7 @@ function renderFreischaltUebersicht() {
             if (s.hired) {
                 let onLeave = meta.onLeave > 0;
                 hiredExtras = `
-                    ${onLeave ? `<div class="box" style="border-left-color:var(--danger); font-size:var(--fs-caption); margin-top:4px;">🤒 Fällt noch ${meta.onLeave} SpT aus.${meta.interimActive ? ' (Interims-Ersatz aktiv)' : ` <button onclick="hireEmergencyInterim('${key}')" class="btn-secondary" style="width:auto; font-size:var(--fs-micro);">Interim buchen [${formatVal(s.wage*3)}]</button>`}</div>` : ''}
+                    ${onLeave ? `<div class="box" style="border-left-color:var(--danger); font-size:var(--fs-caption); margin-top:4px;">🤒 Fällt noch ${meta.onLeave} SpT aus - Wirkung pausiert.${meta.interimActive ? ' (Interims-Ersatz aktiv, halbe Wirkung)' : ` <button onclick="hireEmergencyInterim('${key}')" class="btn-secondary" style="width:auto; font-size:var(--fs-micro);">Interim buchen [${formatVal(s.wage*3)}]</button>`}</div>` : ''}
                     <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:3px; margin-top:4px;">
                         ${(() => {
                             let trainingQueued = (game.stadiumConstructionQueue || []).find(q => q.type === 'staffTraining' && q.params.key === key);
@@ -29875,8 +30165,9 @@ function renderFreischaltUebersicht() {
     // wobei die jeweilige Wirkung mit der Stufe skaliert (siehe getStaffLevelMultiplier()).
     const STAFF_UPGRADE_COST_FACTOR = 0.6;
     function getStaffLevelMultiplier(key) {
-        let meta = staffMeta[key];
-        return meta ? meta.level : 1;
+        // Reparatur 3.183 (P1/P2): effektive Stufe - krank ohne Interim 0,
+        // Interim halbe Stufe, sonst Stufe 1-3.
+        return staffStufe(key) * staffEffektFaktor(key);
     }
     function upgradeStaffMember(key) {
         let s = staffMembers[key];
@@ -29911,7 +30202,7 @@ function renderFreischaltUebersicht() {
         let cost = Math.round(s.cost * 0.4);
         if (game.money < cost) { showToast(`Nicht genug Geld! Benötigt: ${formatVal(cost)}`, 'error'); return; }
         playSound('click');
-        game.money -= cost;
+        if (typeof bucheMitLabel === 'function') bucheMitLabel(`📄 Vertragsverlängerung ${s.name}`, -cost); else game.money -= cost;
         meta.contractMatchdays = 34;
         meta.morale = Math.min(100, meta.morale + 10);
         showToast(`📄 Vertrag von ${s.name} verlängert!`, 'success');
@@ -29952,7 +30243,7 @@ function renderFreischaltUebersicht() {
         let s = staffMembers[pending.key];
         if (pay) {
             if (game.money < pending.retentionCost) { showToast('Nicht genug Geld für die Bindungsprämie!', 'error'); return; }
-            game.money -= pending.retentionCost;
+            if (typeof bucheMitLabel === 'function') bucheMitLabel(`🎯 Bindungsprämie ${s.name}`, -pending.retentionCost); else game.money -= pending.retentionCost;
             ensureStaffMeta(pending.key).morale = 100;
             showToast(`✅ ${s.name} bleibt im Verein!`, 'success');
         } else {
@@ -29981,7 +30272,7 @@ function renderFreischaltUebersicht() {
         let raiseCost = s.wage * 5;
         if (game.money < raiseCost) { showToast(`Nicht genug Geld! Benötigt: ${formatVal(raiseCost)}`, 'error'); return; }
         playSound('click');
-        game.money -= raiseCost;
+        if (typeof bucheMitLabel === 'function') bucheMitLabel(`💰 Gehaltserhöhung ${s.name}`, -raiseCost); else game.money -= raiseCost;
         meta.raiseFactor = Math.min(2.5, (meta.raiseFactor || 1) * 1.1);
         if (typeof passePersonalGehaelterAn === 'function') passePersonalGehaelterAn();
         meta.morale = Math.min(100, meta.morale + 20);
@@ -29999,14 +30290,16 @@ function renderFreischaltUebersicht() {
     }
 
     // 10. Personal-Synergien: bestimmte Mitarbeiter-Kombinationen geben einen Bonus,
-    // dargestellt als Info-Box und in getSynergyBonus() für andere Systeme nutzbar.
+    // dargestellt als Info-Box; gelesen wird er direkt per getActiveStaffSynergies().some/find
+    // (Reparatur 3.185, P17: toten Verweis auf eine nicht existierende Funktion entfernt).
     const STAFF_SYNERGIES = [
         { pair: ['fitCoach', 'physio'], label: 'Reha-Tandem', desc: '-10% zusätzliches Verletzungsrisiko', bonusKey: 'injuryReduction', bonusVal: 0.1 },
         { pair: ['coTrainer', 'analyst'], label: 'Perfekte Vorbereitung', desc: '+1 zusätzliche Team-Stärke', bonusKey: 'strength', bonusVal: 1 },
         { pair: ['scout', 'sportDir'], label: 'Verhandlungsprofis', desc: 'Weitere 5% Rabatt bei Transfers', bonusKey: 'transferDiscount', bonusVal: 0.05 }
     ];
     function getActiveStaffSynergies() {
-        return STAFF_SYNERGIES.filter(syn => syn.pair.every(k => staffMembers[k].hired));
+        // Reparatur 3.183 (P2): Synergie nur, wenn beide Posten wirklich wirken.
+        return STAFF_SYNERGIES.filter(syn => syn.pair.every(k => staffWirkt(k)));
     }
 
     // 11. Bewerbungspool bei Neueinstellung: statt eines Fixpreises gibt es 3 Kandidaten
@@ -30058,7 +30351,7 @@ function renderFreischaltUebersicht() {
                 return `<div class="panel player-card ui-pool-card" style="margin:0 0 8px; padding:10px;">${renderUiCard({
                     thumb: `<span class="ui-thumb-icon">${c.costMult >= 1.6 ? '🌟' : (c.costMult >= 1 ? '👤' : '🌱')}</span>`,
                     title: c.label,
-                    sub: `Qualität ${c.qualityLabel}`,
+                    sub: `Qualität ${c.qualityLabel}${c.qualityLabel === 'Elite' ? ' - startet auf Stufe 2 (einziger Weg ohne Weiterbildung), höhere Start-Moral, dafür höherer Preis' : (c.qualityLabel === 'einfach' ? ' - günstiger, startet auf Stufe 1 mit niedrigerer Start-Moral' : ' - startet auf Stufe 1')}`, // Reparatur 3.185 (P20): Elite erklaert
                     kpi: { wert: formatVal(preis), label: 'Einmalig' },
                     meta: [uiChip(`⭐ Stufe ${stufe}`), uiChip(`😊 Moral ${c.moraleStart}%`), grund ? uiChip(`⚠️ ${grund}`, 'schlecht') : ''],
                     actions: `<button onclick="hireFromCandidatePool(${idx})" ${grund ? 'disabled' : ''} class="btn-action">✅ Einstellen für ${formatVal(preis)}</button>`
@@ -30142,9 +30435,10 @@ function renderFreischaltUebersicht() {
         let cost = staffMembers[key].wage * 3;
         if (game.money < cost) { showToast(`Nicht genug Geld! Benötigt: ${formatVal(cost)}`, 'error'); return; }
         playSound('click');
-        game.money -= cost;
+        // Reparatur 3.183 (P2): Interims-Kosten sichtbar im Journal buchen.
+        if (typeof bucheMitLabel === 'function') bucheMitLabel('🤒 Interims-Ersatz Personal', -cost); else game.money -= cost;
         meta.interimActive = true;
-        showToast(`✅ Interims-Ersatz für ${staffMembers[key].name} gebucht.`, 'success');
+        showToast(`✅ Interims-Ersatz für ${staffMembers[key].name} gebucht - wirkt mit halber Kraft, bis er/sie zurück ist.`, 'success');
         renderStaffView();
         updateUI();
     }
@@ -30400,7 +30694,8 @@ function renderFreischaltUebersicht() {
         renderStaffView();
     }
     function runSecChiefAutomation() {
-        if (!staffMembers.secChief.hired || staffMembers.secChief.task !== 'auto_train') return;
+        // Reparatur 3.183 (P2): keine Schulungen, wenn der Sicherheitschef krank ohne Interim ausfällt.
+        if (!staffWirkt('secChief') || staffMembers.secChief.task !== 'auto_train') return;
         let academyLvl = campusBuildings.securityAcademy?.lvl || 0;
         let maxSkill = Math.min(5, academyLvl + 1);
         if (academyLvl === 0 || securityWorkforce.skillLevel >= maxSkill) return;
@@ -30470,37 +30765,47 @@ function renderFreischaltUebersicht() {
     // ==========================================
     const FAN_LIAISON_TASKS = [
         { id: 'aus', name: 'Manuell (Manager entscheidet)', desc: 'Keine Automatik - du legst die Ticketpreise selbst fest.' },
-        { id: 'guenstig', name: 'Zufriedenheit priorisieren', desc: 'Niedrige Preise, dafür spürbarer Zufriedenheits-Bonus für die Fans.' },
-        { id: 'ausgewogen', name: 'Ausgewogene Preispolitik', desc: 'Moderate Preise mit kleinem Zufriedenheits-Bonus.' },
-        { id: 'premium', name: 'Einnahmen maximieren', desc: 'Hohe Preise für maximale Ticketeinnahmen, ohne Rücksicht auf Stimmung.' }
+        { id: 'guenstig', name: 'Zufriedenheit priorisieren', desc: 'Preise 30 % unter dem Liga-Marktpreis, dafür spürbarer Zufriedenheits-Bonus für die Fans. Manuelle Preise werden nicht überschrieben.' },
+        { id: 'ausgewogen', name: 'Ausgewogene Preispolitik', desc: 'Liga-Marktpreise mit kleinem Zufriedenheits-Bonus. Manuelle Preise werden nicht überschrieben.' },
+        { id: 'premium', name: 'Einnahmen maximieren', desc: 'Preise 50 % über dem Liga-Marktpreis für maximale Ticketeinnahmen, ohne Rücksicht auf Stimmung. Manuelle Preise werden nicht überschrieben.' }
     ];
 
     function setFanLiaisonTask(taskId) {
         if (!FAN_LIAISON_TASKS.some(t => t.id === taskId)) return;
         staffMembers.fanLiaison.task = taskId;
+        // Aufgabe neu gewählt = Automatik darf wieder setzen (P8).
+        game.ticketPreiseManuell = false;
         renderStaffView();
     }
 
     // Passiver Grundeffekt: leichter Zufriedenheitsschub jeden Spieltag, sobald eingestellt.
     // War zuvor komplett wirkungslos ("+5% Fan-Zufriedenheit" stand nur im Text).
+    // Reparatur 3.183 (P1): Fans je Spieltag stufenabhängig (+1 / +1,5 / +2),
+    // krank ohne Interim = kein Effekt, Interim = halber Effekt.
     function applyFanLiaisonPassiveEffect() {
-        if (!staffMembers.fanLiaison.hired) return;
-        game.fans = Math.min(100, game.fans + 1);
+        if (!staffWirkt('fanLiaison')) return;
+        game.fans = Math.min(100, game.fans + getFanLiaisonEffekt().fans);
     }
 
     function runFanLiaisonAutoPricing() {
-        if (!staffMembers.fanLiaison.hired) return;
+        if (!staffWirkt('fanLiaison')) return;
         let task = staffMembers.fanLiaison.task || 'aus';
         if (task === 'aus') return;
-
+        // Reparatur 3.184 (P8): Manuelle Preise bleiben stehen - die Automatik
+        // überschreibt sie nicht mehr jeden Spieltag. Wer sie wieder freigeben
+        // will, wählt die Aufgabe im Personal-Screen neu (setzt die Sperre zurück).
+        if (game.ticketPreiseManuell) return;
+        // Preise aus den Marktpreisen der eigenen Liga ableiten statt
+        // ligaunabhängiger Fixwerte (in der Bundesliga waren 8/18/60 absurd).
+        const faktor = task === 'guenstig' ? 0.7 : (task === 'premium' ? 1.5 : 1.0);
+        const markt = kat => (typeof getMarketTicketPrice === 'function' ? getMarketTicketPrice(kat) : { steh: 12, sitz: 24, vip: 80 }[kat]);
+        game.ticketPrices.steh = Math.max(1, Math.round(markt('steh') * faktor));
+        game.ticketPrices.sitz = Math.max(1, Math.round(markt('sitz') * faktor));
+        game.ticketPrices.vip = Math.max(1, Math.round(markt('vip') * faktor));
         if (task === 'guenstig') {
-            game.ticketPrices.steh = 8; game.ticketPrices.sitz = 18; game.ticketPrices.vip = 60;
-            game.fans = Math.min(100, game.fans + 2);
+            game.fans = Math.min(100, game.fans + 2 + (staffStufe('fanLiaison') - 1) * 0.5);
         } else if (task === 'ausgewogen') {
-            game.ticketPrices.steh = 12; game.ticketPrices.sitz = 24; game.ticketPrices.vip = 80;
-            game.fans = Math.min(100, game.fans + 1);
-        } else if (task === 'premium') {
-            game.ticketPrices.steh = 18; game.ticketPrices.sitz = 34; game.ticketPrices.vip = 120;
+            game.fans = Math.min(100, game.fans + 1 + (staffStufe('fanLiaison') - 1) * 0.5);
         }
     }
 
@@ -30652,7 +30957,9 @@ function renderFreischaltUebersicht() {
         if (!p) return;
         playSound('goal');
         fanCentralState.youthSponsorships.push({ playerId, since: game.season });
-        p.strength = Math.min(99, p.strength + 1);
+        // Reparatur 3.183 (V5): Jugend-Bonus respektiert das Potenzial als harte Obergrenze.
+        if (typeof jugendStaerkePlus === 'function') jugendStaerkePlus(p, 1);
+        else p.strength = Math.min(p.potential || 99, p.strength + 1);
         game.fans = Math.min(100, game.fans + 1);
         pushFanFeedEntry(`🌟 Die Fans übernehmen eine Patenschaft für Nachwuchstalent ${p.name} - zusätzliche Motivation im Training!`);
         showToast(`🌟 Fan-Patenschaft für ${p.name} eingerichtet!`, 'success');
@@ -30736,7 +31043,8 @@ function renderFreischaltUebersicht() {
         if (youthTalents.length === 0) { showToast('Aktuell keine Jugendspieler in der Akademie!', 'error'); return; }
         playSound('click');
         game.money -= cost;
-        youthTalents.forEach(p => { if (Math.random() < 0.25) p.strength = Math.min(99, p.strength + 1); });
+        // Reparatur 3.183 (V5): Jugend-Bonus respektiert das Potenzial als harte Obergrenze.
+        youthTalents.forEach(p => { if (Math.random() < 0.25) { if (typeof jugendStaerkePlus === 'function') jugendStaerkePlus(p, 1); else p.strength = Math.min(p.potential || 99, p.strength + 1); } });
         game.fans = Math.min(100, game.fans + 2);
         pushFanFeedEntry('🤝 Meet & Greet mit den Nachwuchstalenten - die Fans lernen die Stars von morgen kennen!');
         showToast('🤝 Jugend-Meet & Greet durchgeführt!', 'success');
@@ -30874,7 +31182,9 @@ function getAusschreitungsLage(ctx) {
         if (typeof getStadiumSecurityBonus === 'function' && getStadiumSecurityBonus() > 0) mal(Math.round((1 - getStadiumSecurityBonus()) * 100) / 100, 'Sicherheitstechnik');
         if (typeof getDerbyRiskFactor === 'function' && derby && getDerbyRiskFactor() !== 1) mal(Math.round(getDerbyRiskFactor() * 100) / 100, 'Derby-Woche');
     }
-    if (staffMembers.fanLiaison && staffMembers.fanLiaison.hired) mal(0.7, 'Fanbeauftragter');
+    // Reparatur 3.183 (P1): Fanbeauftragter stufenabhängig (x0,7 / x0,6 / x0,5),
+    // krank ohne Interim = kein Effekt, Interim = halber Effekt.
+    if (staffWirkt('fanLiaison')) mal(Math.round(getFanLiaisonEffekt().ausschreitung * 100) / 100, 'Fanbeauftragter');
     if (fanCentralState.fanProjectFunded) mal(0.75, 'Fanprojekt');
     if (fanDialogAktiv()) mal(0.6, 'Fan-Dialog');
     if (ctx.heim && game.securityCalmNextMatch) mal(0.15, 'Sicherheitslage beruhigt');
@@ -30899,7 +31209,9 @@ function pruefeAusschreitungen(ctx) {
     let strafe = stufe === 'pyro' ? 3000 + n * 1500 : (stufe === 'krawall' ? 6000 + n * 3000 : 8000 + n * 4000);
     if (stufe === 'schwer' && !ctx.heim) strafe = Math.round(strafe * 1.5);
     // Sicherheitschef verhandelt mit dem Verband nach.
-    if (staffMembers.secChief && staffMembers.secChief.hired) strafe = Math.round(strafe * 0.5);
+    // Reparatur 3.183 (P1): Strafe stufenabhängig (x0,5 / x0,4 / x0,3),
+    // krank ohne Interim = keine Verhandlung, Interim = halbe Wirkung.
+    strafe = Math.round(strafe * getSecChiefStrafeFaktor());
     strafe = Math.min(Math.max(0, game.money), strafe);
     if (strafe > 0) bucheMitLabel('Verbandsstrafe Ausschreitungen', -strafe);
 
@@ -37303,7 +37615,8 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) prue
         let eligible = youthTalents.filter(p => p.strength >= 62);
         if (eligible.length === 0 || Math.random() > 0.01) return;
         let p = eligible[Math.floor(Math.random() * eligible.length)];
-        p.strength = Math.min(99, p.strength + 1);
+        if (typeof jugendStaerkePlus === 'function') jugendStaerkePlus(p, 1);
+        else p.strength = Math.min(p.potential || 99, p.strength + 1);
         game.fans = Math.min(100, game.fans + 2);
         addInboxMessage('vertrag', `🌍 U-Nationalmannschaft: ${p.name} berufen!`, `${p.name} wird erstmals in eine deutsche Jugend-Nationalmannschaft berufen - eine große Ehre für die Akademie und einen echten Entwicklungsschub!`, 'screen-youth');
     }
@@ -37317,7 +37630,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) prue
         game.money -= cost;
         let improved = [];
         youthTalents.forEach(p => {
-            if (Math.random() < 0.2 * getYouthPotentialMultiplier(p)) { p.strength = Math.min(99, p.strength + 1); improved.push(p.name); }
+            if (Math.random() < 0.2 * getYouthPotentialMultiplier(p) && typeof jugendStaerkePlus === 'function' && jugendStaerkePlus(p, 1) > 0) { improved.push(p.name); }
         });
         if (improved.length >= 2 && typeof updateAcademyPoints === 'function') updateAcademyPoints('youth-tournament-win');
         showToast(improved.length > 0 ? `🏆 Jugendturnier: ${improved.join(', ')} zeigten starke Leistungen!` : '🏆 Jugendturnier durchgeführt - keine besonderen Ausreißer.', 'success');
@@ -37405,6 +37718,11 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) prue
         let p = youthTalents[idx];
         p.academyGraduate = true;
         p.proDecisionLeft = null;
+        // Reparatur 3.184 (V6): Gehalt bei der Beförderung neu ansetzen -
+        // ein Talent mit Stärke 60 spielt nicht weiter für Jugendgeld.
+        if (typeof getYouthProWage === 'function') { p.wage = getYouthProWage(p); delete p.proWageQuote; }
+        else if (typeof calculatePlayerWage === 'function') p.wage = calculatePlayerWage(p.marketValue || calculatePlayerMarketValue(p.strength), p.strength);
+        if (!p.contracts || p.contracts < 1) p.contracts = 3;
         secondTeamSquad.push(p);
         youthTalents.splice(idx, 1);
         // Patch 1.11: Mit der spielbaren Zweiten landet der Nachwuchs erst
@@ -38403,7 +38721,9 @@ function renderYouthPathwayBoxes() {
         // Jahresgehalts), wie die Vorverträge (12/24 Spieltagsgehälter). Vorher 5 % des Marktwerts je
         // Jahr (~27 % eines Jahresgehalts) - ein Bundesligist zahlte 12-35 Mio. € pro Saison.
         let handgeldProJahr = Math.max(1500, Math.round(gehalt * CONTRACT_HANDGELD_MATCHDAYS / 100) * 100);
-        if (staffMembers.sportDir.hired) handgeldProJahr = Math.round(handgeldProJahr * 0.8);
+        // Reparatur 3.183 (P4): Handgeld-Rabatt des Sportdirektors stufenabhängig
+        // (-20 % Stufe 1, -23 % Stufe 2, -26 % Stufe 3; 0, wenn krank ohne Interim).
+        handgeldProJahr = Math.round(handgeldProJahr * getSportDirHandgeldFaktor());
         return { gehalt, handgeldProJahr, stammspieler, star: top3 };
     }
 
@@ -40380,6 +40700,7 @@ function kopfSetzeTicketStufe(key) {
     const t = game.ticketPrices;
     if (p.steh === t.steh && p.sitz === t.sitz && p.vip === t.vip) { showToast(`Die Preise stehen schon auf „${stufe.name}“.`, 'info'); return; }
     t.steh = p.steh; t.sitz = p.sitz; t.vip = p.vip;
+    game.ticketPreiseManuell = true; // manuell gesetzt (P8)
     if (typeof ticketPricePreview !== 'undefined') ticketPricePreview = null;
     if (typeof renderTicketPriceSliders === 'function') renderTicketPriceSliders();
     showToast(`🎟️ Ticketpreise „${stufe.name}“: ${p.steh} / ${p.sitz} / ${p.vip} €.`, 'success');
@@ -42417,7 +42738,7 @@ function getLivePenaltyChance(p, gefoult) {
     let prob = 0.62 + ((p.shooting || 50) - 60) * 0.004 + (p.penaltyTrainingBonus || 0);
     if (p.id === game.penaltyTakerId) prob += 0.05;                  // Routine des festen Schützen
     if (p.trait === 'Elfmeter-Killer') prob += 0.06;
-    if (staffMembers.setPieceCoach && staffMembers.setPieceCoach.hired) prob += 0.02;
+    prob += getSetPieceCoachBonus();
     if ((p.fitness || 100) < 60) prob -= 0.05;
     const knapp = Math.abs(currentMatch.homeGoals - currentMatch.awayGoals) <= 1 && currentMatch.minute >= 75;
     if (knapp && p.character !== 'Selbstbewusst') prob -= 0.04;      // Nerven in der Schlussphase
@@ -42428,7 +42749,7 @@ function getLivePenaltyChance(p, gefoult) {
 
 function getFreeKickOptions() {
     const onPitch = setPieceOnPitch();
-    const coach = staffMembers.setPieceCoach && staffMembers.setPieceCoach.hired ? 0.02 : 0;
+    const coach = getSetPieceCoachBonus();
     const schuetze = onPitch.find(p => p.id === game.freeKickTakerId) || [...onPitch].sort((a, b) => (b.shooting || 0) - (a.shooting || 0))[0];
     const kopfball = [...onPitch].filter(p => p.pos === 'ABW' || p.pos === 'ST').sort((a, b) => b.strength - a.strength)[0] || schuetze;
     const flanker = onPitch.find(p => p.id === game.cornerTakerId) || schuetze;
@@ -42448,7 +42769,7 @@ function getFreeKickOptions() {
 
 function getCornerOptions() {
     const onPitch = setPieceOnPitch();
-    const coach = staffMembers.setPieceCoach && staffMembers.setPieceCoach.hired ? 0.02 : 0;
+    const coach = getSetPieceCoachBonus();
     const flanker = onPitch.find(p => p.id === game.cornerTakerId) || [...onPitch].filter(p => p.pos !== 'TW').sort((a, b) => (b.passing || 0) - (a.passing || 0))[0];
     const kopfball = [...onPitch].filter(p => (p.pos === 'ABW' || p.pos === 'ST') && p !== flanker).sort((a, b) => b.strength - a.strength)[0] || flanker;
     const geuebt = typeof getDrillMastery === 'function' ? getDrillMastery('ecke') : 0;
@@ -42555,7 +42876,7 @@ function ownSetPieceGoal(scorer, assist, text, standard) {
 
 function getOpponentPenaltyChance() {
     const keeper = setPieceOnPitch().find(p => p.pos === 'TW');
-    return 0.76 - (keeper && keeper.trait === 'Elfmeter-Killer' ? 0.12 : 0) - (staffMembers.twTrainer && staffMembers.twTrainer.hired ? getTwTrainerEffekt().elfmeter : 0);
+    return 0.76 - (keeper && keeper.trait === 'Elfmeter-Killer' ? 0.12 : 0) - (keeper ? (keeper.keeperTrainingBonus || 0) : 0) - getTwTrainerEffekt().elfmeter;
 }
 
 // Gegnerischer Elfmeter. zielung (Torwart-Reaktionsspiel): twEcke = wohin unser Torwart springt,
@@ -42589,7 +42910,7 @@ function playOpponentPenalty(zielung, ohneAnkuendigung) {
 // eigener Freistoß; ein einstudierter Torwart (Torwarttrainer) hält öfter.
 function playOpponentFreeKick() {
     const oppName = currentMatch.isHome ? currentMatch.awayName : currentMatch.homeName;
-    const prob = 0.08 - (staffMembers.twTrainer && staffMembers.twTrainer.hired ? 0.02 : 0);
+    const prob = 0.08 - getTwTrainerEffekt().freistoss;
     const ereignis = { art: 'standard-gegner', standard: 'freistoss', team: currentMatch.isHome ? 1 : 0 };
     if (Math.random() < prob) {
         if (currentMatch.isHome) currentMatch.awayGoals++; else currentMatch.homeGoals++;
@@ -44503,7 +44824,7 @@ const COTRAINER_STYLE_FOR_ARCH = { P: 'pressing', B: 'ballbesitz', K: 'konter' }
 let coTrainerActiveHint = null;
 
 function getCoTrainerLiveLevel() {
-    if (!staffMembers.coTrainer || !staffMembers.coTrainer.hired) return 0;
+    if (!staffMembers.coTrainer || !staffWirkt('coTrainer')) return 0;
     return Math.max(1, Math.min(3, typeof getStaffLevelMultiplier === 'function' ? getStaffLevelMultiplier('coTrainer') : 1));
 }
 
@@ -44551,7 +44872,7 @@ function findCoTrainerHint() {
         }
     }
     const oppArch = currentMatch.oppTacticArch;
-    const kennt = level >= 2 && (min >= 20 || (staffMembers.analyst && staffMembers.analyst.hired && getAnalystEffekt().bericht));
+    const kennt = level >= 2 && (min >= 20 || (staffMembers.analyst && staffWirkt('analyst') && getAnalystEffekt().bericht));
     if (kennt && oppArch && typeof getTacticMatchupBonus === 'function') {
         const jetzt = getTacticMatchupBonus(oppArch);
         const zielArch = getCounterArchetype(oppArch);
@@ -44642,7 +44963,7 @@ function renderCoTrainerLiveBox() {
     const h = coTrainerActiveHint;
     if (!h) {
         // Während des Spiels ohne offenen Hinweis: zeigen, dass der Co-Trainer da ist und wie viel er bisher gesagt hat (25.26)
-        const laeuft = currentMatch && currentMatch.minute < 90 && staffMembers.coTrainer && staffMembers.coTrainer.hired;
+        const laeuft = currentMatch && currentMatch.minute < 90 && staffMembers.coTrainer && staffWirkt('coTrainer');
         if (!laeuft) { box.innerHTML = ''; return; }
         const en = typeof currentLang !== 'undefined' && currentLang === 'en';
         const anzahl = (currentMatch.coHintsUsed || []).length;
@@ -44950,7 +45271,7 @@ function countStandardsDays() {
 function getDrillGainPerMatchday() {
     const tage = countStandardsDays();
     if (!tage) return 0;
-    const coach = staffMembers.setPieceCoach && staffMembers.setPieceCoach.hired ? 1.5 : 1;
+    const coach = getSetPieceDrillFaktor();
     return Math.round(tage * DRILL_GAIN_PER_DAY * coach);
 }
 
@@ -45166,8 +45487,11 @@ function ensureMedicalProfile(p) {
 }
 
 function getMedicalCheckFee(ablose) {
-    const physio = staffMembers.physio && staffMembers.physio.hired ? getPhysioEffekt().ausfall : 1;
-    return Math.max(MEDICAL_CHECK_MIN, Math.round(ablose * MEDICAL_CHECK_RATE * physio / 100) * 100);
+    // Reparatur 3.184 (P11): Gebühr hängt nicht mehr am Physio-Modus (der
+    // schwächere Modus machte den Check paradox billiger). Eingestellter
+    // Physio = fix halbe Gebühr (Moral/Krankheit über den Effektfaktor).
+    const faktor = 1 - 0.5 * staffEffektFaktor('physio');
+    return Math.max(MEDICAL_CHECK_MIN, Math.round(ablose * MEDICAL_CHECK_RATE * faktor / 100) * 100);
 }
 
 function describeMedical(m) {
@@ -46369,7 +46693,7 @@ const I18N_UI_EN = {
     // Kader & Taktik
     'Kaderliste & Attribute': 'Squad list & attributes', '⚽ Kader & Aufstellung': '⚽ Squad & line-up', '⚽ Kader, Spieler & Trainer-Karriere': '⚽ Squad, players & manager career', '⚽ Aufstellung': '⚽ Line-up', '📋 Taktik': '📋 Tactics', '🧠 Taktik': '🧠 Tactics', '📊 Analyse': '📊 Analysis', '🤝 Mannschaft': '🤝 Team', '🏟️ 3D-Taktiktafel (': '🏟️ 3D tactics board (', '📋 Formation & Spielstil': '📋 Formation & style', '🧠 Spielstil': '🧠 Playing style', '🥊 Zweikampfhärte': '🥊 Tackling', '📐 Team-Anweisungen': '📐 Team instructions', '📋 Taktik-Bilanz': '📋 Tactics record', '🤖 Taktik-Automatik': '🤖 Tactics automation', '🤖 Trainer stellt Top-Elf auf': '🤖 Coach picks the best XI', '🎛️ Formation im Detail wählen (Grid + Vorschau)': '🎛️ Pick the formation in detail (grid + preview)', 'Mannschaft › Taktiktafel › Formation': 'Team › Tactics board › Formation', '🔁 Tippe zwei Spieler nacheinander an (Feld oder Liste), um sie exakt zu tauschen.': '🔁 Tap two players (pitch or list) to swap them.', 'Reagiert im laufenden Spiel automatisch auf den Spielstand, ohne dass du das Live-Taktikpanel selbst bedienen musst.': 'Reacts to the score during the match automatically, without you using the live tactics panel.', '📊 Kader-Metriken': '📊 Squad metrics', '📊 Kader-Überblick': '📊 Squad overview', '📡 Kader-Radar (Attribute)': '📡 Squad radar (attributes)', '🏅 Kader-Bestenliste': '🏅 Squad leaderboard', '📋 Saisonstatistik & Noten': '📋 Season stats & grades', '🌍 Nationalspieler': '🌍 Internationals', '🌟 Spieler des Monats': '🌟 Player of the month', '🏆 Spieler der Saison': '🏆 Player of the season', '🤝 Kabine': '🤝 Dressing room', '🤝 Mannschaftsrat': '🤝 Team council', '🏛️ Rangordnung': '🏛️ Hierarchy', '👥 Grüppchen': '👥 Cliques', 'Eingespieltheit, Grüppchen und Rangordnung - rumorende Gruppen kosten Teamstärke und ziehen die Kabine runter. Wortführer melden sich beim Mannschaftsrat, Unzufriedene im Büro.': 'Cohesion, cliques and hierarchy - restless groups cost team strength and drag the dressing room down. Ringleaders go to the team council, unhappy players come to your office.', '⚠️ Spieler-Skandale': '⚠️ Player scandals', '📈 Spielerentwicklung & Alterung': '📈 Player development & ageing', '📊 Alterspyramide des Gesamtkaders': '📊 Age pyramid of the squad', '📐 Kadertiefe nach Position': '📐 Squad depth by position', '📅 Auslaufende Verträge nach Position': '📅 Expiring contracts by position', '🧩 Positionstiefe, Alter & Verträge': '🧩 Depth, age & contracts', '🚨 Kritische Schwachstellen für kommende Saisons': '🚨 Critical weak spots for the coming seasons', 'Führt Positionstiefe, Altersstruktur und auslaufende Verträge zusammen - eine Position kann bei jedem Wert für sich unauffällig wirken und trotzdem in Kombination zum Problem werden.': 'Combines positional depth, age structure and expiring contracts - a position can look fine on each count and still be a problem in combination.', '💶 Gehaltsplanung nächste Saison': '💶 Wage planning next season', '📊 Planungstool': '📊 Planning tool', '📝 Vertragsverwaltung': '📝 Contract management', '✅ Neuen Vertrag anbieten': '✅ Offer a new contract', '⚠️ Vertrags-Ultimatum!': '⚠️ Contract ultimatum!', '„Entweder ich bekomme einen neuen Vertrag, oder ich will verkauft werden!“': '"Either I get a new contract or I want to be sold!"', '😠 Ultimatum ignorieren': '😠 Ignore the ultimatum', '🕴️ Über Berater lösen': '🕴️ Settle through the agent', '💰 Verkauf einleiten': '💰 Start a sale', '💬 Mit Spieler sprechen': '💬 Talk to the player', '🩹 Verletzt': '🩹 Injured', '⭐ Legenden': '⭐ Legends',
     // Training
-    '🏋️ Team-Training & Wochenplan': '🏋️ Team training & weekly plan', '📅 Wochenplan (7 Tage)': '📅 Weekly plan (7 days)', '📅 Wochenplan': '📅 Weekly plan', '🔥 Trainingsintensität': '🔥 Training intensity', 'Hart: mehr Trainingserfolg, mehr Fitnessverlust. Locker: umgekehrt.': 'Hard: more progress, more fatigue. Light: the opposite.', '🎯 Individuelles Spielertraining': '🎯 Individual training', '🎯 Individuell': '🎯 Individual', '🏃 Kondition': '🏃 Fitness', '⚽ Technik': '⚽ Technique', '🧘 Erholung': '🧘 Recovery', '🧘 Regeneration': '🧘 Recovery', '🎯 Match-Prep': '🎯 Match prep', '📅 Trainingskalender': '📅 Training calendar', '📜 Trainings-Historie': '📜 Training history', '🎥 Spezial-Einheiten': '🎥 Special sessions', '🎥 Spezial': '🎥 Special', '🎥 Video-Analyse-Einheit [2.500 €]': '🎥 Video analysis session [2.500 €]', '🧠 Mentaltraining-Einheit [3.500 €]': '🧠 Mental training session [3.500 €]', '🍖 Team-Bonding-Event [6.000 €]': '🍖 Team bonding event [6.000 €]', '🩹 Verletzungspräventions-Programm [5.000 €]': '🩹 Injury prevention programme [5.000 €]', '💪 Doppeltraining-Tag durchführen': '💪 Hold a double session', '🎒 Trainingsausrüstung ausbauen': '🎒 Upgrade training equipment', '📅 Trainingslager buchen (Kalender)': '📅 Book a training camp (calendar)', '💪 Fähigkeiten gezielt antrainieren': '💪 Train specific skills', 'Fähigkeitstraining starten': 'Start skill training', 'Ein zugewiesener Trainer bildet einen Spieler über mehrere Spieltage gezielt in einer Fähigkeit fort - kostet Geld und Zeit, aber garantiert eine echte Verbesserung.': 'An assigned coach trains one skill of a player over several matchdays - costs money and time, but guarantees a real improvement.', '🎮 Trainings-Minispiele': '🎮 Training minigames', '🎮 Minispiele': '🎮 Minigames', 'Trainiere echte Fähigkeiten deiner Spieler direkt im Minispiel. Einheiten heute übrig:': "Train your players' real skills in a minigame. Sessions left today:", '⚽ Elfmeterschießen': '⚽ Penalty shoot-out', 'Elfmeterschießen': 'Penalty shoot-out', 'Elfmeterschießen starten': 'Start the shoot-out', '🎯 Flanke schlagen!': '🎯 Cross it!', '🎯 Flankentraining': '🎯 Crossing drill', '🧤 Elfmeter halten (nur Torhüter)': '🧤 Save penalties (goalkeepers only)', '🎯 Ziel: 60%': '🎯 Target: 60%', '🎯 Ziel: 75%': '🎯 Target: 75%', '🎯 Ziel: 90%': '🎯 Target: 90%', 'Bestleistung Elfmeter:': 'Best penalty score:', '· Bestleistung Flanke:': '· Best crossing score:', '· Bestleistung Torwart:': '· Best goalkeeper score:', '🏆 Internes Techniktraining-Turnier': '🏆 Internal technique tournament', '🏃‍♂️ Athletik-Test': '🏃‍♂️ Athletics test', '🏃‍♂️ Test durchführen': '🏃‍♂️ Run the test', 'Ermittelt die athletischen Werte eines Spielers präziser, kleine Chance auf Tempo-Kick.': "Measures a player's athletic values more precisely, small chance of a pace boost.", '🥅 Elfmeterkiller-Förderprogramm': '🥅 Penalty-killer programme', '🥅 Programm durchführen': '🥅 Run the programme', 'Nur für erfahrene Torhüter (mind. 80 Pflichtspiel-Einsätze) - Chance auf die seltene Eigenschaft "Elfmeter-Killer" [12.000 €].': 'Experienced goalkeepers only (at least 80 competitive games) - chance of the rare trait "Penalty killer" [12.000 €].', '🧑‍🏫 Eigener Trainerstab': '🧑‍🏫 Coaching staff', 'Schwerpunkt:': 'Focus:', '🏔️ Höhentrainingslager Alpen': '🏔️ Altitude camp in the Alps', '🏖️ Trainingslager Algarve': '🏖️ Training camp Algarve', '🌴 Luxus-Camp Dubai': '🌴 Luxury camp Dubai',
+    '🏋️ Team-Training & Wochenplan': '🏋️ Team training & weekly plan', '📅 Wochenplan (7 Tage)': '📅 Weekly plan (7 days)', '📅 Wochenplan': '📅 Weekly plan', '🔥 Trainingsintensität': '🔥 Training intensity', 'Hart: mehr Trainingserfolg, mehr Fitnessverlust. Locker: umgekehrt.': 'Hard: more progress, more fatigue. Light: the opposite.', '🎯 Individuelles Spielertraining': '🎯 Individual training', '🎯 Individuell': '🎯 Individual', '🏃 Kondition': '🏃 Fitness', '⚽ Technik': '⚽ Technique', '🧘 Erholung': '🧘 Recovery', '🧘 Regeneration': '🧘 Recovery', '🎯 Match-Prep': '🎯 Match prep', '📅 Trainingskalender': '📅 Training calendar', '📜 Trainings-Historie': '📜 Training history', '🎥 Spezial-Einheiten': '🎥 Special sessions', '🎥 Spezial': '🎥 Special', '🎥 Video-Analyse-Einheit [2.500 €]': '🎥 Video analysis session [2.500 €]', '🧠 Mentaltraining-Einheit [3.500 €]': '🧠 Mental training session [3.500 €]', '🍖 Team-Bonding-Event [6.000 €]': '🍖 Team bonding event [6.000 €]', '🩹 Verletzungspräventions-Programm [5.000 €]': '🩹 Injury prevention programme [5.000 €]', '💪 Doppeltraining-Tag durchführen': '💪 Hold a double session', '🎒 Trainingsausrüstung ausbauen': '🎒 Upgrade training equipment', '📅 Trainingslager buchen (Kalender)': '📅 Book a training camp (calendar)', '💪 Fähigkeiten gezielt antrainieren': '💪 Train specific skills', 'Fähigkeitstraining starten': 'Start skill training', 'Ein zugewiesener Trainer bildet einen Spieler über mehrere Spieltage gezielt in einer Fähigkeit fort - kostet Geld und Zeit, aber garantiert eine echte Verbesserung.': 'An assigned coach trains one skill of a player over several matchdays - costs money and time, but guarantees a real improvement.', '🎮 Trainings-Minispiele': '🎮 Training minigames', '🎮 Minispiele': '🎮 Minigames', 'Trainiere echte Fähigkeiten deiner Spieler direkt im Minispiel. Einheiten heute übrig:': "Train your players' real skills in a minigame. Sessions left today:", '⚽ Elfmeterschießen': '⚽ Penalty shoot-out', 'Elfmeterschießen': 'Penalty shoot-out', 'Elfmeterschießen starten': 'Start the shoot-out', '🎯 Flanke schlagen!': '🎯 Cross it!', '🎯 Flankentraining': '🎯 Crossing drill', '🧤 Elfmeter halten (nur Torhüter)': '🧤 Save penalties (goalkeepers only)', '🎯 Ziel: 60%': '🎯 Target: 60%', '🎯 Ziel: 75%': '🎯 Target: 75%', '🎯 Ziel: 90%': '🎯 Target: 90%', 'Bestleistung Elfmeter:': 'Best penalty score:', '· Bestleistung Flanke:': '· Best crossing score:', '· Bestleistung Torwart:': '· Best goalkeeper score:', '🏆 Internes Techniktraining-Turnier': '🏆 Internal technique tournament', '🏃‍♂️ Athletik-Test': '🏃‍♂️ Athletics test', '🏃‍♂️ Test durchführen': '🏃‍♂️ Run the test', 'Zeigt danach die genauen Athletik-Werte (Tempo, Fitness, Physik) im Spielerprofil und in der Auswahl, kleine Chance auf Tempo-Kick (+1 Tempo, 25 %).': "Shows the exact athletic values (pace, fitness, physique) in the player profile and selection afterwards, small chance of a pace boost (+1 pace, 25 %).", '🥅 Elfmeterkiller-Förderprogramm': '🥅 Penalty-killer programme', '🥅 Programm durchführen': '🥅 Run the programme', 'Nur für erfahrene Torhüter (mind. 80 Pflichtspiel-Einsätze) - Chance auf die seltene Eigenschaft "Elfmeter-Killer" [12.000 €].': 'Experienced goalkeepers only (at least 80 competitive games) - chance of the rare trait "Penalty killer" [12.000 €].', '🧑‍🏫 Eigener Trainerstab': '🧑‍🏫 Coaching staff', 'Schwerpunkt:': 'Focus:', '🏔️ Höhentrainingslager Alpen': '🏔️ Altitude camp in the Alps', '🏖️ Trainingslager Algarve': '🏖️ Training camp Algarve', '🌴 Luxus-Camp Dubai': '🌴 Luxury camp Dubai',
     // Transfers
     '🤝 Transfermarkt, Scouting & Verhandlungen': '🤝 Transfer market, scouting & negotiations', 'Transfermarkt': 'Transfer market', 'Vereinslose': 'Free agents', 'Leihe': 'Loans', '📋 Leihe': '📋 Loans', 'Kader verkaufen': 'Sell squad players', 'Transfer-Zentrale:': 'Transfer centre:', '📩 Angebote (': '📩 Offers (', 'offene Transferangebote für deine Spieler!': 'open transfer offers for your players!', 'Hier treffen offizielle Transferanfragen von anderen Vereinen für deine Spieler ein. Verhandle klug, fordere mehr Ablöse oder riskiere das Scheitern der Gespräche!': 'Official transfer requests from other clubs for your players arrive here. Negotiate wisely, ask for more or risk the talks breaking down!', 'Verkaufsverhandlung': 'Sale negotiation', 'Verhandlung mit': 'Negotiation with', 'Verhandlung mit Leihverein': 'Negotiation with the loan club', 'Der Manager erwartet dein Angebot.': 'The manager awaits your offer.', 'Angebot (€)': 'Offer (€)', 'Ablöse (€)': 'Fee (€)', 'Weiterverkauf (%)': 'Sell-on (%)', 'Angebot senden': 'Send offer', 'Schrittweite': 'Step size', 'Verfügbare Leihspieler': 'Available loan players', 'Günstiger als ein Kauf, mit optionaler Kaufoption für später - der Spieler kehrt nach der Saison zum Mutterverein zurück, falls die Option nicht gezogen wird.': 'Cheaper than buying, with an optional purchase option - the player returns to his parent club after the season unless the option is used.', '📋 Eigene Leihspieler': '📋 Own loan players', '📤 Aktive Leihgeschäfte': '📤 Active loans', '📤 Verliehene Talente': '📤 Talents on loan', '📥 Rückholung verhandeln': '📥 Negotiate a recall', '🤝 Leihverein-Ranking': '🤝 Loan club ranking', '🛒 Amateur-Transfermarkt': '🛒 Amateur transfer market', 'Eigener, günstigerer Markt für die zweite Mannschaft - finanziert über das Vereinskonto, nicht über das Transferbudget der ersten Mannschaft. Aktualisiert sich einmal pro Saison.': 'A separate, cheaper market for the reserve team - paid from the club account, not the first-team transfer budget. Refreshes once per season.', '📰 Transfer-Ticker der anderen Vereine': '📰 Transfer ticker of other clubs', 'Die größten Stärke-Veränderungen der letzten Saison über alle 108 Vereine der Liga-Pyramide hinweg.': 'The biggest strength changes of last season across all 108 clubs of the league pyramid.', '🌍 Scouting-Netzwerk 2.0': '🌍 Scouting network 2.0', 'Baue ein Netzwerk aus Regional-Scouts auf. Jeder Scout deckt eine Weltregion ab, kann ausgebildet werden (schnellere Reisen, bessere Funde) und bringt nach einer echten Reisedauer neue Talente mit - deren Werte zunächst nur ungefähr bekannt sind, bis du genauer hinschaust.': 'Build a network of regional scouts. Each covers a world region, can be trained (faster trips, better finds) and brings back new talents after a real travel time - their values are only roughly known until you look closer.', '🔭 Scouting': '🔭 Scouting', '🔭 Scouting-Fokus einstellen': '🔭 Set the scouting focus', '✈️ Scouting-Mission mit diesem Fokus starten': '✈️ Start a scouting mission with this focus', '🎯 Gefundene Kandidaten': '🎯 Candidates found', '📚 Talent-Datenbank (Top 15 aller Zeiten)': '📚 TALENT DATABASE (all-time top 15)', '💼 Interesse von außen': '💼 Outside interest', 'will dich als Trainer. Wechseln, das Interesse beim eigenen Vorstand als Druckmittel nutzen oder Vereinstreue zeigen?': 'wants you as manager. Move, use the interest as leverage with your own board, or show loyalty?', '🔄 Wechseln (Karriere bleibt, Kader neu)': '🔄 Move (career stays, new squad)', '💰 Für mehr Budget nutzen': '💰 Use it for a bigger budget', '❤️ Vereinstreue zeigen': '❤️ Show loyalty',
     // Finanzen
@@ -48343,19 +48667,24 @@ function cleanupLegacyScoutState() {
         let starting = squad.filter(p => lineup.includes(p.id));
         if (starting.length === 0) return 50;
 
-        let sum = starting.reduce((acc, p) => acc + p.strength * (p.fitness / 100) * (0.9 + (p.dailyForm ?? 50) / 500), 0);
-        let bonus = licenseConfig[privateLife.license].boost + (staffMembers.coTrainer.hired ? 2 * getStaffLevelMultiplier('coTrainer') * getStaffEffectivenessMultiplier('coTrainer') : 0) + (isHomeMatch ? 3 : 0);
-        // Head-Greenkeeper: perfekt gepflegter Rasen gibt bei Heimspielen einen spürbaren
-        // Vorteil (war bisher nur Text ohne tatsächliche Wirkung), skaliert mit Ausbaustufe.
-        if (isHomeMatch && staffMembers.greenkeeper.hired) bonus += getGreenkeeperEffekt().heim * getStaffLevelMultiplier('greenkeeper');
+        let sum = starting.reduce((acc, p) => acc + (typeof getEffectivePlayerStrength === 'function' ? getEffectivePlayerStrength(p) : p.strength) * (p.fitness / 100) * (0.9 + (p.dailyForm ?? 50) / 500), 0);
+        let bonus = licenseConfig[privateLife.license].boost + (isHomeMatch ? 3 : 0);
+        // Reparatur 3.184 (P6/P10): Personal-Stärke als ein Stack mit Deckel
+        // +8 (vorher bis +22 ohne Cap). Die Moral steckt schon im
+        // staffEffektFaktor/getStaffLevelMultiplier - nicht doppelt zählen.
+        let personalBonus = 0;
+        if (staffWirkt('coTrainer')) personalBonus += 2 * getStaffLevelMultiplier('coTrainer');
+        // Head-Greenkeeper: +2 Heimstärke je Stufe (Pflege) bzw. +3 (Schnellrasen).
+        if (isHomeMatch && staffWirkt('greenkeeper')) personalBonus += getGreenkeeperEffekt().heim * getStaffLevelMultiplier('greenkeeper');
         // Chef-Analyst (Tiefenanalyse) und Leistungsküche des Ernährungsberaters geben jeweils Teamstärke je Stufe (25.47).
-        if (staffMembers.analyst.hired) bonus += getAnalystEffekt().staerke * getStaffLevelMultiplier('analyst');
-        if (staffMembers.nutritionist.hired) bonus += getNutritionistEffekt().staerke * getStaffLevelMultiplier('nutritionist');
+        if (staffWirkt('analyst')) personalBonus += getAnalystEffekt().staerke * getStaffLevelMultiplier('analyst');
+        if (staffWirkt('nutritionist')) personalBonus += getNutritionistEffekt().staerke * getStaffLevelMultiplier('nutritionist');
+        // Personal-Synergie "Perfekte Vorbereitung": Co-Trainer + Chef-Analyst zusammen.
+        if (typeof getActiveStaffSynergies === 'function' && getActiveStaffSynergies().some(s => s.bonusKey === 'strength')) personalBonus += 1;
+        bonus += Math.min(8, personalBonus);
         // Trainingsgelände mit Flutlicht (Campus): permanenter Stärkebonus für die gesamte
         // Mannschaft, unabhängig vom Spielort (war bisher nur Text ohne tatsächliche Wirkung).
         bonus += (campusBuildings.trainingground?.lvl || 0) * 1;
-        // Personal-Synergie "Perfekte Vorbereitung": Co-Trainer + Chef-Analyst zusammen.
-        if (typeof getActiveStaffSynergies === 'function' && getActiveStaffSynergies().some(s => s.bonusKey === 'strength')) bonus += 1;
         // Video-Analyse-Trainingseinheit (Training & Förderung): einmaliger Vorbereitungsbonus.
         if (game.videoAnalysisBoostActive) bonus += 2;
 
@@ -48424,6 +48753,14 @@ function cleanupLegacyScoutState() {
         // Team-Trainingsschwerpunkt: Taktik bringt sicher +2. Match-Prep wirkt nur gegen den
         // vorbereiteten Gegnerstil (js/match-prep.js, in getOwnLeagueMatchStrength/setupMatch).
         if (game.teamTraining === 'taktik') bonus += 2;
+        // Ausgeglichen (T4): kleiner Bonus auf alle Bereiche statt wirkungslos.
+        if (!game.teamTraining || game.teamTraining === 'ausgeglichen') bonus += 0.5;
+        // Wochenplan verfeinert den Schwerpunkt (T4), statt ihn zu ersetzen.
+        if (typeof computeWeeklyTrainingStats === 'function') {
+            const wochenDominant = computeWeeklyTrainingStats().dominant;
+            if (wochenDominant === 'taktik') bonus += 0.5;
+            else if (wochenDominant === 'ausgeglichen') bonus += 0.25;
+        }
 
         // Spielstil: Offensiv riskiert mehr für mehr Durchschlagskraft, Defensiv ist solider.
         bonus += getTacticStyleBonus(game.tacticStyle);
@@ -48453,7 +48790,7 @@ function cleanupLegacyScoutState() {
             if (roleDef && (p[roleDef.statKey] || 0) >= p.strength) bonus += 0.8;
         });
 
-        return Math.max(1, Math.round((sum / Math.max(11, starting.length)) + bonus));
+        return Math.max(1, Math.round(((sum / Math.max(11, starting.length)) + bonus) * 100) / 100); // 2 Dezimalen, damit +1 Stat messbar zählt (T1)
     }
 
     let pendingMatchInfo = null;
@@ -48469,7 +48806,7 @@ function cleanupLegacyScoutState() {
     function renderPreMatchAnalysis(oppObj, oppName) {
         let box = document.getElementById('prematch-analysis-box');
         if (!box) return;
-        if (!(staffMembers.analyst.hired && getAnalystEffekt().bericht) && !underworld.spyIntelActive) {
+        if (!(staffWirkt('analyst') && getAnalystEffekt().bericht) && !underworld.spyIntelActive) {
             box.innerHTML = `<div class="box" style="font-size:var(--fs-small); color:var(--text-muted);">📋 Ohne Chef-Analyst bleibt die gegnerische Spielweise unbekannt. (Personal-Abteilung → Chef-Analyst einstellen)</div>`;
             return;
         }
@@ -49051,7 +49388,7 @@ function cleanupLegacyScoutState() {
         // Torwarttrainer: wirkte bisher nur im seltenen Elfmeterschießen, nie im
         // regulären 90-minütigen Spielverlauf - ein guter Torwart-Coach verbessert
         // Reflexe/Stellungsspiel des Keepers auch im Alltagsgeschäft.
-        if (staffMembers.twTrainer.hired) ourDefShift += getTwTrainerEffekt().abwehr * getStaffLevelMultiplier('twTrainer');
+        if (staffWirkt('twTrainer')) ourDefShift += getTwTrainerEffekt().abwehr * getStaffLevelMultiplier('twTrainer');
         diff += currentMatch.isHome ? ourDefShift : -ourDefShift;
         // Tore (25.12): dieselben erwarteten Tore wie simulateGoals() (getExpectedGoals() in
         // js/utils.js, inkl. Spielstile), anteilig für die Minuten dieses Spielzugs ausgewürfelt.
@@ -49074,7 +49411,7 @@ function cleanupLegacyScoutState() {
         if (activeLiveShout === 'pressing') { ourXg += 0.3; oppXg += 0.2; }
         if (underworld.activeSabotages.refBribe) { ourXg += 0.5; oppXg = Math.max(0.1, oppXg - 0.2); }
         // Standards-Spezialist und Ecken: Freistöße/Elfmeter laufen über js/set-pieces.js.
-        if (staffMembers.setPieceCoach.hired) ourXg += 0.1 * getStaffLevelMultiplier('setPieceCoach');
+        if (staffWirkt('setPieceCoach')) ourXg += 0.1 * getStaffLevelMultiplier('setPieceCoach');
         let cornerTaker = onPitch.find(p => p.id === game.cornerTakerId);
         if (cornerTaker && cornerTaker.passing >= 75) ourXg += 0.04;
         if (typeof getDrillMastery === 'function') ourXg += 0.05 * getDrillMastery('ecke'); // einstudierte Ecken
@@ -49877,7 +50214,9 @@ function cleanupLegacyScoutState() {
             game.securityCalmNextMatch = false;
             if (typeof recordOwnTacticStyle === 'function') recordOwnTacticStyle();
         }
-        game.videoAnalysisBoostActive = false; // Video-Analyse-Bonus gilt nur fürs eine Spiel
+        // Reparatur 3.184 (T9): Video-Analyse gilt fürs nächste eigene Spiel -
+        // an Spieltagen ohne eigenes Spiel (matchResult = null) verfällt sie nicht.
+        if (matchResult !== null) game.videoAnalysisBoostActive = false;
         // Finanzen & Kapitalmarkt: Festgeld, Rücklagen, Kontoverlauf und Bonität jeden
         // verarbeiteten Spieltag aktualisieren.
         if (typeof tickFixedDeposit === 'function') {
@@ -49901,7 +50240,9 @@ function cleanupLegacyScoutState() {
                         let statMap = { torschuss: 'shooting', passspiel: 'passing', zweikampf: 'defense', tempo: 'pace' };
                         let stat = statMap[p.youthFocus];
                         if (stat) p[stat] = Math.min(99, (p[stat] || 55) + 1);
-                        p.strength = Math.min(99, p.strength + 1);
+                        // Reparatur 3.183 (V5): Hospitanz respektiert das Potenzial als harte Obergrenze.
+                        if (typeof jugendStaerkePlus === 'function') jugendStaerkePlus(p, 1);
+                        else p.strength = Math.min(p.potential || 99, p.strength + 1);
                     }
                 }
             });
@@ -49928,31 +50269,40 @@ function cleanupLegacyScoutState() {
             }
         }
 
+        // Reparatur 3.185 (P18): intern mit Dezimalzahlen rechnen und erst am Ende
+        // runden - vorher frass die Rundung nach jedem Faktor kleine Effekte
+        // (z. B. Physio x0,9: 5 x 0,9 = 4,5 wurde wieder zu 5, kein sichtbarer Effekt).
         let fitLoss = managerRPG.perks.fitnessGuru ? 6 : 9;
         // Athletik- & Konditionstrainer: -30% Fitnessverlust nach Spielen (war bisher nur
         // Text ohne tatsächliche Wirkung). Ernährungsberater (neu) stapelt zusätzlich obendrauf.
-        if (staffMembers.fitCoach.hired) fitLoss = Math.round(fitLoss * 0.7);
-        if (staffMembers.nutritionist.hired) fitLoss = Math.round(fitLoss * getNutritionistEffekt().ermuedung);
-        if (staffMembers.physio.hired) fitLoss = Math.round(fitLoss * getPhysioEffekt().fitFaktor);
-        if (isHomeMatchParam && staffMembers.greenkeeper.hired) fitLoss = Math.round(fitLoss * getGreenkeeperEffekt().ermuedung);
+        // Reparatur 3.183: Fitnesstrainer/Ernährungsberater/Physio wirken über ihre
+        // Effekt-Funktionen (krank ohne Interim = keine Wirkung, Interim = halbe Kraft).
+        fitLoss = fitLoss * getFitCoachFaktor();
+        fitLoss = fitLoss * getNutritionistEffekt().ermuedung;
+        fitLoss = fitLoss * getPhysioEffekt().fitFaktor;
+        if (isHomeMatchParam && staffMembers.greenkeeper.hired) fitLoss = fitLoss * getGreenkeeperEffekt().ermuedung;
         // Trainingsintensität-Regler (Training & Förderung): Hart beansprucht mehr, Locker schont.
-        if (typeof getTrainingIntensityFitnessMultiplier === 'function') fitLoss = Math.round(fitLoss * getTrainingIntensityFitnessMultiplier());
+        if (typeof getTrainingIntensityFitnessMultiplier === 'function') fitLoss = fitLoss * getTrainingIntensityFitnessMultiplier();
         // Team-Trainingsschwerpunkt wirkt sich spürbar, aber begrenzt aus
         if (game.teamTraining === 'erholung') fitLoss = Math.max(3, fitLoss - 2);
+        else if (!game.teamTraining || game.teamTraining === 'ausgeglichen') fitLoss = Math.max(3, fitLoss - 1); // Ausgeglichen schont leicht (T4)
+        // Reparatur 3.184 (T6): Kondition senkt auch den Fitnessverlust der
+        // Startelf um 1 (vorher half sie nur der Bank-Erholung 31 statt 26).
+        else if (game.teamTraining === 'kondition') fitLoss = Math.max(3, fitLoss - 1);
         // Spielstil: Tempo & Pressing bestimmen den läuferischen Aufwand aller 8 Stile
         // einheitlich (siehe getTacticStyleFitnessMultiplier()), statt nur zweier Sonderfälle.
-        fitLoss = Math.round(fitLoss * getTacticStyleFitnessMultiplier(game.tacticStyle));
+        fitLoss = fitLoss * getTacticStyleFitnessMultiplier(game.tacticStyle);
         // Live-Zurufe Brechstange/Pressing: volle 90 Minuten kosten LIVE_SHOUT_FITNESS_COST extra (25.13).
         if (isLiveContext && currentMatch && currentMatch.kraftMinuten) {
-            fitLoss += Math.round(LIVE_SHOUT_FITNESS_COST * Math.min(90, currentMatch.kraftMinuten) / 90);
+            fitLoss += LIVE_SHOUT_FITNESS_COST * Math.min(90, currentMatch.kraftMinuten) / 90;
             currentMatch.kraftMinuten = 0;
         }
         // Gegenpressing (Team-Anweisung, NEU): zusätzlicher Kraftaufwand oben drauf.
-        if (typeof getTeamInstructionFitnessMultiplier === 'function') fitLoss = Math.round(fitLoss * getTeamInstructionFitnessMultiplier());
+        if (typeof getTeamInstructionFitnessMultiplier === 'function') fitLoss = fitLoss * getTeamInstructionFitnessMultiplier();
         // Wetter: Hitze laugt spürbar mehr aus, Regen/Schnee erhöhen v.a. das Verletzungsrisiko
         // (rutschiger Untergrund). Wird IMMER gewürfelt (siehe rollWeather()), unabhängig
         // davon, ob live gespielt oder automatisch simuliert wurde.
-        fitLoss = Math.round(fitLoss * currentWeather.fitLossMult);
+        fitLoss = fitLoss * currentWeather.fitLossMult;
         // Reisemüdigkeit: bei Auswärtsspielen in den obersten beiden Ligen (weite,
         // bundesweite Fahrten statt kurzer Regionalfahrten) zusätzliche Ermüdung.
         // Bus statt Flugzeug verdoppelt normalerweise diesen Ermüdungs-Malus - ein
@@ -49960,46 +50310,34 @@ function cleanupLegacyScoutState() {
         // Bandensponsor-Variante mildert etwas weniger stark ab als ein waschechtes
         // Hauptsponsor-Sponsoring (bescheidenere Ausstattung).
         let busPenaltyMult = game.busSponsorActive ? (game.busSponsorViaBanden ? 1.75 : 1.5) : 2;
-        if (!isHomeMatchParam && game.leagueLevel <= 1) fitLoss += (game.travelMode === 'bus') ? Math.round(3 * busPenaltyMult) : 3;
-        let benchRecovery = game.teamTraining === 'kondition' ? 31 : 26;
-        let individualBoostChance = game.teamTraining === 'technik' ? 0.20 : 0.15;
+        if (!isHomeMatchParam && game.leagueLevel <= 1) fitLoss += (game.travelMode === 'bus') ? 3 * busPenaltyMult : 3;
+        fitLoss = Math.max(1, Math.round(fitLoss)); // P18: erst hier, am Ende, einmal runden
+        const wochenDominant = (typeof computeWeeklyTrainingStats === 'function') ? computeWeeklyTrainingStats().dominant : null;
+        let benchRecovery = game.teamTraining === 'kondition' ? 31 : ((!game.teamTraining || game.teamTraining === 'ausgeglichen') ? 28 : 26);
+        if (wochenDominant === 'kondition') benchRecovery += 2; // Wochenplan verfeinert (T4)
+        let individualBoostChance = game.teamTraining === 'technik' ? 0.20 : ((!game.teamTraining || game.teamTraining === 'ausgeglichen') ? 0.17 : 0.15);
+        if (wochenDominant === 'technik') individualBoostChance += 0.02;
+        else if (wochenDominant === 'ausgeglichen') individualBoostChance += 0.01;
         // Trainingsintensität, Ausrüstungsstufe und Doppeltraining-Tag (Training & Förderung)
         // erhöhen bzw. verringern die Chance auf einen individuellen Trainingserfolg.
         if (typeof getTrainingIntensityBoostMultiplier === 'function') individualBoostChance *= getTrainingIntensityBoostMultiplier();
         individualBoostChance *= (1 + (game.equipmentLevel || 0) * 0.05);
-        if (game.doubleTrainingBoostActive) { individualBoostChance *= 1.6; game.doubleTrainingBoostActive = false; }
-        let injuryChance = game.teamTraining === 'erholung' ? 0.024 : 0.03;
-        // Premium-Booster: Verletzungsschutz setzt das Risiko komplett auf 0,
-        // Glücksbringer dämpft es stark.
-        if (game.injuryShieldMatchdaysLeft > 0) injuryChance = 0;
-        else if (game.luckyCharmNextMatch) injuryChance *= 0.4;
-        // Verletzungspräventions-Programm (Training & Förderung): dauerhafte Grundrisiko-Senkung.
-        if (game.injuryPreventionProgram) injuryChance *= 0.82;
-        // Stadion-Erweiterungen: Medizinzentrum/Rasenpflege senken das Trainings-
-        // Verletzungsrisiko - wirkt am heimischen Gelände, unabhängig vom letzten Spielort.
-        if (typeof getStadiumInjuryReduction === 'function') injuryChance *= (1 - getStadiumInjuryReduction());
-        // Rasenzustand: unabhängig von den festen Stadion-Erweiterungen oben - ein
-        // gepflegtes Geläuf senkt das Risiko zusätzlich leicht, ein vernachlässigtes erhöht es.
-        // Bei stadium.pitchCondition === 85 (Ausgangswert) ist der Faktor exakt neutral (1.0).
-        if (typeof stadium !== 'undefined' && stadium.pitchCondition !== undefined) {
-            injuryChance *= Math.max(0.9, Math.min(1.2, 1 + (85 - stadium.pitchCondition) / 85 * 0.25));
-        }
-        injuryChance *= currentWeather.injuryMult;
-        if (game.tackleHardness === 'hart') injuryChance *= 1.3;
-        if (game.tackleHardness === 'vorsichtig') injuryChance *= 0.75;
-        if (game.trainingCampBuff && game.trainingCampBuff.matchesLeft > 0) injuryChance *= (1 - game.trainingCampBuff.injuryReduction);
-        // Wochenplan-Risiko: ein überladener Trainingsplan ohne Erholungstage erhöht das
-        // Verletzungsrisiko spürbar, ein ausgewogener Plan mit genug freien Tagen senkt es.
-        if (typeof computeWeeklyTrainingStats === 'function') {
-            let weeklyStats = computeWeeklyTrainingStats();
-            injuryChance *= (1 + (weeklyStats.risk - 10) * 0.012);
-        }
-        if (typeof getTrainingIntensityInjuryFactor === 'function') injuryChance *= getTrainingIntensityInjuryFactor();
+        // Reparatur 3.184 (T9): Doppeltraining wird nur am Spieltag des
+        // eigenen Spiels verbraucht, nicht an spielfreien Spieltagen.
+        const doppeltrainingAktiv = !!game.doubleTrainingBoostActive && matchResult !== null;
+        if (doppeltrainingAktiv) { individualBoostChance *= 1.6; game.doubleTrainingBoostActive = false; }
+        // Reparatur 3.184 (T7): Basis-Chance aus derselben Funktion, die auch
+        // das Medizin-Panel anzeigt (Wochenplan, Wetter, Zweikampfhärte,
+        // Trainingslager, Stadion, Intensität, Synergie - alles drin).
+        let injuryChance = getVerletzungsBasisChance(doppeltrainingAktiv);
 
         let playedThisMatch = squad.filter(p => lineup.includes(p.id));
 
         // Moral reagiert auf das Ergebnis: Siege motivieren, Niederlagen drücken die Stimmung.
         let moraleShift = matchResult === 'win' ? 4 : (matchResult === 'loss' ? -6 : (matchResult === 'draw' ? -1 : 0));
+        // Reparatur 3.184 (P13): Pressesprecher dämpft auch die Folgen
+        // schlechter Ergebnisse (wie beschrieben), nicht nur die DFB-Razzia.
+        if (moraleShift < 0 && typeof getPressOfficerEffekt === 'function') moraleShift = Math.round(moraleShift * getPressOfficerEffekt().fans);
         // Führungsspieler-Rat (Kabinen-Dynamik, NEU): ein starker Rat fängt schlechte
         // Stimmung nach Niederlagen etwas ab, ein schwacher verstärkt sie.
         if (matchResult === 'loss' && typeof getCouncilMoraleStabilizer === 'function') {
@@ -50032,6 +50370,8 @@ function cleanupLegacyScoutState() {
             // Vorstand nach Niederlagen - der Manager bleibt auch in schwierigen Phasen
             // glaubwürdig.
             if (matchResult === 'loss' && managerRPG.perks.calmPresence) boardShift = Math.round(boardShift * 0.5);
+            // Pressesprecher (P13): dämpft den Vertrauensverlust nach schlechten Ergebnissen.
+            if (boardShift < 0 && typeof getPressOfficerEffekt === 'function') boardShift = Math.round(boardShift * getPressOfficerEffekt().vorstand);
             game.boardSat = Math.max(10, Math.min(100, game.boardSat + boardShift));
             checkJobSecurity();
             generatePressHeadline(matchResult, isHomeDerby);
@@ -50132,12 +50472,22 @@ function cleanupLegacyScoutState() {
             if (typeof applyTagMatchEffects === 'function') applyTagMatchEffects(p, lineup.includes(p.id));
             if (managerRPG.perks.motivator) p.morale = Math.max(75, p.morale);
 
+            // Reparatur 3.183 (T2): Nur fitte Startelf-Spieler bekommen den
+            // vollen Trainings-Boost, Bankspieler deutlich weniger (x0,35),
+            // verletzte Spieler gar keinen (nur Reha/Erholung).
+            const trainingsFaktor = (p.injured || 0) > 0 ? 0 : (lineup.includes(p.id) ? 1 : 0.35);
+            const spielerBoostChance = individualBoostChance * trainingsFaktor;
             // Individuelles Training verbessert jetzt gezielt die passende Fähigkeit,
             // statt immer nur pauschal die Gesamtstärke zu erhöhen.
-            if (p.individualFocus && p.individualFocus !== 'allgemein' && Math.random() < individualBoostChance) {
-                let statMap = { torschuss: 'shooting', passspiel: 'passing', zweikampf: 'defense', tempo: 'pace', torwart: 'defense' };
+            if (p.individualFocus && p.individualFocus !== 'allgemein' && Math.random() < spielerBoostChance) {
+                // Reparatur 3.184 (T11): Torwart-Fokus trainiert Paraden/Reflexe
+                // (Physis/Sprungkraft + Parade-Bonus), kein Zweikampf-Duplikat mehr.
+                let statMap = { torschuss: 'shooting', passspiel: 'passing', zweikampf: 'defense', tempo: 'pace', torwart: 'physique' };
                 let stat = statMap[p.individualFocus];
                 if (stat) p[stat] = Math.min(99, (p[stat] || 60) + 1);
+                // Torwart-Spezialist (T11): Parade-Bonus gegen gegnerische
+                // Elfmeter (siehe getOpponentPenaltyChance), gedeckelt auf 5 %.
+                if (p.individualFocus === 'torwart' && p.pos === 'TW') p.keeperTrainingBonus = Math.min(0.05, (p.keeperTrainingBonus || 0) + 0.005);
                 if (typeof grantTrainingStrength === 'function') grantTrainingStrength(p); else p.strength = Math.min(99, p.strength + 1);
                 // Ehrgeizige Spieler geben im Training noch eine Schippe drauf - kleine
                 // Zusatzchance auf einen weiteren Trainingserfolg (war bisher komplett
@@ -50163,7 +50513,7 @@ function cleanupLegacyScoutState() {
             // die Saison gezielt ein verdeckter Erfolgsquoten-Bonus für Elfmeterschießen
             // trainiert (siehe shootPenalty() in europe.js), der zusätzlich zur echten
             // Trefferhistorie in die Schuss-Wahrscheinlichkeit einfließt.
-            if (p.individualFocus === 'elfmeter' && Math.random() < individualBoostChance) {
+            if (p.individualFocus === 'elfmeter' && Math.random() < spielerBoostChance) {
                 p.penaltyTrainingBonus = Math.min(0.15, (p.penaltyTrainingBonus || 0) + 0.01);
             }
 
@@ -50192,24 +50542,13 @@ function cleanupLegacyScoutState() {
                 game.fans = Math.min(100, game.fans + 2);
                 addInboxMessage('vertrag', `🎉 Vereinsjubiläum: ${p.appearances}. Pflichtspiel!`, `${p.name} feiert sein ${p.appearances}. Pflichtspiel für den Verein - kleine Zeremonie vor dem Spiel, Moral- und Stimmungsschub für die ganze Mannschaft!`, 'screen-squad');
             }
-            let individualInjuryChance = injuryChance * (1 + Math.min(2.5, (p.timesInjured || 0) * 0.18));
-            // Wetterfest (neue Spieler-Eigenschaft): macht bei schlechtem Wetter einen Teil
-            // des erhöhten Verletzungsrisikos wieder wett - unbeeindruckt von Regen/Schnee/Sturm.
-            if (p.trait === 'Wetterfest' && currentWeather.injuryMult > 1) {
-                individualInjuryChance = injuryChance * 1.0 * (1 + Math.min(2.5, (p.timesInjured || 0) * 0.18)) / currentWeather.injuryMult;
-            }
-            // Individuelle Schonung: verletzungsanfällige Spieler (2+ frühere Verletzungen)
-            // werden vom Physio-Stab automatisch von den intensivsten Wochenplan-Einheiten
-            // ausgenommen - das mildert den zusätzlichen Risikoaufschlag eines intensiven
-            // Wochenplans gezielt für SIE persönlich ab, statt sie wie alle anderen voll
-            // mitzubelasten.
-            if ((p.timesInjured || 0) >= 2) individualInjuryChance *= 0.72;
-            if (typeof getAgeInjuryFactor === 'function') individualInjuryChance *= getAgeInjuryFactor(p);
-            if (typeof getChronicInjuryFactor === 'function') individualInjuryChance *= getChronicInjuryFactor(p);
-            if (typeof getTagMatchEffects === 'function') individualInjuryChance *= getTagMatchEffects(p, true).verletzung;
+            // Reparatur 3.184 (T7): individuelle Chance aus derselben Funktion
+            // wie die Anzeige im Medizin-Panel (Historie, Wetterfest, Schonung,
+            // Alter, chronische Probleme, Etiketten).
+            let individualInjuryChance = getPlayerInjuryChance(p, injuryChance);
             if (Math.random() < individualInjuryChance) {
                 let baseDuration = Math.floor(Math.random() * 4) + 1; // 1-4 Spiele Ausfallzeit
-                let reduction = 1 - (campusBuildings.reha.lvl * 0.08) - (staffMembers.physio.hired ? 0.5 : 0);
+                let reduction = 1 - (campusBuildings.reha.lvl * 0.08) - (1 - getPhysioEffekt().ausfall); // Physio-Modus zählt (Belastung = kürzere Ausfälle)
                 reduction = Math.max(0.25, reduction); // Reha/Physio können Ausfallzeit nie unter 25% drücken
                 p.injured = Math.max(1, Math.round(baseDuration * reduction));
                 p.timesInjured = (p.timesInjured || 0) + 1;
@@ -50255,8 +50594,8 @@ function cleanupLegacyScoutState() {
                 game.money = Math.max(0, game.money - fine);
                 // Pressesprecher: dämpft den Image-Schaden bei Skandalen und schlechten
                 // Ergebnissen spürbar ab (professionelles Krisenmanagement).
-                let boardHit = staffMembers.pressOfficer.hired ? Math.round(15 * getPressOfficerEffekt().vorstand) : 15;
-                let fanHit = staffMembers.pressOfficer.hired ? Math.round(10 * getPressOfficerEffekt().fans) : 10;
+                let boardHit = Math.round(15 * getPressOfficerEffekt().vorstand);
+                let fanHit = Math.round(10 * getPressOfficerEffekt().fans);
                 game.boardSat = Math.max(10, game.boardSat - boardHit);
                 game.fans = Math.max(game.fanBaseFloor, game.fans - fanHit);
                 underworld.pressure = Math.max(0, underworld.pressure - 30);
@@ -50365,11 +50704,15 @@ function cleanupLegacyScoutState() {
             game.trainingCampBuff.matchesLeft--;
             if (game.trainingCampBuff.matchesLeft === 0) {
                 addInboxMessage('vertrag', '📉 Trainingslager-Effekt ausgelaufen', `Der Bonus aus dem ${game.trainingCampBuff.campName} ist ausgelaufen.`, 'screen-calendar');
-                // Wochenplan nach Ablauf des Lagers auf den vorherigen, normalen Plan zurücksetzen.
+                // Reparatur 3.184 (T12): Nur zurückschreiben, wenn der Nutzer den
+                // Lager-Plan nicht selbst geändert hat - eigene Änderungen
+                // während des Lagers bleiben erhalten. Der Team-Schwerpunkt
+                // wird dabei nicht angefasst (T4).
                 if (game.preCampWeeklyPlan) {
-                    game.weeklyTrainingPlan = { ...game.preCampWeeklyPlan };
+                    const unveraendert = !game.campWeeklyPlan || Object.keys(game.campWeeklyPlan).every(tag => game.weeklyTrainingPlan[tag] === game.campWeeklyPlan[tag]);
+                    if (unveraendert) game.weeklyTrainingPlan = { ...game.preCampWeeklyPlan };
                     game.preCampWeeklyPlan = null;
-                    if (typeof computeWeeklyTrainingStats === 'function') game.teamTraining = computeWeeklyTrainingStats().mappedTeamTraining;
+                    game.campWeeklyPlan = null;
                 }
             }
         }
@@ -51848,6 +52191,9 @@ function concludeSeasonAndAdvance() {
         game.winterWindowUsedThisSeason = false;
         game.winterWindowActive = false;
         processSecondTeamSeasonEnd();
+        // Reparatur 3.184 (P16): Nach Auf-/Abstieg (Erste und Zweite)
+        // Personalgehälter sofort auf die neuen Ligen anpassen.
+        if (typeof passePersonalGehaelterAn === 'function') passePersonalGehaelterAn();
         forceSponsorRenewalAtSeasonStart();
         if (typeof renewSeasonTickets === 'function') renewSeasonTickets();
         if (typeof checkSeasonMoodTargetResult === 'function') checkSeasonMoodTargetResult();
@@ -54799,7 +55145,10 @@ function renderSeasonForecastHistory() {
             game.secondTeam.name = game.secondTeam.name.replace('Lok Leipzig', '1.FC Moritz Leipzig');
         }
         if (p.landesPokal) Object.assign(landesPokal, p.landesPokal);
-        if (p.secondTeamStaff) Object.assign(secondTeamStaff, p.secondTeamStaff);
+        if (p.secondTeamStaff) {
+            Object.assign(secondTeamStaff, p.secondTeamStaff);
+            for (let key in SECOND_STAFF_TEXTE) if (secondTeamStaff[key]) { secondTeamStaff[key].name = SECOND_STAFF_TEXTE[key].name; secondTeamStaff[key].desc = SECOND_STAFF_TEXTE[key].desc; }
+        }
         if (p.managerRPG) Object.assign(managerRPG, p.managerRPG);
         if (p.incomingOffers) incomingOffers = p.incomingOffers;
         if (p.holdingCompany) Object.assign(holdingCompany, p.holdingCompany);
@@ -54844,7 +55193,10 @@ function renderSeasonForecastHistory() {
                 if (campusBuildings[key]) campusBuildings[key].lvl = p.campusBuildings[key].lvl || 0;
             }
         }
-        if (p.staffMembers) Object.assign(staffMembers, p.staffMembers);
+        if (p.staffMembers) {
+            Object.assign(staffMembers, p.staffMembers);
+            for (let key in STAFF_TEXTE) if (staffMembers[key]) { staffMembers[key].name = STAFF_TEXTE[key].name; staffMembers[key].desc = STAFF_TEXTE[key].desc; }
+        }
         if (p.fanGroups) fanGroups = p.fanGroups;
         if (p.fanCentralState) Object.assign(fanCentralState, p.fanCentralState);
         if (p.staffMeta) Object.assign(staffMeta, p.staffMeta);
@@ -54957,7 +55309,12 @@ function renderSeasonForecastHistory() {
             if (typeof pl.yellowCardsSeason !== 'number') pl.yellowCardsSeason = 0;
             pl.wage = calculatePlayerWage(pl.marketValue || calculatePlayerMarketValue(pl.strength), pl.strength);
         });
-        if (Array.isArray(secondTeamSquad)) secondTeamSquad.forEach(pl => { if (typeof pl.yellowCardsSeason !== 'number') pl.yellowCardsSeason = 0; });
+        // Reparatur 3.185 (V7): Auch die Zweite bekommt die Gehalts-Neuberechnung
+        // nach der monotonen Kurve (alte Knick-Gehaelter 58: 3.200 / 59: 2.100 weg).
+        if (Array.isArray(secondTeamSquad)) secondTeamSquad.forEach(pl => {
+            if (typeof pl.yellowCardsSeason !== 'number') pl.yellowCardsSeason = 0;
+            pl.wage = calculatePlayerWage(pl.marketValue || calculatePlayerMarketValue(pl.strength), pl.strength);
+        });
         // Alter Ratenlos-Kredit (loanDebt) wird in einen echten Ratenkredit überführt.
         if (typeof migriereAltKredit === 'function') migriereAltKredit();
         restoreGetters();
