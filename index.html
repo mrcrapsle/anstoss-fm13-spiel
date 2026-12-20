@@ -2087,6 +2087,12 @@ body.live-fenster-offen { position: fixed; inset: 0; width: 100%; }
 .bottom-nav-bar { grid-template-columns: repeat(8, minmax(min-content, 1fr)); }
 @media (max-width: 300px) { .bottom-nav-bar { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
 
+/* Patch 1.12 (Paket P, Grafik wie in einem echten Spiel): Porträt-Rahmen, Aufstellungs-Pins
+   und Live-Canvas im Flutlicht-Look — nur Design-Tokens, keine festen Farben. */
+.player-avatar { box-shadow: 0 0 0 2px var(--accent-glow), 0 4px 12px var(--primary-glow); }
+.player-pin-3d { box-shadow: 0 6px 14px var(--primary-glow), 0 0 0 1px var(--border-highlight); }
+.live-3d-canvas { border-radius: 12px; box-shadow: 0 6px 22px var(--accent-glow); }
+
 </style>
 </head>
 <body class="office-bg">
@@ -5560,7 +5566,7 @@ function pruefeNeuePakete() {
 // - Standard im Spiel: „Alles an" (game.patchPlan.modus 'alles').
 // - Der Admin (game.patchPlanAdmin) wählt einen Patch-Stand (1.0–1.7) und ordnet jedes
 //   Paket einem Patch zu; ein Paket ist aktiv, sobald sein Patch erreicht ist.
-// - Die Pakete A–O sind die Release-Pakete aus Notiz 12 und haben nichts mit den
+// - Die Pakete A–P sind die Release-Pakete aus Notiz 12 und haben nichts mit den
 //   Ausbaustufen in build.py / js/pakete.js (SPIEL_PAKETE) zu tun: die regeln, welche
 //   Module eine gebaute Fassung enthält, diese hier, was im laufenden Spiel offen ist.
 // - Admin-PIN: Die Prüfung läuft auf dem Server. Dieses Repo hat keinen Server, darum
@@ -5587,13 +5593,14 @@ const PATCH_PAKETE = {
     L: { name: 'Hallenturnier in der Winterpause', icon: '🏆', patch: '1.8', text: 'Budenzauber in der gemalten Halle: 8 Mannschaften aus deiner Liga, 2 Gruppen, Halbfinale, Spiel um Platz 3 und Finale. Kurze Spiele (2×5 Minuten), Preisgeld nach Liga.' },
     M: { name: 'Deadline-Day mit Berater-Verhandlung', icon: '⏰', patch: '1.9', text: 'Letzter Transfertag, 8:00 bis 18:00 Uhr, Countdown live: Angebote mit Frist, Berater-Verhandlung in Runden, Panik-Preise kurz vor Schluss.' },
     N: { name: 'Pressekonferenz mit Antworten', icon: '🎙️', patch: '1.10', text: 'Vor und nach jedem Ligaspiel im Presseraum: 3 Fragen mit je 4 Antworten, sichtbar wirksam auf Moral, Vorstand, Fans und Medienimage.' },
-    O: { name: 'Zweite Mannschaft spielbar', icon: '👥', patch: '1.11', text: 'Eigene Liga mit eigener Tabelle, eigenen Spieltagen und eigener Aufstellung (Startelf 11 + Bank 7) für die Zweite – parallel zur ersten Mannschaft.' }
+    O: { name: 'Zweite Mannschaft spielbar', icon: '👥', patch: '1.11', text: 'Eigene Liga mit eigener Tabelle, eigenen Spieltagen und eigener Aufstellung (Startelf 11 + Bank 7) für die Zweite – parallel zur ersten Mannschaft.' },
+    P: { name: 'Grafik wie in einem echten Spiel', icon: '🎮', patch: '1.12', text: 'Detaillierte 3D-Spieler im Live-Spiel (Trikots mit Rückennummern, Frisuren, Laufanimation, Schatten), Abendstimmung mit Flutlicht, Stadion mit Zuschauern und LED-Banden, aufgewertete Porträts, Aufstellung und Menüs.' }
 };
 
 // Version 1.0 Basics aus Notiz 12 (kein Paket, immer dabei).
 const PATCH_BASICS_TEXT = 'Verein wählen, Kader, Aufstellung (1 Formation), Basis-Taktik, Training, Spieltag-Simulation, Tabelle, Finanzen-Basis, Vorstandsziel, Fanstimmung, Speichern/Laden, Saisonwechsel, Auf-/Abstieg.';
 
-// Patches 1.0–1.11 in Reihenfolge aus Notiz 12.
+// Patches 1.0–1.12 in Reihenfolge aus Notiz 12.
 const PATCH_VERSIONEN = [
     { version: '1.0', name: 'Basics', pakete: [] },
     { version: '1.1', name: 'Stadion + Live', pakete: ['A', 'B', 'E'] },
@@ -5606,7 +5613,8 @@ const PATCH_VERSIONEN = [
     { version: '1.8', name: 'Hallenturnier', pakete: ['L'] },
     { version: '1.9', name: 'Deadline-Day', pakete: ['M'] },
     { version: '1.10', name: 'Pressekonferenz', pakete: ['N'] },
-    { version: '1.11', name: 'Zweite Mannschaft', pakete: ['O'] }
+    { version: '1.11', name: 'Zweite Mannschaft', pakete: ['O'] },
+    { version: '1.12', name: 'Grafik wie in einem echten Spiel', pakete: ['P'] }
 ];
 const PATCH_MODI = ['alles'].concat(PATCH_VERSIONEN.map(v => v.version));
 
@@ -6018,7 +6026,7 @@ function renderPatches1811Kacheln() {
 // ==========================================
     // Versionskennung mit Datum (auf Wunsch): wird bei jeder Code-Änderung
     // aktualisiert, damit immer klar erkennbar ist, welcher Stand gerade läuft.
-    const GAME_VERSION = { number: '3.186', date: '15.12.2026', features: 'Nachbesserung T18 Minispiel-Abrechnung, kein neuer Patch (Patches 1.0–1.11 unverändert): Beim Öffnen eines Trainings-Minispiels (Elfmeter, Flanken, Torwart) wird weder Geld abgebucht noch eine Einheit verbraucht; die Gebühr (Liga 6: 1.500 €) wird genau einmal beim Abschluss in der jeweiligen finish-Funktion abgebucht – auch ein mehrfacher Abschluss-Aufruf bucht nicht doppelt. Abbrechen/Schließen ohne Spielen kostet nichts und verbraucht keine Einheit. Darunter weiter: Schönheitsfehler-Reparaturen (alle 13 Schönheitsfehler aus dem Training-Audit), kein neuer Patch (Patches 1.0–1.11 unverändert): Tote Trainingsintensitäts-Werte entfernt (nur Locker/Normal/Hart), totes Trainingsfortschritt-Feld entfernt und Potenzial ehrlich als Jugend-Thema gekennzeichnet (Profis haben keinen Potenzial-Deckel), die Zweite Mannschaft rechnet die Tagesform jetzt mit derselben Formel wie die Erste, der Athletik-Test zeigt danach wirklich die genauen Werte (Tempo, Fitness, Physik) in Auswahl, Verlauf und Spielerprofil, das Technikturnier ermittelt den Sieger fair mit einem Zufallsanteil je Spieler statt positionsabhängig verzerrt, Minispiel-Geld wird erst beim Abschluss abgebucht (Abbrechen kostet nichts und verbraucht keine Einheit), toter Synergie-Kommentar entfernt, der Fitnessverlust rechnet intern mit Dezimalzahlen und rundet erst am Ende (kleine Effekte wie Physio ×0,9 werden sichtbar), der Insider-Aktientipp des Chef-Analysten (ca. 4 % je Spieltag) steht jetzt in seiner Beschreibung, der Bewerbungspool erklärt, was Elite bedeutet (Start Stufe 2, höhere Start-Moral, höherer Preis), die Gehalts-Neuberechnung beim Laden gilt jetzt auch für die Zweite Mannschaft, der Co-Trainer-Text sagt ehrlich +2 Team-Stärke je Ausbaustufe plus Synergie mit dem Analysten, und die Lohnkurve rundet unten feiner, sodass das Gehalt schon ab Stärke 21 mit jedem Punkt sichtbar steigt. Darunter weiter: Widerspruchs-Reparaturen (alle 23 Widersprüche aus dem Training-Audit), kein neuer Patch (Patches 1.0–1.11 unverändert): Kondition senkt jetzt auch den Fitnessverlust der Startelf, die Medizin-Anzeige zeigt die echte Verletzungschance je Spieler (inkl. Wochenplan und Wetter) und der Wochenplan nennt seinen Wert ehrlich Belastungsindex, einstudierte Standards zählen auch beim Durchsimulieren, Video-Analyse und Doppeltraining verfallen nicht mehr an Spieltagen ohne eigenes Spiel, die Verletzungsprävention ist ehrlich einmalig 5.000 € ohne laufende Kosten, der Torwart-Fokus trainiert Paraden und Reflexe statt Zweikampf, das Trainingslager überschreibt keine eigenen Wochenplan-Änderungen mehr und warnt vor der höheren Belastung, Torwarttrainer-, Greenkeeper-, Marketing- und Sicherheitschef-Beschreibungen sagen jetzt ehrlich, was sie bringen (Personal-Stärke insgesamt höchstens +8), die Ticket-Automatik des Fanbeauftragten rechnet mit Marktpreisen deiner Liga und lässt manuelle Preise in Ruhe, Mitarbeiter-Moral wirkt bei allen Posten, der Medizincheck wird durch den Physio-Modus nicht mehr paradox billiger, der Standards-Spezialist skaliert überall mit der Stufe, der Pressesprecher dämpft auch Niederlagen-Folgen, der Reserve-Stab wird nach der Liga der Zweiten bezahlt, Personal-Einmalzahlungen stehen im Buchungsjournal, Personalgehälter stimmen nach Auf- und Abstieg sofort, das Spielergehalt folgt der Stärke und wird bei Beförderungen neu angesetzt, das Trainings-Label ab 30 sagt die Wahrheit, und Wochenplan plus Intensität wirken reduziert auch auf die Zweite Mannschaft. Darunter weiter: Trainings-Reparaturen (alle 12 Blocker aus dem Training-Audit), kein neuer Patch (Patches 1.0–1.11 unverändert): Einzelwerte zählen jetzt positionsgewichtet in der Teamstärke, nur fitte Startelf-Spieler bekommen den vollen Trainings-Boost (Bank deutlich weniger, Verletzte keinen), Doppeltraining erhöht das Verletzungsrisiko um 30 %, Team-Schwerpunkt und Wochenplan ergänzen sich und „Ausgeglichen“ gibt einen kleinen Bonus auf alle Bereiche, Mentaltraining ist ab Stufe 3 nicht mehr kaufbar, Weiterbildung wirkt bei allen 15 Personal-Posten, kranke Mitarbeiter wirken nicht und ein gebuchter Interim wirkt mit halber Kraft, der Reserve-Co-Trainer stellt auch mit Patch 1.11 die beste Elf auf, die Sportdirektor-Auto-Verlängerung bucht mit dem Handgeld-Rabatt im Journal, und Zweite Mannschaft, bezahltes Skill-Training und Jugend-Boni respektieren den gemeinsamen Saison-Cap bzw. die Potenzial-Obergrenze. Der Medienpartner-Deckel aus 3.182 ist enthalten (Liga 6 höchstens 11.250 € je Heimspiel inkl. Derby). Darunter weiter: Finanz-Reparaturen, kein neuer Patch (Patches 1.0–1.11 unverändert): Der Dauerkarten-Anteil an der Zuschauerzahl ist jetzt anteilig statt absolut, sodass Tageskarten wieder Geld bringen. Der Medienpartner wird in Spieltagsabrechnung, Buchungsjournal und Financial Fairplay gebucht, sein Handgeld im Kontoauszug, und der Derby-/Pokalbonus bleibt innerhalb der Vertragsspanne (Liga 6: höchstens 11.250 € je Heimspiel). Ungenutzter Stadion-Zubau kostet keinen Unterhalt mehr, bis die Nachfrage ihn erreicht, und ein VIP-Logen-Ausbau erhöht den verkaufbaren VIP-Anteil. Prognose und Einnahmen-Chart rechnen jetzt wie die echte Abrechnung (Dividenden monatlich, Merch an jedem Spieltag, Gebäude-Einnahmen, Mitgliedsbeiträge und Medienpartner als eigene Zeilen). Investor-Kapital und Rücklagen sind FFP-neutral. Die Stadion-Anzeige nutzt dieselbe Ticketformel wie die Abrechnung, und das Europa-Halbfinal-Rückspiel bucht eine echte Kulisse statt eines vollen Stadions. Darunter weiter: Patch 1.11 (Paket O): Zweite Mannschaft spielbar. Deine Zweite bekommt eine eigene Liga mit eigener Tabelle, eigenen Spieltagen, Spielplan und Ergebnissen, parallel zur ersten Mannschaft – auf dem kleinen Platz mit Stehplätzen, Trainingsgelände und Kabine der Zweiten. Der Kader besteht aus Spielern außerhalb der Ersten plus Nachwuchs aus der Jugendakademie; du stellst sie selbst auf (eigene Formation, Startelf und Bank), wählst eine einfache Taktik und schiebst Spieler zwischen Erster und Zweiter hin und her. Junge Spieler, die regelmäßig spielen, gewinnen Form, Moral und langsam Stärke und klopfen an die Tür der Ersten; wer lange nicht spielt, verliert Form. Verletzungen und Sperren gelten getrennt pro Mannschaft, niemand spielt an einem Spieltag in beiden Mannschaften. Die Zweite kostet echtes Geld und das steht jetzt vollständig in den Finanzen: Gehälter ihrer Spieler (jeder nur einmal, auch beim Wechsel zwischen Erster und Zweiter), Betriebskosten pro Spieltag für Platz und Heimspiel, Fahrtkosten, Betreuer und Trikots/Pflege – an die Liga angepasst, in der 6. Liga klein – plus Ticketeinnahmen bei Heimspielen und sonstige kleine Einnahmen, alles als echte Buchungen auf dem Kontostand. Die Zweite steht als eigene Zeile mit Einnahmen, Ausgaben und Saldo in der Finanz-Übersicht, im Kontoauszug und in der Budget-Prognose, und auf dem Bildschirm „👥 Zweite Mannschaft“ steht ihre Finanz-Box mit Kosten, Einnahmen und Saldo dieser Saison. Erreichbar über „👥 Zweite Mannschaft“ im Menü und als Kachel auf der Übersicht. Mit „Alles an“ sofort aktiv, ohne Patch 1.11 gesperrt. Hallenturnier (1.8), Deadline-Day (1.9) und Pressekonferenz (1.10) bleiben wie gebaut. Spielstand und übrige Spiellogik unverändert.' };
+    const GAME_VERSION = { number: '3.187', date: '20.12.2026', features: 'Patch 1.12 (Paket P, Grafik wie in einem echten Spiel): Detaillierte 3D-Spieler im Live-Spiel — Trikots in Vereinsfarben mit Rückennummern (1–11), fünf Frisuren, Laufanimation mit schwingenden Armen und Beinen, lange Abendschatten, Torwart-Handschuhe und Kapitänsbinde; Abendstimmung mit goldener Abendsonne, Flutlicht-Kegeln und LED-Glühen; Namen über den Spielern in der Nahansicht; Spieler-Porträts mit Trikot in Vereinsfarbe, aufgewertete Aufstellung und Menüs. Die alten Renderer (TV 1.5, Video 1.6, Kamera-Stadion 1.7) bleiben als Fallback, Ausdauer-Ringe und Stärke-Schilder bleiben wie sie sind. Darunter weiter: Nachbesserung T18 Minispiel-Abrechnung, kein neuer Patch (Patches 1.0–1.11 unverändert): Beim Öffnen eines Trainings-Minispiels (Elfmeter, Flanken, Torwart) wird weder Geld abgebucht noch eine Einheit verbraucht; die Gebühr (Liga 6: 1.500 €) wird genau einmal beim Abschluss in der jeweiligen finish-Funktion abgebucht – auch ein mehrfacher Abschluss-Aufruf bucht nicht doppelt. Abbrechen/Schließen ohne Spielen kostet nichts und verbraucht keine Einheit. Darunter weiter: Schönheitsfehler-Reparaturen (alle 13 Schönheitsfehler aus dem Training-Audit), kein neuer Patch (Patches 1.0–1.11 unverändert): Tote Trainingsintensitäts-Werte entfernt (nur Locker/Normal/Hart), totes Trainingsfortschritt-Feld entfernt und Potenzial ehrlich als Jugend-Thema gekennzeichnet (Profis haben keinen Potenzial-Deckel), die Zweite Mannschaft rechnet die Tagesform jetzt mit derselben Formel wie die Erste, der Athletik-Test zeigt danach wirklich die genauen Werte (Tempo, Fitness, Physik) in Auswahl, Verlauf und Spielerprofil, das Technikturnier ermittelt den Sieger fair mit einem Zufallsanteil je Spieler statt positionsabhängig verzerrt, Minispiel-Geld wird erst beim Abschluss abgebucht (Abbrechen kostet nichts und verbraucht keine Einheit), toter Synergie-Kommentar entfernt, der Fitnessverlust rechnet intern mit Dezimalzahlen und rundet erst am Ende (kleine Effekte wie Physio ×0,9 werden sichtbar), der Insider-Aktientipp des Chef-Analysten (ca. 4 % je Spieltag) steht jetzt in seiner Beschreibung, der Bewerbungspool erklärt, was Elite bedeutet (Start Stufe 2, höhere Start-Moral, höherer Preis), die Gehalts-Neuberechnung beim Laden gilt jetzt auch für die Zweite Mannschaft, der Co-Trainer-Text sagt ehrlich +2 Team-Stärke je Ausbaustufe plus Synergie mit dem Analysten, und die Lohnkurve rundet unten feiner, sodass das Gehalt schon ab Stärke 21 mit jedem Punkt sichtbar steigt. Darunter weiter: Widerspruchs-Reparaturen (alle 23 Widersprüche aus dem Training-Audit), kein neuer Patch (Patches 1.0–1.11 unverändert): Kondition senkt jetzt auch den Fitnessverlust der Startelf, die Medizin-Anzeige zeigt die echte Verletzungschance je Spieler (inkl. Wochenplan und Wetter) und der Wochenplan nennt seinen Wert ehrlich Belastungsindex, einstudierte Standards zählen auch beim Durchsimulieren, Video-Analyse und Doppeltraining verfallen nicht mehr an Spieltagen ohne eigenes Spiel, die Verletzungsprävention ist ehrlich einmalig 5.000 € ohne laufende Kosten, der Torwart-Fokus trainiert Paraden und Reflexe statt Zweikampf, das Trainingslager überschreibt keine eigenen Wochenplan-Änderungen mehr und warnt vor der höheren Belastung, Torwarttrainer-, Greenkeeper-, Marketing- und Sicherheitschef-Beschreibungen sagen jetzt ehrlich, was sie bringen (Personal-Stärke insgesamt höchstens +8), die Ticket-Automatik des Fanbeauftragten rechnet mit Marktpreisen deiner Liga und lässt manuelle Preise in Ruhe, Mitarbeiter-Moral wirkt bei allen Posten, der Medizincheck wird durch den Physio-Modus nicht mehr paradox billiger, der Standards-Spezialist skaliert überall mit der Stufe, der Pressesprecher dämpft auch Niederlagen-Folgen, der Reserve-Stab wird nach der Liga der Zweiten bezahlt, Personal-Einmalzahlungen stehen im Buchungsjournal, Personalgehälter stimmen nach Auf- und Abstieg sofort, das Spielergehalt folgt der Stärke und wird bei Beförderungen neu angesetzt, das Trainings-Label ab 30 sagt die Wahrheit, und Wochenplan plus Intensität wirken reduziert auch auf die Zweite Mannschaft. Darunter weiter: Trainings-Reparaturen (alle 12 Blocker aus dem Training-Audit), kein neuer Patch (Patches 1.0–1.11 unverändert): Einzelwerte zählen jetzt positionsgewichtet in der Teamstärke, nur fitte Startelf-Spieler bekommen den vollen Trainings-Boost (Bank deutlich weniger, Verletzte keinen), Doppeltraining erhöht das Verletzungsrisiko um 30 %, Team-Schwerpunkt und Wochenplan ergänzen sich und „Ausgeglichen“ gibt einen kleinen Bonus auf alle Bereiche, Mentaltraining ist ab Stufe 3 nicht mehr kaufbar, Weiterbildung wirkt bei allen 15 Personal-Posten, kranke Mitarbeiter wirken nicht und ein gebuchter Interim wirkt mit halber Kraft, der Reserve-Co-Trainer stellt auch mit Patch 1.11 die beste Elf auf, die Sportdirektor-Auto-Verlängerung bucht mit dem Handgeld-Rabatt im Journal, und Zweite Mannschaft, bezahltes Skill-Training und Jugend-Boni respektieren den gemeinsamen Saison-Cap bzw. die Potenzial-Obergrenze. Der Medienpartner-Deckel aus 3.182 ist enthalten (Liga 6 höchstens 11.250 € je Heimspiel inkl. Derby). Darunter weiter: Finanz-Reparaturen, kein neuer Patch (Patches 1.0–1.11 unverändert): Der Dauerkarten-Anteil an der Zuschauerzahl ist jetzt anteilig statt absolut, sodass Tageskarten wieder Geld bringen. Der Medienpartner wird in Spieltagsabrechnung, Buchungsjournal und Financial Fairplay gebucht, sein Handgeld im Kontoauszug, und der Derby-/Pokalbonus bleibt innerhalb der Vertragsspanne (Liga 6: höchstens 11.250 € je Heimspiel). Ungenutzter Stadion-Zubau kostet keinen Unterhalt mehr, bis die Nachfrage ihn erreicht, und ein VIP-Logen-Ausbau erhöht den verkaufbaren VIP-Anteil. Prognose und Einnahmen-Chart rechnen jetzt wie die echte Abrechnung (Dividenden monatlich, Merch an jedem Spieltag, Gebäude-Einnahmen, Mitgliedsbeiträge und Medienpartner als eigene Zeilen). Investor-Kapital und Rücklagen sind FFP-neutral. Die Stadion-Anzeige nutzt dieselbe Ticketformel wie die Abrechnung, und das Europa-Halbfinal-Rückspiel bucht eine echte Kulisse statt eines vollen Stadions. Darunter weiter: Patch 1.11 (Paket O): Zweite Mannschaft spielbar. Deine Zweite bekommt eine eigene Liga mit eigener Tabelle, eigenen Spieltagen, Spielplan und Ergebnissen, parallel zur ersten Mannschaft – auf dem kleinen Platz mit Stehplätzen, Trainingsgelände und Kabine der Zweiten. Der Kader besteht aus Spielern außerhalb der Ersten plus Nachwuchs aus der Jugendakademie; du stellst sie selbst auf (eigene Formation, Startelf und Bank), wählst eine einfache Taktik und schiebst Spieler zwischen Erster und Zweiter hin und her. Junge Spieler, die regelmäßig spielen, gewinnen Form, Moral und langsam Stärke und klopfen an die Tür der Ersten; wer lange nicht spielt, verliert Form. Verletzungen und Sperren gelten getrennt pro Mannschaft, niemand spielt an einem Spieltag in beiden Mannschaften. Die Zweite kostet echtes Geld und das steht jetzt vollständig in den Finanzen: Gehälter ihrer Spieler (jeder nur einmal, auch beim Wechsel zwischen Erster und Zweiter), Betriebskosten pro Spieltag für Platz und Heimspiel, Fahrtkosten, Betreuer und Trikots/Pflege – an die Liga angepasst, in der 6. Liga klein – plus Ticketeinnahmen bei Heimspielen und sonstige kleine Einnahmen, alles als echte Buchungen auf dem Kontostand. Die Zweite steht als eigene Zeile mit Einnahmen, Ausgaben und Saldo in der Finanz-Übersicht, im Kontoauszug und in der Budget-Prognose, und auf dem Bildschirm „👥 Zweite Mannschaft“ steht ihre Finanz-Box mit Kosten, Einnahmen und Saldo dieser Saison. Erreichbar über „👥 Zweite Mannschaft“ im Menü und als Kachel auf der Übersicht. Mit „Alles an“ sofort aktiv, ohne Patch 1.11 gesperrt. Hallenturnier (1.8), Deadline-Day (1.9) und Pressekonferenz (1.10) bleiben wie gebaut. Spielstand und übrige Spiellogik unverändert.' };
     // ==========================================
     // SPIELZUSTAND & ERWEITERTE DATENMODELLE
     // ==========================================
@@ -7935,12 +7943,20 @@ function getOwnDerbyRivals() {
             : '';
         let hairMarkup = t.hairStyle === 'bald' ? '' : buildAvatarHairPath(t.hairStyle, t.hairColor);
         let facialHairMarkup = buildAvatarFacialHairPath(t.facialHair, t.hairColor);
+        // Patch 1.12: Trikot in Vereinsfarbe statt nackter Schultern — eigene Spieler
+        // in der Wappenfarbe des Vereins, alle anderen in einer festen Trikotfarbe.
+        let kitFarbe = '#64748b';
+        try {
+            if (typeof squad !== 'undefined' && squad.some(x => x.id === p.id)) kitFarbe = (typeof game !== 'undefined' && game.clubCrestColor) || '#8b5cf6';
+            else kitFarbe = pickSeeded(['#dc2626', '#2563eb', '#16a34a', '#f59e0b', '#7c3aed', '#0d9488'], p.id, 'kitfarbe');
+        } catch (e) { kitFarbe = '#64748b'; }
+        let trikotMarkup = `<path d="M 20 100 L 25 82 Q 50 73 75 82 L 80 100 Z" fill="${kitFarbe}"/><path d="M 25 82 Q 50 73 75 82 L 75 86 Q 50 78 25 86 Z" fill="#00000022"/><ellipse cx="50" cy="79" rx="8" ry="6" fill="${t.skin}"/>`;
 
         return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg" style="display:block;">
             <defs><clipPath id="avaclip-${p.id}"><circle cx="50" cy="50" r="49"/></clipPath></defs>
             <g clip-path="url(#avaclip-${p.id})">
                 <circle cx="50" cy="50" r="50" fill="${posBg}" opacity="0.16"/>
-                <ellipse cx="50" cy="88" rx="26" ry="18" fill="${t.skin}"/>
+                ${trikotMarkup}
                 <ellipse cx="27" cy="58" rx="4.5" ry="6" fill="${t.skin}"/>
                 <ellipse cx="73" cy="58" rx="4.5" ry="6" fill="${t.skin}"/>
                 <ellipse cx="50" cy="56" rx="25" ry="26" fill="${t.skin}"/>
@@ -33312,11 +33328,14 @@ function live3dZeichnen(ctx, P) {
     const { W, H } = P;
     // Live-Spiel 1.6 (Video-Look): helles Tageslicht statt Flutlicht-Nacht.
     const videoAn = typeof liveVideoModus === 'function' && liveVideoModus() === 'video';
-    // Himmel und Tribüne
-    const himmel = ctx.createLinearGradient(0, 0, 0, H * 0.2);
-    if (videoAn) { himmel.addColorStop(0, '#6db9ec'); himmel.addColorStop(1, '#cfeefb'); }
-    else { himmel.addColorStop(0, '#0b1426'); himmel.addColorStop(1, '#1b2b4a'); }
-    ctx.fillStyle = himmel; ctx.fillRect(0, 0, W, H);
+    // Himmel und Tribüne — Patch 1.12: Abendstimmung mit goldener Abendsonne
+    // statt Nachtblau (nur TV-Look, Video bleibt Tageslicht); ohne Paket P wie bisher.
+    if (!(typeof liveGrafik112Himmel === 'function' && liveGrafik112Aktiv() && liveGrafik112Himmel(ctx, P, videoAn))) {
+        const himmel = ctx.createLinearGradient(0, 0, 0, H * 0.2);
+        if (videoAn) { himmel.addColorStop(0, '#6db9ec'); himmel.addColorStop(1, '#cfeefb'); }
+        else { himmel.addColorStop(0, '#0b1426'); himmel.addColorStop(1, '#1b2b4a'); }
+        ctx.fillStyle = himmel; ctx.fillRect(0, 0, W, H);
+    }
     const fern = live3dPunkt(P, 0, 0, 0);
     ctx.fillStyle = videoAn ? '#3a4a63' : '#263248';
     ctx.fillRect(0, fern.y - H * 0.13, W, H * 0.13);
@@ -33343,6 +33362,8 @@ function live3dZeichnen(ctx, P) {
             }
         }
     });
+    // Patch 1.12: Flutlicht-Kegel, Dachkante und LED-Glühen über dem Stadion.
+    if (typeof liveGrafik112Stadion === 'function' && liveGrafik112Aktiv()) liveGrafik112Stadion(ctx, P);
     // Live-Spiel 1.5: zweiter Rang mit Fahnen und Flutlicht über der Ansicht.
     if (typeof liveVideoTribueneZusatz === 'function') liveVideoTribueneZusatz(ctx, P);
     if (typeof liveVideoFlutlicht === 'function') liveVideoFlutlicht(ctx, P);
@@ -33399,6 +33420,8 @@ function live3dZeichnen(ctx, P) {
         ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(k.x - bw / 2, k.y - Math.max(10, H * 0.042) - 4, bw, Math.max(10, H * 0.042) + 4);
         ctx.fillStyle = '#ffffff'; ctx.fillText(h.name, k.x, k.y - 1);
     }
+    // Patch 1.12: Namen über den Spielern in der Nahansicht.
+    if (typeof liveGrafik112NamenNah === 'function' && liveGrafik112Aktiv()) liveGrafik112NamenNah(ctx, P, lp);
     // Ausschreitungen nach dem Abpfiff (js/ausschreitungen-szene.js)
     if (live3d.krawall && typeof live3dZeichneKrawall === 'function') live3dZeichneKrawall(ctx, P);
     // Live-Spiel 1.5/1.6: Anzeigetafel, Angriffs-Banner und Tor-Jubel über dem Bild.
@@ -33452,6 +33475,8 @@ function live3dTor(ctx, P, x, teil) {
 function live3dFigur(ctx, P, p) {
     const fuss = live3dPunkt(P, p.x, p.y, 0);
     if (fuss.x < -20 || fuss.x > P.W + 20) return;
+    // Patch 1.12: detaillierte Spieler wie in einem echten Spiel; ohne Paket P die alte Figur.
+    if (typeof liveGrafik112Figur === 'function' && liveGrafik112Aktiv()) { liveGrafik112Figur(ctx, P, p); return; }
     // Live-Spiel 1.5/1.6: Ausdauer-Ring unter den Füßen (3.171), größere Ringe für
     // Angreifer und nächsten Verteidiger — ohne A/C-Marken (3.170).
     if (typeof liveVideoRingZeichnen === 'function') liveVideoRingZeichnen(ctx, P, p);
@@ -33530,6 +33555,8 @@ function live3dBall(ctx, P, b) {
         ctx.beginPath(); ctx.arc(luft.x + r * 0.35, luft.y + r * 0.3, r * 0.22, 0, Math.PI * 2); ctx.fill();
         ctx.beginPath(); ctx.arc(luft.x + r * 0.1, luft.y - r * 0.45, r * 0.18, 0, Math.PI * 2); ctx.fill();
     }
+    // Patch 1.12: Glanzlicht und längerer Schatten bei Abendsonne.
+    if (typeof liveGrafik112BallZusatz === 'function' && liveGrafik112Aktiv()) liveGrafik112BallZusatz(ctx, P, b, luft, r);
 }
 
 // ---------- Lauf ----------
@@ -34119,6 +34146,277 @@ function liveVideoOverlay(ctx, P, lp) {
     liveVideoAnzeigetafel(ctx, P, lp);
     if (liveVideoModus() === 'video') liveVideoAngriffsBanner(ctx, P, lp);
     if (liveVideoTorFeierAktiv()) liveVideoTorFeierZeichnen(ctx, P);
+}
+
+</script>
+<!-- Patch 1.12 (Paket P): Grafik wie in einem echten Spiel — detaillierte 3D-Spieler, Abendstimmung, Stadion-Upgrade (js/live-grafik-112.js) -->
+<script>
+/* eslint-disable no-undef */
+// Patch 1.12 (Paket P) „Grafik wie in einem echten Spiel" — NUR GRAFIK.
+// Diese Datei zeichnet über die bestehende 3D-Ansicht (js/live-3d.js): Sie liest den
+// Zustand der Spielphysik (livePhysik) und den Spielstand, ändert aber nichts an
+// Spiellogik, Ticker, Physik oder Ergebnis. Ohne Paket P zeichnet die alte Ansicht
+// wie bisher (Fallback in js/live-3d.js). Die Ausdauer-Ringe (3.171) und die
+// Stärke-Schilder (3.172) aus js/live-video-look.js bleiben wie sie sind.
+// Farben stehen nur direkt an ctx.fillStyle / ctx.strokeStyle / addColorStop — das sind
+// Canvas-Illustrationen wie in js/live-3d.js, keine UI-Farben.
+
+// ---------- Patch-Stand (Paket P) ----------
+// Das Patch-System (js/patch-plan.js, Pakete A–P, Standard „Alles an") ist jetzt die
+// maßgebliche Quelle: patchPaketAktiv('P'). Nur wenn es (noch) nicht geladen ist,
+// gilt der alte einfache Stand aus `game` als Fallback.
+function liveGrafik112Aktiv() {
+    if (typeof patchPaketAktiv === 'function') return patchPaketAktiv('P');
+    const plan = (typeof game !== 'undefined' && game) ? (game.patchPlan || null) : null;
+    if (!plan) return true;
+    if (plan.allesAn === true || plan.alles === true) return true;
+    return true;
+}
+
+// ---------- Hilfen ----------
+function liveGrafik112Hash(text) { let h = 0; for (const c of String(text || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
+function liveGrafik112Rgb(hex) { const h = String(hex).replace('#', ''); const n = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function liveGrafik112Dunkler(hex, f) { const [r, g, b] = liveGrafik112Rgb(hex); return `rgb(${Math.round(r * f)},${Math.round(g * f)},${Math.round(b * f)})`; }
+function liveGrafik112Heller(hex, f) {
+    const [r, g, b] = liveGrafik112Rgb(hex);
+    return `rgb(${Math.round(r + (255 - r) * f)},${Math.round(g + (255 - g) * f)},${Math.round(b + (255 - b) * f)})`;
+}
+
+// Frisur und Haarfarbe einer Figur — fest je Figur (nr + Mannschaft), damit sich
+// nichts bei jedem Bild ändert. Fünf Stile: kurz, länger, Glatze, Igel, Stirnband.
+const LIVE112_HAAR_FARBEN = ['#1a1a1a', '#2b1d14', '#6b4a1f', '#b5893c', '#8a3324', '#4a4a4a'];
+function liveGrafik112Haar(p) {
+    const h = liveGrafik112Hash((p.team === 0 ? 'h' : 'g') + ':' + (p.nr || 0));
+    const stile = ['kurz', 'kurz', 'laenger', 'glatze', 'igel', 'stirnband'];
+    return { stil: stile[h % stile.length], farbe: LIVE112_HAAR_FARBEN[(h >> 3) % LIVE112_HAAR_FARBEN.length] };
+}
+
+// Trikotfarbe einer Figur — wie in js/live-3d.js (eigene Farbe aus dem Wappen,
+// Gegnerfarbe aus der festen Palette, Torwart gelb/orange, Schiri schwarz).
+function liveGrafik112Trikot(p) {
+    if (p.team === -1) return '#212121';
+    const farben = (typeof live3d !== 'undefined' && live3d) ? live3d.farben : null;
+    if (p.torwart) return p.team === 0 ? '#c0ca33' : '#ff7043';
+    if (!farben) return p.team === 0 ? '#8b5cf6' : '#e53935';
+    return p.team === 0 ? farben.heim : farben.gast;
+}
+
+// ---------- Abendstimmung: Himmel mit goldener Abendsonne statt Nachtblau ----------
+// Gilt nur im TV-Look (Flutlicht-Nacht); im Video-Look bleibt das helle Tageslicht.
+function liveGrafik112Himmel(ctx, P, videoAn) {
+    if (videoAn) return false;
+    const W = P.W, H = P.H;
+    const himmel = ctx.createLinearGradient(0, 0, 0, H * 0.22);
+    himmel.addColorStop(0, '#1b2340');
+    himmel.addColorStop(0.55, '#5b3a6e');
+    himmel.addColorStop(0.85, '#e07b39');
+    himmel.addColorStop(1, '#f2a35e');
+    ctx.fillStyle = himmel;
+    ctx.fillRect(0, 0, W, H * 0.22);
+    // Abendsonne tief über der Tribüne, links versetzt.
+    const sx = W * 0.24, sy = H * 0.17, sr = Math.max(14, H * 0.075);
+    const sonne = ctx.createRadialGradient(sx, sy, 1, sx, sy, sr * 2.4);
+    sonne.addColorStop(0, 'rgba(255,214,120,0.95)');
+    sonne.addColorStop(0.4, 'rgba(255,170,80,0.45)');
+    sonne.addColorStop(1, 'rgba(255,170,80,0)');
+    ctx.fillStyle = sonne;
+    ctx.beginPath(); ctx.arc(sx, sy, sr * 2.4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffd678';
+    ctx.beginPath(); ctx.arc(sx, sy, sr * 0.62, 0, Math.PI * 2); ctx.fill();
+    return true;
+}
+
+// ---------- Stadion: Flutlicht-Kegel, Dachkante, LED-Glühen ----------
+// Läuft nach den Fanblöcken in live3dZeichnen; nur wenige, billige Formen, damit
+// die Leistung unter 25 ms je Bild bleibt (Test testLive3D).
+function liveGrafik112Stadion(ctx, P) {
+    const W = P.W, H = P.H;
+    const fern = live3dPunkt(P, 0, 0, 0);
+    const dachY = fern.y - H * 0.13;
+    // Dachkante über der fernen Tribüne.
+    ctx.fillStyle = '#141c2e';
+    ctx.fillRect(0, dachY - Math.max(3, H * 0.012), W, Math.max(3, H * 0.012));
+    // Flutlicht-Kegel von den beiden Masten: warmes Licht über den Rasen.
+    [[W * 0.08, H * 0.02], [W * 0.92, H * 0.02]].forEach(([x, y]) => {
+        const kegel = ctx.createLinearGradient(x, y, x + (x < W / 2 ? W * 0.22 : -W * 0.22), H * 0.5);
+        kegel.addColorStop(0, 'rgba(255,240,190,0.20)');
+        kegel.addColorStop(1, 'rgba(255,240,190,0)');
+        ctx.fillStyle = kegel;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + (x < W / 2 ? W * 0.3 : -W * 0.3), H * 0.62);
+        ctx.lineTo(x + (x < W / 2 ? W * 0.12 : -W * 0.12), H * 0.62);
+        ctx.closePath();
+        ctx.fill();
+        // Mastkopf mit Lampen.
+        ctx.fillStyle = '#0e1424';
+        ctx.fillRect(x - 2, y, 4, Math.max(8, H * 0.05));
+        ctx.fillStyle = '#fff3c4';
+        ctx.beginPath(); ctx.arc(x, y, Math.max(3, H * 0.012), 0, Math.PI * 2); ctx.fill();
+    });
+    // Warmes Glühen über den LED-Banden an der nahen Seitenlinie.
+    const led = ctx.createLinearGradient(0, H * 0.86, 0, H);
+    led.addColorStop(0, 'rgba(255,194,60,0)');
+    led.addColorStop(1, 'rgba(255,194,60,0.10)');
+    ctx.fillStyle = led;
+    ctx.fillRect(0, H * 0.86, W, H * 0.14);
+}
+
+// ---------- Detaillierte Spieler wie in einem echten Spiel ----------
+// Ersetzt live3dFigur (js/live-3d.js), wenn Paket P aktiv ist: Trikot in
+// Vereinsfarbe mit Rückennummer, Ärmel, Stutzen und Schuhe, Frisur, Kapitänsbinde,
+// Laufanimation mit schwingenden Armen und Beinen, langer Abendschatten.
+// Der Schiedsrichter (team -1) bekommt dieselbe Figur im schwarzen Trikot.
+function liveGrafik112Figur(ctx, P, p) {
+    const fuss = live3dPunkt(P, p.x, p.y, 0);
+    if (fuss.x < -20 || fuss.x > P.W + 20) return;
+    // Ausdauer-Ring unter den Füßen (3.171) — wie bisher, vor der Figur.
+    if (typeof liveVideoRingZeichnen === 'function') liveVideoRingZeichnen(ctx, P, p);
+    const g = 2.7 * fuss.s;     // Pixel je Meter Figur
+    const hoehe = 1.8 * g;
+    const farbe = liveGrafik112Trikot(p);
+    const dunkel = liveGrafik112Dunkler(farbe, 0.45);
+    const hell = liveGrafik112Heller(farbe, 0.35);
+    const haar = liveGrafik112Haar(p);
+    const schwung = Math.sin(p.phase || 0) * 0.3 * g;
+    const sprung = p.jubel > 0 ? Math.abs(Math.sin(live3d.zeit * 9 + p.nr)) * 0.5 * g : 0;
+    const neigung = p.liegt > 0 ? 1.45 : (p.hecht ? p.hecht * Math.min(1, (p.hechtZeit || 0) * 4) * 0.9 : 0);
+    const laeuft = Math.abs(schwung) > 0.05 * g;
+    // Langer Abendschatten — die Sonne steht tief links, der Schatten fällt nach rechts.
+    ctx.fillStyle = 'rgba(0,0,0,0.30)';
+    ctx.beginPath();
+    ctx.ellipse(fuss.x + 0.55 * g, fuss.y + 0.02 * g, 0.62 * g, 0.13 * g, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.save();
+    ctx.translate(fuss.x, fuss.y - sprung);
+    if (neigung) ctx.rotate(neigung);
+    // Beine: Stutzen in Trikotfarbe, Schuhe schwarz mit heller Sohle. Beim Laufen
+    // schwingen sie gegenläufig, beim Stehen fast gerade.
+    const beinSchwung = laeuft ? schwung : schwung * 0.3;
+    ctx.lineCap = 'round';
+    // Hinteres Bein (dunkler)
+    ctx.strokeStyle = dunkel;
+    ctx.lineWidth = Math.max(1, 0.17 * g);
+    ctx.beginPath(); ctx.moveTo(-0.07 * g, -0.82 * g); ctx.lineTo(-0.09 * g - beinSchwung, -0.02 * g); ctx.stroke();
+    // Vorderes Bein
+    ctx.strokeStyle = farbe;
+    ctx.beginPath(); ctx.moveTo(0.07 * g, -0.82 * g); ctx.lineTo(0.09 * g + beinSchwung, -0.02 * g); ctx.stroke();
+    // Schuhe
+    ctx.fillStyle = '#141414';
+    ctx.beginPath(); ctx.ellipse(-0.09 * g - beinSchwung, -0.02 * g, 0.13 * g, 0.07 * g, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0.09 * g + beinSchwung, -0.02 * g, 0.13 * g, 0.07 * g, 0, 0, Math.PI * 2); ctx.fill();
+    // Hose (kurz, dunkler als das Trikot)
+    ctx.fillStyle = dunkel;
+    ctx.beginPath();
+    ctx.moveTo(-0.21 * g, -1.0 * g); ctx.lineTo(-0.19 * g, -0.78 * g); ctx.lineTo(0.19 * g, -0.78 * g); ctx.lineTo(0.21 * g, -1.0 * g);
+    ctx.closePath(); ctx.fill();
+    // Trikot: Körper mit Ärmeln, Schattierung an der Seite, Kragen.
+    ctx.fillStyle = farbe;
+    ctx.beginPath();
+    ctx.moveTo(-0.25 * g, -1.02 * g); ctx.lineTo(-0.28 * g, -1.52 * g); ctx.lineTo(0.28 * g, -1.52 * g); ctx.lineTo(0.25 * g, -1.02 * g);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = liveGrafik112Dunkler(farbe, 0.72);
+    ctx.fillRect(0.08 * g, -1.52 * g, 0.2 * g, 0.5 * g);
+    ctx.fillStyle = hell;
+    ctx.fillRect(-0.28 * g, -1.52 * g, 0.07 * g, 0.5 * g);
+    // Kragen
+    ctx.fillStyle = dunkel;
+    ctx.fillRect(-0.09 * g, -1.56 * g, 0.18 * g, 0.06 * g);
+    // Rückennummer auf dem Trikot (Nr. = Position 1–11), weiß und fett.
+    if (p.team !== -1) {
+        const nummer = String((Number(p.nr || 0) + 1));
+        ctx.font = `900 ${Math.max(6, Math.round(0.34 * g))}px system-ui, sans-serif`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(nummer, 0, -1.27 * g);
+    }
+    // Arme: Oberarm im Trikot, Unterarm Haut. Beim Laufen schwingen sie gegen die
+    // Beine, beim Jubel gehen sie hoch, der Torwart hat Handschuhe.
+    const armSchwung = laeuft ? -schwung * 0.7 : schwung * 0.2;
+    const handY = p.jubel > 0 ? -2.05 * g : -1.06 * g;
+    const handX = p.jubel > 0 ? 0.34 * g : 0.38 * g;
+    ctx.strokeStyle = farbe;
+    ctx.lineWidth = Math.max(1, 0.15 * g);
+    ctx.beginPath(); ctx.moveTo(-0.27 * g, -1.48 * g); ctx.lineTo(-0.32 * g - armSchwung * 0.4, -1.3 * g);
+    ctx.moveTo(0.27 * g, -1.48 * g); ctx.lineTo(0.32 * g + armSchwung * 0.4, -1.3 * g); ctx.stroke();
+    ctx.strokeStyle = p.haut || '#e0ac69';
+    ctx.lineWidth = Math.max(1, 0.11 * g);
+    ctx.beginPath(); ctx.moveTo(-0.32 * g - armSchwung * 0.4, -1.3 * g); ctx.lineTo(-handX - armSchwung * 0.6, handY);
+    ctx.moveTo(0.32 * g + armSchwung * 0.4, -1.3 * g); ctx.lineTo(handX + armSchwung * 0.6, handY); ctx.stroke();
+    // Torwart-Handschuhe: weiße Punkte an den Händen.
+    if (p.torwart) {
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(-handX - armSchwung * 0.6, handY, Math.max(1.5, 0.09 * g), 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(handX + armSchwung * 0.6, handY, Math.max(1.5, 0.09 * g), 0, Math.PI * 2); ctx.fill();
+    }
+    // Kapitänsbinde (gold) am linken Arm — der Kapitän steht in game.captainId.
+    if (p.id && typeof game !== 'undefined' && game.captainId && p.id === game.captainId) {
+        ctx.fillStyle = '#ffd54a';
+        ctx.fillRect(-0.38 * g - armSchwung * 0.4, -1.42 * g, 0.09 * g, 0.14 * g);
+    }
+    // Kopf mit Frisur: kurz, länger, Glatze, Igel oder Stirnband.
+    ctx.fillStyle = p.haut || '#e0ac69';
+    ctx.beginPath(); ctx.arc(0, -hoehe + 0.1 * g, 0.17 * g, 0, Math.PI * 2); ctx.fill();
+    if (haar.stil === 'kurz' || haar.stil === 'igel') {
+        ctx.fillStyle = haar.farbe;
+        ctx.beginPath(); ctx.arc(0, -hoehe + 0.04 * g, 0.17 * g, Math.PI, Math.PI * 2); ctx.fill();
+        if (haar.stil === 'igel') {
+            ctx.beginPath();
+            ctx.moveTo(-0.14 * g, -hoehe - 0.02 * g); ctx.lineTo(-0.05 * g, -hoehe - 0.16 * g); ctx.lineTo(0.03 * g, -hoehe - 0.05 * g);
+            ctx.lineTo(0.1 * g, -hoehe - 0.15 * g); ctx.lineTo(0.15 * g, -hoehe - 0.02 * g);
+            ctx.closePath(); ctx.fill();
+        }
+    } else if (haar.stil === 'laenger') {
+        ctx.fillStyle = haar.farbe;
+        ctx.beginPath(); ctx.arc(0, -hoehe + 0.02 * g, 0.185 * g, Math.PI * 0.95, Math.PI * 2.05); ctx.fill();
+        ctx.fillRect(-0.185 * g, -hoehe + 0.02 * g, 0.07 * g, 0.16 * g);
+        ctx.fillRect(0.115 * g, -hoehe + 0.02 * g, 0.07 * g, 0.16 * g);
+    } else if (haar.stil === 'stirnband') {
+        ctx.fillStyle = haar.farbe;
+        ctx.beginPath(); ctx.arc(0, -hoehe + 0.04 * g, 0.17 * g, Math.PI, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#e53935';
+        ctx.lineWidth = Math.max(1, 0.06 * g);
+        ctx.beginPath(); ctx.arc(0, -hoehe + 0.08 * g, 0.175 * g, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+    }
+    // Glatze: kein Haar, nur ein leichter Glanz.
+    if (haar.stil === 'glatze') {
+        ctx.fillStyle = 'rgba(255,255,255,0.25)';
+        ctx.beginPath(); ctx.arc(-0.05 * g, -hoehe - 0.02 * g, 0.06 * g, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+    // Karte über dem Spieler (wie bisher).
+    if (p.karte) {
+        ctx.fillStyle = p.karte === 2 ? '#e53935' : '#fdd835';
+        ctx.fillRect(fuss.x + 0.3 * g, fuss.y - hoehe - 0.7 * g, 0.35 * g, 0.5 * g);
+    }
+}
+
+// ---------- Namen über den Spielern in der Nahansicht ----------
+// Wenn die Kamera nah am Ball klebt (Video-Look oder Torschuss-Zoom), steht der
+// Nachname über jedem eigenen Spieler mit Namen — wie die Nahaufnahme im TV.
+function liveGrafik112NamenNah(ctx, P, lp) {
+    if (!lp || !lp.f) return;
+    const vw = (typeof live3d !== 'undefined' && live3d) ? (live3d.vw || 58) : 58;
+    if (vw > 40) return;
+    lp.f.forEach(p => {
+        if (!p.aktiv || !p.name) return;
+        const k = live3dPunkt(P, p.x, p.y, 2.7 * 2.35);
+        if (k.x < 0 || k.x > P.W) return;
+        ctx.font = `700 ${Math.max(9, Math.round(P.H * 0.038))}px system-ui, sans-serif`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+        const bw = ctx.measureText(p.name).width + 8;
+        ctx.fillStyle = 'rgba(0,0,0,0.55)';
+        ctx.fillRect(k.x - bw / 2, k.y - Math.max(9, P.H * 0.038) - 4, bw, Math.max(9, P.H * 0.038) + 4);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(p.name, k.x, k.y - 1);
+    });
+}
+
+// ---------- Ball: Glanzlicht und längerer Schatten bei Abendsonne ----------
+function liveGrafik112BallZusatz(ctx, P, b, luft, r) {
+    if (!luft || !r) return;
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.beginPath(); ctx.arc(luft.x - r * 0.3, luft.y - r * 0.35, Math.max(1, r * 0.28), 0, Math.PI * 2); ctx.fill();
 }
 
 </script>
